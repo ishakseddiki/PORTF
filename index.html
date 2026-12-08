@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#080b0e" />
+  <meta name="theme-color" content="#f4f7fb" />
   <meta name="description" content="Ishak Seddiki — engineering R&D portfolio spanning process simulation, COMSOL multiphysics, materials informatics and machine learning." />
   <title>Ishak Seddiki — Engineering R&D Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="components/ui/glass-folder.css" />
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to projects</a>
@@ -18,7 +19,11 @@
       <span class="brand-mark">IS</span>
       <span class="brand-text">Ishak Seddiki</span>
     </a>
-    <nav class="nav" aria-label="Primary navigation">
+    <button class="nav-toggle" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation">
+      <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav class="nav" id="primaryNav" aria-label="Primary navigation">
       <a href="#work">Work</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#experience">Experience</a>
@@ -76,15 +81,11 @@
       <div class="work-toolbar reveal">
         <div>
           <span class="kicker toolbar-title">All projects</span>
-          <p class="toolbar-copy">Filter by technical domain.</p>
-        </div>
-        <div class="filters" role="group" aria-label="Project filters">
-          <button class="filter is-active" data-filter="all">All</button>
-          <button class="filter" data-filter="process">Process simulation</button>
-          <button class="filter" data-filter="multiphysics">Multiphysics</button>
-          <button class="filter" data-filter="ai">AI &amp; ML</button>
+          <p class="toolbar-copy">Open a folder to filter by technical domain, or pick a project straight out of it.</p>
         </div>
       </div>
+
+      <div class="folder-filters" id="folderFilters" role="group" aria-label="Project filters"></div>
 
       <div class="project-grid" id="projectGrid"></div>
     </section>
@@ -244,6 +245,7 @@
     <div class="dialog-content" id="dialogContent"></div>
   </dialog>
 
+  <script src="components/ui/glass-folder.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

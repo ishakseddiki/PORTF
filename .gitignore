@@ -3,8 +3,23 @@ Solarinc.docx
 Solarinc.mp4
 solrinc .png
 2026-09-24 01-15-16.mp4
+refnry.mp4
+re.docx
+zeo.docx
+exch.docx
+so.docx
+vinyl.docx
+corr.docx
+oil.docx
+distt.docx
+alky.docx
+reactor.docx
+CO2.docx
 
 # Local operating-system and editor files.
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Local portfolio rollback copies.
+.portfolio-backup/

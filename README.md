@@ -13,6 +13,35 @@ A static, host-ready engineering portfolio created from Ishak Seddiki's supplied
 - Downloadable Ishak Seddiki CV.
 - No framework, package manager or build step required.
 
+## Project content sources
+
+The case studies are edited from the supplied project descriptions. Results retain
+their documented evaluation scope; proposed work is listed under next development.
+
+| Case study | Supplied description |
+| --- | --- |
+| Integrated refinery | `re.docx` |
+| Zeolite synthesis | `zeo.docx` |
+| Baffled heat exchanger | `exch.docx` |
+| Organic solubility | `so.docx` |
+| VCM production | `vinyl.docx` |
+| CO₂ corrosion | `corr.docx` |
+| Oil degradation | `oil.docx` |
+| Distillation prediction | `distt.docx` |
+| Toluene hydrodealkylation | `alky.docx` |
+| Methane–CO₂ conversion | `reactor.docx` |
+| CO₂ Battery | `CO2.docx` |
+| Solarinc | `Solarinc.docx` |
+
+The refinery demo in `assets/video/integrated-refinery.mp4` is the supplied
+`refnry.mp4` recording (approximately 25 seconds, 3840×2160). It is remuxed for
+progressive playback without re-encoding its video or audio. Its poster is taken
+from the new recording. The hydrodealkylation cover is taken from its existing
+COMSOL demo to match the corrected reaction description.
+
+The original Word documents and source videos remain local references and are
+excluded from Git; the website runs from its HTML, CSS, JavaScript and `assets/`.
+
 ## Contact
 
 - **Name:** Ishak Seddiki

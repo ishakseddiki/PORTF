@@ -2,8 +2,8 @@ const projects = [
   {
     "id": "refinery",
     "number": "01",
-    "title": "Integrated Petroleum Refinery Modelling",
-    "subtitle": "Industrial-scale Aspen HYSYS V11 refinery model connecting crude characterization, atmospheric and vacuum separation, conversion units, naphtha upgrading, gasoline-component production and internal hydrogen generation.",
+    "title": "Integrated Petroleum Refinery Simulation",
+    "subtitle": "Aspen HYSYS V11 refinery model linking Basrah Medium crude preparation, CDU/VDU separation, conversion, gasoline upgrading and hydrogen production at 450.7 t/h crude throughput.",
     "category": "process",
     "filters": [
       "process"
@@ -15,8 +15,8 @@ const projects = [
       "Crude Assay"
     ],
     "image": "assets/img/refinery-hero.webp",
-    "poster": "assets/img/refinery-poster.jpg",
-    "video": "assets/video/integrated-refinery.mp4",
+    "poster": "assets/img/refinery-poster.jpg?v=20261206",
+    "video": "assets/video/integrated-refinery.mp4?v=20261206",
     "featured": true,
     "metrics": [
       [
@@ -32,46 +32,47 @@ const projects = [
         "Net H₂ production"
       ]
     ],
-    "overview": "This project develops an integrated petroleum-refinery flowsheet in Aspen HYSYS V11. Rather than treating individual units independently, the model links upstream separation, catalytic and thermal conversion, hydrotreating, gasoline upgrading and hydrogen production so material from one section becomes the feed to the next. The simulated pathway covers crude-oil characterization and preparation, CDU, VDU, hydrocracking, FCC, visbreaking, naphtha hydrotreating, catalytic reforming, light-naphtha isomerization and alkylation.",
-    "challenge": "The engineering challenge was to represent a refinery as one connected material and energy system. Crude pseudo-components must be characterized consistently, fractionation must generate realistic downstream feed cuts, conversion sections must receive compatible petroleum lumps, and hydrogen-producing and hydrogen-consuming units must be integrated without losing track of product quality, pressure, temperature and recycle relationships.",
-    "build": "I built the refinery from crude-assay characterization through primary fractionation and upgrading. The CDU processes about 450,700 kg/h of crude and produces naphtha, kerosene, diesel, atmospheric gas oil and residue. Atmospheric residue is routed to vacuum distillation; heavy gas-oil fractions are sent toward upgrading, while the remaining refinery sections represent hydrocracking, FCC, visbreaking, NHT, reforming, isomerization and alkylation. Product quality and hydrogen integration are evaluated at refinery scale.",
-    "outcome": "The model provides an industrial-scale platform for studying refinery-wide material flows and product upgrading. In the recorded case, catalytic reforming produces reformate around RON 108 and approximately 4,095 Sm³/h of net hydrogen. The integrated model also exposes the validation tasks that matter before optimization or economic work, including petroleum-lump mapping, reaction-set assignments and selected pressure definitions.",
+    "overview": "I developed an integrated Aspen HYSYS V11 refinery flowsheet covering crude characterization, atmospheric and vacuum distillation, hydrocracking, FCC, visbreaking, naphtha hydrotreating, catalytic reforming, light-naphtha isomerization and alkylation. Upstream products feed downstream units, allowing material flows, product quality and hydrogen integration to be examined within one refinery architecture.",
+    "challenge": "Connecting refinery units requires consistent petroleum fractions, component-to-lump transitions, reaction sets and operating conditions. The main challenge was to preserve these relationships across separation and conversion sections while identifying settings that still require engineering validation.",
+    "build": "I characterized Basrah Medium crude, built crude preheating and water-conditioning operations, and connected the CDU and VDU to catalytic and thermal upgrading sections. I also modelled naphtha treatment and gasoline-component production, including the reformer as an internal hydrogen source.",
+    "outcome": "The documented case processes approximately 450.7 t/h of crude. Recorded section results include about 77.6 wt% hydrocracker conversion, reformate RON near 108 and net reformer hydrogen production of approximately 4,095 Sm³/h. These are simulation results for the recorded settings; refinery-wide yields remain subject to component-mapping and balance checks.",
     "methodology": [
-      "Characterized Basrah Medium crude using HYSYS petroleum fractions and pseudo-components derived from crude-assay properties.",
-      "Prepared the crude through heat exchange, mixing, water addition/separation and final heating before atmospheric distillation.",
-      "Modelled CDU side products and side stripping, then routed atmospheric residue to a deep-vacuum VDU for LVGO, HVGO and vacuum-residue recovery.",
-      "Integrated catalytic and thermal upgrading sections including hydrocracking, FCC and visbreaking.",
-      "Included naphtha hydrotreating, catalytic reforming, isomerization and alkylation to represent gasoline-component upgrading and hydrogen generation.",
-      "Tracked mass-flow rates, operating temperatures/pressures, sulfur removal, octane quality and refinery-wide stream connectivity."
+      "Generated petroleum pseudo-components from the Basrah Medium crude assay and conditioned the feed before the CDU.",
+      "Modelled atmospheric separation with side stripping, then routed atmospheric residue to deep-vacuum fractionation.",
+      "Connected hydrocracking, FCC and visbreaking to represent heavy-feed conversion and residue upgrading.",
+      "Added NHT, reforming, isomerization and alkylation to study naphtha treatment, gasoline components and hydrogen generation.",
+      "Reviewed stream connectivity, operating conditions, product properties and refinery-transition warnings."
     ],
     "engineering": [
-      "CDU feed: ~450,700 kg/h at ~343.3 °C.",
-      "Representative CDU products: naphtha ~67,020 kg/h, kerosene ~39,410 kg/h, diesel ~42,780 kg/h, AGO ~12,880 kg/h and atmospheric bottoms ~287,200 kg/h.",
-      "VDU feed temperature ~404.4 °C, with deep-vacuum operation around −0.947 to −0.931 bar(g) in the documented case.",
-      "Hydrocracker uses a multi-bed configuration with bed inlet temperatures around 371 °C and some outlet temperatures near 410 °C.",
-      "NHT reduced the documented sulfur concentration from about 98.99 ppmw toward near-zero in the simulated treated stream.",
-      "Reforming produced high-octane reformate (~108 RON) and a net hydrogen stream used as an integration resource across the refinery."
+      "CDU: approximately 450,700 kg/h crude at 343.3 °C; recorded cuts include 67.0 t/h naphtha, 39.4 t/h kerosene, 42.8 t/h diesel, 12.9 t/h AGO and 287.2 t/h atmospheric bottoms.",
+      "VDU: approximately 404.4 °C feed temperature; displayed top/bottom pressures of −0.947/−0.931 bar(g).",
+      "Hydrocracker: two reactors with approximately two and three catalyst beds; bed inlets near 371 °C and selected outlets near 410 °C.",
+      "FCC: approximately 20.8 t/h feed and a recorded regenerator dense-bed temperature near 745.6 °C.",
+      "Reformer: WABT near 495 °C, C5+ liquid yield near 73.15 wt% and hydrogen yield near 2.36 wt%."
     ],
     "results": [
-      "Industrial-scale crude throughput gives the case enough scale to evaluate interactions between major refinery sections instead of isolated unit behaviour.",
-      "High-octane reformate and internal hydrogen production demonstrate the value of integrating conversion, upgrading and hydrogen management in one flowsheet.",
-      "Alkylation and isomerization provide additional gasoline blending components with different quality characteristics.",
-      "The model forms a technical basis for future sensitivity analysis, optimization, energy integration, economic evaluation, environmental assessment and digital-twin work."
+      "Hydrocracker conversion: approximately 77.6 wt%; the configured boiling-cut basis must accompany interpretation.",
+      "Reformate RON: approximately 108; net reformer hydrogen: approximately 4,095 Sm³/h.",
+      "NHT: simulated sulfur decreased from approximately 98.99 ppmw toward near-zero under the recorded settings.",
+      "Alkylation: recorded RON/MON of approximately 87.3/85.8, with cooling required as the reactor temperature rises from about 18.5 to 30 °C.",
+      "The connected flowsheet provides a basis for subsequent energy integration, hydrogen-network analysis and optimization."
     ],
     "tools": [
       "Aspen HYSYS V11",
-      "Crude assay / petroleum characterization",
-      "Mass & energy balances",
-      "Refinery reaction and separation models"
+      "Crude-assay characterization",
+      "Refinery reactor models",
+      "Distillation and recycle",
+      "Material and energy balances"
     ],
-    "future": "Final engineering validation should focus on petroleum-lump consistency, reaction-set assignments, pressure definitions, product-quality checks and reconciliation of section-by-section balances before using the model for rigorous economics or automated optimization.",
-    "note": "Several sections reached convergence, but the source documentation explicitly identifies petroleum-lump mapping and selected pressure / reaction definitions as validation items before final performance conclusions."
+    "future": "Complete stream and energy-balance reconciliation, petroleum-lump transitions, reaction-set checks and pressure verification before optimization. Further development can add utility and hydrogen networks, sour-stream treatment, final blending, economics and Python-based sensitivity studies.",
+    "note": "Several sections converged, but petroleum-lump mapping and a two-phase calculation warning remain validation items. The displayed NHT and isomerization pressures, around 0.41–0.42 bar(g), also require verification. The hydrogen figure is reformer output, not a validated refinery-wide hydrogen surplus.",
+    "videoFit": "contain"
   },
   {
     "id": "zeolite",
     "number": "02",
     "title": "AI-Driven Zeolite Synthesis Prediction",
-    "subtitle": "Materials-informatics workflow that predicts zeolite framework topology from precursor-gel chemistry, hydrothermal synthesis conditions and OSDA molecular information before laboratory experimentation.",
+    "subtitle": "Materials-informatics workflow predicting zeolite framework class from precursor-gel composition, hydrothermal conditions and OSDA molecular descriptors, with unsuccessful records retained as a separate class.",
     "category": "ai",
     "filters": [
       "ai",
@@ -102,30 +103,27 @@ const projects = [
         "RF macro recall"
       ]
     ],
-    "overview": "The project addresses the synthesis bottleneck in zeolite discovery: many framework structures may be theoretically feasible, but predicting which hydrothermal recipe will actually crystallize a desired topology is difficult. The workflow learns from historical synthesis records and uses gel composition, hydrothermal conditions and organic structure-directing-agent information to estimate the most likely zeolite framework class.",
-    "challenge": "Zeolite formation depends on many interacting variables rather than a single dominant parameter. Precursor composition, elemental ratios, water content, crystallization temperature/time and OSDA chemistry can interact nonlinearly, and similar recipes may produce different outcomes. The dataset is also heterogeneous and incomplete, so preprocessing and target definition are as important as the final classifier.",
-    "build": "I structured the work as a materials-informatics and multiclass machine-learning pipeline. Records were screened for useful synthesis information; OSDAs were represented using SMILES-derived molecular information; composition, hydrothermal and molecular features were integrated; informative variables were retained; missing values were handled through iterative imputation; and failed synthesis records were kept as a dedicated class. DNN, Random Forest and XGBoost models were then compared using macro and weighted classification metrics.",
-    "outcome": "XGBoost achieved the strongest overall classification performance with 0.76 accuracy and 0.76 weighted F1. Random Forest achieved the highest macro recall at 0.63, showing a useful trade-off between overall performance and class-balanced recovery. The project demonstrates how heterogeneous synthesis records can be transformed into a screening tool for prioritizing candidate hydrothermal recipes.",
+    "overview": "I developed a multiclass machine-learning workflow to predict the zeolite framework associated with a hydrothermal synthesis recipe. The input space combines gel chemistry, crystallization conditions and molecular information about the organic structure-directing agent (OSDA), supporting computational prioritization of candidate experiments.",
+    "challenge": "Historical synthesis records are incomplete and heterogeneous, and framework classes have unequal representation. The task was to construct a useful common feature space while retaining information from records without an assigned framework.",
+    "build": "I selected informative synthesis routes, represented OSDAs using SMILES-derived descriptors, integrated composition and operating variables, applied feature selection and iterative imputation, and compared DNN, Random Forest and XGBoost classifiers.",
+    "outcome": "XGBoost achieved the highest reported overall accuracy and weighted F1, both 0.76. Random Forest achieved the highest macro recall, 0.63. The comparison shows why overall classification performance and recovery of less frequent classes should be considered together.",
     "methodology": [
-      "Selected experimental synthesis routes containing either usable OSDA/SMILES information or sufficiently complete synthesis conditions.",
-      "Encoded OSDA molecular structure through machine-readable SMILES representation rather than using only categorical OSDA names.",
-      "Combined precursor-gel chemistry, crystallization temperature/time and OSDA molecular characteristics into a common feature space.",
-      "Used feature selection to reduce non-informative variables and focus the model on synthesis–structure relationships.",
-      "Applied iterative imputation so incomplete historical records could be retained instead of discarded wholesale.",
-      "Defined the target as zeolite framework class and retained unsuccessful experiments as a separate failed-synthesis class.",
-      "Benchmarked Deep Neural Network, Random Forest and XGBoost classifiers with macro and weighted precision, recall and F1 metrics."
+      "Retained experiments with usable OSDA/SMILES information or sufficiently complete synthesis conditions, including routes without an OSDA.",
+      "Combined OSDA descriptors with gel ratios such as Si/Al, Na⁺/Si, OSDA/Si and H₂O/Si, plus crystallization temperature and time.",
+      "Selected informative variables and used iterative imputation to complete missing predictor values.",
+      "Used the reported Code1 framework as the target; records without an assigned framework were labelled Failed in the source workflow.",
+      "Compared three classifiers using accuracy and macro/weighted precision, recall and F1."
     ],
     "engineering": [
-      "The problem is treated as recipe-to-topology mapping rather than simple property regression.",
-      "Exploratory analysis includes correlation heatmaps and normalized distributions to identify redundancy, scale differences and heterogeneous variable behaviour.",
-      "Macro metrics are used to reveal performance across classes, while weighted metrics reflect the real class distribution.",
-      "Failure data are deliberately retained because unsuccessful synthesis routes contain useful information about regions of the design space that should not be prioritized."
+      "Inputs combine chemical composition, hydrothermal conditions and OSDA molecular characteristics.",
+      "Correlation heatmaps and normalized boxplots were used to inspect redundancy, variable ranges and heterogeneous distributions.",
+      "Macro metrics give equal importance to each class; weighted metrics reflect the observed class distribution.",
+      "The supplied report does not specify the DNN architecture, training hyperparameters or data-split protocol."
     ],
     "results": [
-      "DNN: accuracy 0.61; weighted F1 0.59.",
-      "Random Forest: accuracy 0.73; macro recall 0.63; weighted F1 0.73.",
-      "XGBoost: accuracy 0.76; macro precision 0.64; macro recall 0.59; macro F1 0.60; weighted F1 0.76.",
-      "The comparison suggests gradient-boosted trees captured the nonlinear synthesis relationships most effectively in the implemented configuration."
+      "DNN: accuracy 0.61; macro precision/recall/F1 of 0.49/0.56/0.50; weighted F1 0.59.",
+      "Random Forest: accuracy 0.73; macro precision/recall/F1 of 0.60/0.63/0.59; weighted F1 0.73.",
+      "XGBoost: accuracy 0.76; macro precision/recall/F1 of 0.64/0.59/0.60; weighted F1 0.76."
     ],
     "tools": [
       "Python",
@@ -135,13 +133,14 @@ const projects = [
       "SMILES / molecular descriptors",
       "Iterative imputation"
     ],
-    "future": "The workflow can be extended toward uncertainty-aware candidate ranking, active learning and inverse synthesis design once the underlying synthesis database, class balance and external validation protocol are expanded."
+    "future": "Document the split and preprocessing protocol, audit the Failed labels, and evaluate class-wise performance on independent synthesis records before extending the workflow to uncertainty-aware ranking or active learning.",
+    "note": "Failed is the source dataset’s label for missing framework assignments; those labels need checking before every unassigned record is interpreted as a confirmed experimental failure. The reported scores describe the documented model comparison."
   },
   {
     "id": "exchanger",
     "number": "03",
-    "title": "3D CFD Heat-Exchanger Analysis",
-    "subtitle": "Complete three-dimensional COMSOL model of a baffled shell-and-tube heat exchanger coupling turbulent flow, conjugate heat transfer and near-wall diagnostics.",
+    "title": "3D CFD & Thermal Analysis of a Baffled Heat Exchanger",
+    "subtitle": "Steady-state COMSOL study coupling k–ε turbulent flow and heat transfer in a baffled shell-and-tube exchanger, with thin-layer wall resistance and near-wall diagnostics.",
     "category": "multiphysics",
     "filters": [
       "multiphysics"
@@ -170,45 +169,45 @@ const projects = [
         "Shell-side ΔP"
       ]
     ],
-    "overview": "This project develops a full 3D computational model of a baffled shell-and-tube heat exchanger in COMSOL Multiphysics. It studies how tube-bundle geometry and shell-side baffles control the coupled hydrodynamic and thermal behaviour of the exchanger, including velocity redistribution, pressure loss, mixing, wall heat transfer and the temperature evolution of both fluid streams.",
-    "challenge": "Baffles improve shell-side mixing and heat transfer by repeatedly redirecting the flow across the tube bundle, but they also increase hydraulic resistance and can create local acceleration, wakes, recirculation or stagnant zones. The design problem is therefore a thermal–hydraulic trade-off: increase heat-transfer effectiveness without introducing unnecessary pressure drop or poorly resolved near-wall flow.",
-    "build": "I created the shell, tube bundle, nozzles and multiple baffles; separated water, air and metallic wall domains; assigned material properties; and coupled turbulent k–ε flow with heat transfer through the fluid and solid regions. Explicit selections were used to organize inlets, outlets, interfaces, baffles and interior walls. The model was meshed and post-processed using velocity, pressure, temperature, streamlines, wall-resolution and wall-lift-off diagnostics.",
-    "outcome": "The model shows how baffles force repeated cross-flow through the tube bundle, increasing local mixing while generating pressure losses. The displayed shell-side case has an inlet air velocity of 1 m/s, local velocities around 1.2–1.3 m/s in restricted regions, and an approximate shell-side pressure difference of 10.5 Pa. Thermal plots show cold air warming from its 5 °C inlet condition as it exchanges heat with 80 °C water through the steel wall.",
+    "overview": "I built a three-dimensional COMSOL model to investigate flow distribution and heat transfer in a baffled shell-and-tube exchanger. The study follows the interaction between hot water, cold shell-side air and steel heat-transfer surfaces, including the influence of baffles on mixing and hydraulic resistance.",
+    "challenge": "Redirecting air across the tube bundle improves contact with heat-transfer surfaces but also creates pressure losses, wakes and low-velocity regions. The model examines this thermal–hydraulic trade-off and the near-wall treatment needed to interpret the solution.",
+    "build": "I defined the geometry and named domain/boundary selections, assigned water, air and AISI 4340 steel properties, and coupled Turbulent Flow k–ε with Heat Transfer in Fluids through Nonisothermal Flow. Thin Layer features represent wall thermal resistance, while local refinement and boundary-layer meshing support the stationary solution.",
+    "outcome": "The displayed case shows shell-side acceleration to roughly 1.2–1.3 m/s and a pressure difference near 10.5 Pa. Temperature-coloured streamlines show air warming from 5 °C into the mid-teen °C range in parts of the flow path. These are local simulation observations, rather than a measured outlet temperature or a validated overall exchanger rating.",
     "methodology": [
-      "Built a 3D baffled shell-and-tube exchanger geometry with fluid and solid domains.",
-      "Assigned hot water, cold air and AISI 4340 steel to represent the two working fluids and conductive heat-transfer walls.",
-      "Applied turbulent flow using the k–ε interface to resolve velocity and pressure throughout the exchanger.",
-      "Coupled the flow solution to heat-transfer physics so the CFD velocity field directly drives convective energy transport.",
-      "Used mesh refinement and near-wall diagnostics to evaluate whether high-gradient regions were sufficiently resolved.",
-      "Generated velocity, pressure, temperature, combined temperature/flow, streamline-temperature, wall-resolution and wall-lift-off result groups."
+      "Created the shell, tube bundle, nozzles and baffles, with explicit fluid, inlet, outlet, wall and symmetry selections.",
+      "Assigned fluid properties and steel-wall thermal resistance using the Thin Layer representation.",
+      "Coupled velocity and temperature fields through the Nonisothermal Flow multiphysics interface.",
+      "Used free tetrahedra, local/corner refinement and boundary-layer elements; symmetry and mirrored results reduced the computational domain.",
+      "Solved a stationary study and inspected velocity, pressure, temperature, wall resolution and wall lift-off."
     ],
     "engineering": [
-      "Hot-water inlet: 80 °C with inlet velocity ~0.1 m/s.",
-      "Cold-air inlet: 5 °C with inlet velocity ~1 m/s.",
-      "Initial temperature driving force is approximately 75 °C.",
-      "Baffle restrictions produce local shell-side acceleration above the inlet velocity.",
-      "Pressure-drop analysis is treated as a design constraint because extra mixing must be balanced against fan/compressor or pumping power."
+      "Hot-water inlet: 80 °C and approximately 0.1 m/s.",
+      "Shell-side air inlet: 5 °C and approximately 1 m/s; inlet temperature difference: 75 K.",
+      "Thermal pathway: water convection → steel-wall resistance → air convection.",
+      "The stationary model describes steady operation; start-up and shutdown are outside its scope.",
+      "Wall lift-off is a turbulence wall-treatment diagnostic, not structural movement."
     ],
     "results": [
-      "Local shell-side velocities reached roughly 1.2–1.3 m/s in higher-velocity regions.",
-      "Approximate shell-side pressure difference in the displayed case: ~10.5 Pa.",
-      "Streamline-temperature visualization shows progressive shell-side air heating into the mid-teen °C range in parts of the modeled path.",
-      "The model exposes acceleration zones, low-velocity regions, wakes, possible recirculation and thermal non-uniformity for geometry-driven design analysis."
+      "Local shell-side velocity: approximately 1.2–1.3 m/s in restricted passages.",
+      "Displayed shell-side pressure difference: approximately 10.5 Pa.",
+      "Combined temperature and streamline plots identify baffle-directed flow and progressive local air heating.",
+      "The available report does not provide a completed mesh-independence study or numerical overall U/effectiveness results."
     ],
     "tools": [
       "COMSOL Multiphysics",
       "Turbulent Flow k–ε",
-      "Heat Transfer in Fluids/Solids",
-      "3D geometry & meshing",
-      "Post-processing"
+      "Heat Transfer in Fluids",
+      "Nonisothermal Flow",
+      "Thin Layer and boundary-layer meshing"
     ],
-    "future": "The model can be extended with geometry optimization, alternative baffle cuts/spacing, exchanger effectiveness, overall heat-transfer coefficient, LMTD/NTU comparison, pumping-power penalties and validation against design correlations or experimental data."
+    "future": "Quantify heat duty, energy-balance closure, LMTD, overall U and effectiveness. Establish mesh independence and compare against exchanger correlations before assessing alternative baffle spacing, cuts and pumping-power penalties.",
+    "note": "Thin-layer thermal resistance is used for the metallic walls; the model should not be presented as an explicitly meshed solid-wall simulation throughout. Reported temperatures and pressure differences belong to the displayed case."
   },
   {
     "id": "solubility",
     "number": "04",
-    "title": "Organic Solubility Prediction with Scientific ML",
-    "subtitle": "Cheminformatics and uncertainty-aware regression using solute/solvent molecular descriptors and temperature to reduce exhaustive experimental solubility screening.",
+    "title": "Organic Solubility Prediction with Molecular ML",
+    "subtitle": "RDKit descriptor-based regression across 54,273 BigSolDB measurements, comparing four models with an 80/20 train–test split, bootstrap uncertainty and an additional holdout evaluation.",
     "category": "ai",
     "filters": [
       "ai",
@@ -235,29 +234,28 @@ const projects = [
         "External MAE"
       ]
     ],
-    "overview": "This project builds a machine-learning framework for predicting organic-compound solubility across different solvents and temperatures. Instead of relying only on repeated laboratory measurements or thermodynamic models requiring unavailable fusion properties, the workflow converts solute and solvent molecular structures into numerical descriptors and learns the relationship between molecular characteristics, temperature and experimental solubility.",
-    "challenge": "Solubility depends on molecular size, polarity, hydrophobicity, hydrogen bonding, rigidity/flexibility, solvent identity, temperature and solid-state effects. A useful predictive model therefore needs chemical representations for both solute and solvent, robust preprocessing, a fair train/test evaluation and an estimate of how reliable predictions remain on unseen chemistry.",
-    "build": "I used BigSolDB experimental records, converted solute and solvent SMILES into RDKit physicochemical descriptors, added temperature as an input, cleaned invalid molecular records and benchmarked MLP, Random Forest, XGBoost and Gaussian Process Regression. Model selection considered both predictive accuracy and generalization. A bootstrap-ensemble procedure estimated epistemic uncertainty, and an external holdout dataset was used as an additional validation stage.",
-    "outcome": "The selected MLP produced test R² = 0.9122 with RMSE = 0.0303 and showed a small train–test performance gap. Reported uncertainty remained stable between train and test (about 0.0114 to 0.0117), while the external validation produced MAE = 0.00458. The result is a computational screening workflow for solvent-selection and separation-related studies.",
+    "overview": "I developed a cheminformatics workflow to predict organic-compound solubility from solute structure, solvent structure and temperature. The objective was to support solvent-selection and separation studies by screening combinations computationally before exhaustive experimental measurement.",
+    "challenge": "Solubility reflects interacting molecular and thermal effects. The project needed chemical representations for both molecules, consistent record cleaning and model comparison that considered unseen-data performance and prediction dispersion.",
+    "build": "I converted solute and solvent SMILES into seven RDKit descriptors per molecule, added temperature, removed invalid/incomplete records and compared MLP, Random Forest, XGBoost and Gaussian Process Regression. The selected MLP was also assessed using a bootstrap ensemble and an additional experimental holdout.",
+    "outcome": "The MLP provided the best test performance among the compared configurations, with R² = 0.9122 and RMSE = 0.0303. Its reported uncertainty changed from 0.0114 in training to 0.0117 in testing, while the additional holdout produced MAE = 0.00458.",
     "methodology": [
-      "Acquired experimental solubility data from BigSolDB and retained solute SMILES, solvent SMILES, temperature and measured solubility.",
-      "Generated seven descriptors for each solute and solvent: molecular weight, LogP, TPSA, H-bond donors, H-bond acceptors, aromatic rings and rotatable bonds.",
-      "Removed invalid SMILES and incomplete descriptor rows before modelling.",
-      "Used normalized distributions, correlation heatmaps and scatter plots to understand scale, redundancy and nonlinear trends.",
-      "Benchmarked MLP, Random Forest, XGBoost and Gaussian Process Regression on a consistent feature set.",
-      "Estimated epistemic uncertainty with bootstrap ensembles and used an independent holdout set for additional validation."
+      "Used BigSolDB records: 54,273 measurements, 830 compounds and 138 solvents over 243.15–403.15 K at atmospheric pressure.",
+      "Calculated molecular weight, LogP, TPSA, H-bond donors/acceptors, aromatic rings and rotatable bonds for both solute and solvent.",
+      "Combined the 14 descriptors with temperature to form 15 inputs; screened invalid SMILES and incomplete descriptor rows.",
+      "Inspected normalized distributions, correlations and scatter plots, then used a random 80% training / 20% testing split.",
+      "Benchmarked four regressors, estimated bootstrap-ensemble dispersion and evaluated the selected model on an additional holdout."
     ],
     "engineering": [
-      "Approximately 15 numerical inputs are formed from seven solute descriptors, seven solvent descriptors and temperature.",
-      "The workflow is designed for fast computational screening rather than replacing every rigorous thermodynamic calculation.",
-      "Model choice explicitly considers overfitting, generalization and uncertainty rather than training fit alone.",
-      "External validation provides an additional check beyond the original random train/test split."
+      "The target is the experimental solubility value supplied by the dataset.",
+      "The feature representation captures molecular size, polarity, hydrophobicity, hydrogen bonding and flexibility.",
+      "The random observation split evaluates held-out measurements; compound- or scaffold-wise transfer is a separate validation task.",
+      "Bootstrap dispersion provides an uncertainty indicator; interval calibration was not established in the supplied description."
     ],
     "results": [
-      "Selected MLP: test R² = 0.9122 and test RMSE = 0.0303.",
-      "Training and test uncertainty remained close (~0.0114 vs ~0.0117), indicating stable model dispersion under the reported procedure.",
-      "External holdout validation: MAE = 0.00458.",
-      "Random Forest achieved very strong training performance but a larger generalization drop, illustrating why the best training score was not selected automatically."
+      "MLP: train/test R² = 0.9230/0.9122; train/test RMSE = 0.0291/0.0303.",
+      "Random Forest: test R² = 0.8925 and RMSE = 0.0335.",
+      "XGBoost: test R² = 0.8581 and RMSE = 0.0385; GPR: test R² = 0.2262 and RMSE = 0.0898.",
+      "MLP train/test ensemble uncertainty: 0.0114/0.0117; additional holdout MAE: 0.00458."
     ],
     "tools": [
       "Python",
@@ -269,13 +267,14 @@ const projects = [
       "Gaussian Process Regression",
       "Bootstrap UQ"
     ],
-    "future": "Future work can add scaffold-aware or compound-wise splitting, calibrated prediction intervals, richer molecular fingerprints/embeddings and solvent thermodynamic descriptors for stronger chemical extrapolation."
+    "future": "Specify the target scale, holdout size and chemical overlap, then add compound/scaffold-wise evaluation and calibrated prediction intervals to assess extrapolation to new chemistry.",
+    "note": "The source specifies an 80/20 random split but does not establish the solubility target’s units/transformation or the chemical independence of the additional holdout. Error magnitudes should be read on the reported target scale."
   },
   {
     "id": "vcm",
     "number": "05",
     "title": "Integrated Vinyl Chloride Monomer Production",
-    "subtitle": "Aspen HYSYS V11 process model integrating direct chlorination, oxychlorination, EDC purification, thermal cracking, VCM recovery and internal HCl/EDC recycle loops.",
+    "subtitle": "Integrated Aspen HYSYS V11 flowsheet connecting direct chlorination, oxychlorination, EDC purification and cracking, with VCM recovery and three internal recycle systems.",
     "category": "process",
     "filters": [
       "process"
@@ -303,29 +302,29 @@ const projects = [
         "Internal recycle"
       ]
     ],
-    "overview": "This project reproduces the main industrial route to vinyl chloride monomer in one integrated Aspen HYSYS V11 flowsheet. The simulation begins with ethylene, chlorine, hydrogen chloride, oxygen-containing gas and water; generates 1,2-dichloroethane (EDC) by direct chlorination and oxychlorination; purifies EDC; thermally cracks it to VCM and HCl; and then recovers valuable HCl and EDC for internal recycle.",
-    "challenge": "VCM production is a tightly integrated reaction–separation–recycle problem. The cracking section generates HCl that should be reused in oxychlorination, while recoverable EDC should be returned to the cracking train. These material loops couple the sections strongly, so the complete HYSYS case must converge simultaneously while maintaining realistic reaction, purification and recycle behaviour.",
-    "build": "I built feed preparation, mixing, compression and heat-exchange steps; direct-chlorination and oxychlorination reaction sections; EDC purification and liquid handling; thermal EDC cracking; quench/flash operations; downstream VCM separation; distillation; and recycle loops for HCl and recoverable EDC. The model represents the plant as a complete chemical-process flowsheet rather than an isolated reactor.",
-    "outcome": "The converged simulation produces approximately 45,170 kg/h, or about 45.2 t/h, of VCM in the documented operating case. The integrated flowsheet demonstrates the circular material relationship between EDC production, EDC cracking, HCl recovery and EDC recycle, improving raw-material utilization and providing a basis for energy, utility and process-optimization studies.",
+    "overview": "I developed an integrated vinyl chloride monomer (VCM) process model in Aspen HYSYS V11. The flowsheet produces ethylene dichloride (EDC) through direct chlorination and oxychlorination, purifies and cracks the EDC, then recovers VCM while returning HCl and unconverted EDC to the process.",
+    "challenge": "The reaction and separation sections are coupled through material recycles. HCl generated during cracking supplies oxychlorination, while recovered EDC returns upstream; these loops must converge together with feed conditioning, purification and product recovery.",
+    "build": "I modelled feed mixing, compression, heating, the three reaction routes, EDC recovery, quenching, HCl separation and VCM/EDC purification. Three recycle operations connect EDC recovery, downstream EDC return and HCl return within the same flowsheet.",
+    "outcome": "The documented converged case reports a final VCM product rate of approximately 45,170 kg/h (45.2 t/h). The model demonstrates the material links between EDC production, cracking, purification and internal reactant recovery.",
     "methodology": [
-      "Direct chlorination: ethylene + chlorine → EDC.",
-      "Oxychlorination: ethylene + HCl + oxygen → EDC + water.",
-      "EDC purification combines reaction products before the cracking section.",
-      "Thermal cracking converts purified EDC → VCM + HCl.",
-      "Downstream separation recovers VCM product, HCl and unconverted/recoverable EDC.",
-      "Recycle loops return HCl to oxychlorination and EDC to the appropriate upstream section, requiring whole-flowsheet convergence."
+      "Direct chlorination: C₂H₄ + Cl₂ → C₂H₄Cl₂.",
+      "Oxychlorination: C₂H₄ + 2 HCl + ½ O₂ → C₂H₄Cl₂ + H₂O.",
+      "Combined and purified the EDC-containing reaction streams before cracking.",
+      "EDC cracking: C₂H₄Cl₂ → C₂H₃Cl + HCl, followed by cooling/quenching.",
+      "Separated HCl in COLUMN1 and VCM from heavier EDC-containing material in COLUMN2.",
+      "Converged RCY-1 (EDC recovery), RCY-2 (downstream EDC recycle) and RCY-3 (HCl return)."
     ],
     "engineering": [
-      "Principal ethylene feed in the documented case is ~832 kmol/h (~23,340 kg/h) at ~25 °C and ~152 kPa.",
-      "Direct-chlorination Reactor 1 is shown operating around 60 °C in the recorded simulation.",
-      "The plant contains mixing, heat exchange, compression, flash separation, liquid handling, purification, distillation and recycle operations.",
-      "Material integration is central: generated HCl is treated as a reusable reactant rather than a simple waste stream."
+      "A principal ethylene stream is approximately 832 kmol/h (23,340 kg/h), 25 °C and 152 kPa.",
+      "Direct-chlorination Reactor 1 is shown near 60 °C.",
+      "The documented Reactor 2 volume is approximately 1,053 m³; Reactor 3 volume is approximately 23.43 m³.",
+      "The model includes ethylene, chlorine, EDC, HCl, oxygen, water, VCM and nitrogen.",
+      "Recovered HCl is reused as an oxychlorination reactant; recovered EDC is returned rather than discarded."
     ],
     "results": [
-      "Final VCM product stream: ~45,170 kg/h (~45.2 t/h).",
-      "The model captures all three core reaction pathways: direct chlorination, oxychlorination and EDC cracking.",
-      "Internal HCl and EDC recycle loops increase material utilization and make the model suitable for plant-wide sensitivity studies.",
-      "The integrated case provides a stronger engineering basis than modelling any reaction section independently."
+      "Recorded VCM product rate: approximately 45.2 t/h.",
+      "Three major reaction routes and three recycle operations are represented in one integrated simulation.",
+      "The flowsheet provides a platform for studying feed utilization, separation loads and utility requirements."
     ],
     "tools": [
       "Aspen HYSYS V11",
@@ -334,13 +333,14 @@ const projects = [
       "Recycle convergence",
       "Heat exchange / compression"
     ],
-    "future": "The process can be extended with detailed utility integration, energy optimization, equipment sizing, by-product/impurity treatment, control-loop studies, safety analysis and economic/environmental evaluation."
+    "future": "Extend the case with utility integration, impurity/by-product treatment, equipment sizing, control studies and economic assessment.",
+    "note": "The production rate and equipment values describe the supplied simulation case. They do not establish plant operating performance or an optimized production gain."
   },
   {
     "id": "corrosion",
     "number": "06",
     "title": "CO₂ Corrosion of Carbon Steel",
-    "subtitle": "COMSOL electrochemical transport model coupling aqueous CO₂ chemistry, Nernst–Planck species transport, electrode kinetics and corrosion-rate prediction at the steel–electrolyte interface.",
+    "subtitle": "Stationary COMSOL 6.3 electrochemical model coupling CO₂–water chemistry, Nernst–Planck transport and electrode kinetics across a 50 µm steel-adjacent electrolyte layer.",
     "category": "multiphysics",
     "filters": [
       "multiphysics"
@@ -368,44 +368,43 @@ const projects = [
         "CR at 3 bar, 80 °C"
       ]
     ],
-    "overview": "This project studies CO₂-induced corrosion of carbon steel with a multiphysics electrochemical model in COMSOL 6.3. The model represents a thin electrolyte diffusion layer next to the steel surface and couples CO₂/water chemistry with species transport and anodic/cathodic electrode reactions to calculate corrosion current and convert it into an engineering penetration rate.",
-    "challenge": "CO₂ corrosion is controlled simultaneously by dissolved carbon chemistry, acidity, ionic transport, diffusion, electrochemical kinetics and operating conditions. Changes in CO₂ partial pressure or temperature alter species concentrations and electrode reaction rates, so the corrosion rate cannot be represented accurately by a single uncoupled equation.",
-    "build": "I represented the near-wall electrolyte as a one-dimensional 50 µm diffusion layer and used the Tertiary Current Distribution, Nernst–Planck interface. The chemistry includes dissolved CO₂, carbonic acid, bicarbonate, H⁺, OH⁻ and Fe²⁺. Anodic iron dissolution and cathodic hydrogen reduction are coupled to transport, while Faraday’s law converts corrosion current density into steel penetration rate. A parametric sweep evaluates pressure and temperature effects.",
-    "outcome": "The model predicts a strong increase in corrosion rate with both CO₂ pressure and temperature across the investigated range. At approximately 3 bar CO₂, the documented values are around 0.5 mm/year at 20 °C, 1.3 mm/year at 50 °C and 2.6–2.7 mm/year at 80 °C. The simulation also resolves local chemistry and concentration gradients that explain why bulk and surface conditions can differ.",
+    "overview": "I developed a one-dimensional corrosion model to investigate how CO₂ partial pressure and temperature affect carbon-steel penetration rate and near-surface electrolyte chemistry. The model couples dissolved-species transport, chemical equilibria and anodic/cathodic reactions.",
+    "challenge": "Steel-surface conditions can differ from the bulk solution because reactions create concentration and potential gradients. The study needed to resolve those gradients while linking corrosion current to an engineering material-loss rate.",
+    "build": "I used COMSOL 6.3’s Tertiary Current Distribution, Nernst–Planck interface, imposed bulk concentrations at one end of the diffusion layer and coupled electrode kinetics at the steel boundary. Stationary parametric sweeps covered eight CO₂ pressures and three temperatures.",
+    "outcome": "At approximately 3 bar CO₂, the simulated corrosion rate rises from about 0.5 mm/year at 20 °C to 1.3 mm/year at 50 °C and 2.6–2.7 mm/year at 80 °C. Species and pH profiles expose the local chemical conditions behind this trend within the investigated range.",
     "methodology": [
-      "Defined a 1D electrolyte diffusion layer between the carbon-steel surface and bulk solution.",
-      "Used Nernst–Planck transport to couple molecular diffusion, ionic migration and concentration gradients.",
-      "Represented CO₂ dissolution, carbonic-acid formation/dissociation and water chemistry.",
-      "Applied anodic Fe → Fe²⁺ + 2e⁻ and cathodic hydrogen-reduction kinetics at the metal surface.",
-      "Converted corrosion current density to penetration rate using Faraday’s law.",
-      "Performed a parametric sweep over eight CO₂ partial pressures and three temperatures."
+      "Defined a 50 µm electrolyte layer between the steel surface and the bulk solution.",
+      "Represented CO₂ dissolution, carbonic-acid chemistry and water dissociation with CO₂(aq), H₂CO₃, HCO₃⁻, H⁺, OH⁻ and Fe²⁺.",
+      "Coupled diffusion and ionic migration with electrolyte potential and concentration-dependent electrode kinetics.",
+      "Applied Fe → Fe²⁺ + 2 e⁻ and cathodic hydrogen reduction at the steel boundary.",
+      "Converted corrosion current to penetration rate using Faraday’s law and compared stationary pressure/temperature cases."
     ],
     "engineering": [
-      "Diffusion-layer thickness: 50 µm.",
-      "CO₂ partial-pressure sweep: 0.01, 0.1, 0.5, 1.0, 1.5, 2.0, 2.5 and 3.0 bar.",
-      "Temperatures: 293.15 K (20 °C), 323.15 K (50 °C) and 353.15 K (80 °C).",
-      "Outputs include corrosion rate, electrolyte potential, local pH/species concentrations and electrochemical response."
+      "CO₂ pressure sweep: 0.01, 0.1, 0.5, 1.0, 1.5, 2.0, 2.5 and 3.0 bar.",
+      "Temperature sweep: 293.15, 323.15 and 353.15 K (20, 50 and 80 °C).",
+      "Rate conversion uses two electrons per dissolved Fe atom, steel density near 7,850 kg/m³ and iron molar mass of 55.845 g/mol.",
+      "Outputs include corrosion rate, species profiles, surface/bulk pH, electrolyte potential and electrochemical response."
     ],
     "results": [
-      "At ~3 bar CO₂: ~0.5 mm/y at 20 °C.",
-      "At ~3 bar CO₂: ~1.3 mm/y at 50 °C.",
-      "At ~3 bar CO₂: ~2.6–2.7 mm/y at 80 °C.",
-      "The parametric study demonstrates strong coupling between temperature, CO₂ chemistry, transport and electrochemical kinetics."
+      "At 3 bar CO₂: approximately 0.5 mm/year at 20 °C, 1.3 mm/year at 50 °C and 2.6–2.7 mm/year at 80 °C.",
+      "Predicted rate increases with pressure and temperature across the reported cases.",
+      "Local reaction and transport gradients distinguish surface chemistry from the bulk electrolyte."
     ],
     "tools": [
       "COMSOL Multiphysics 6.3",
-      "Tertiary Current Distribution",
-      "Nernst–Planck",
-      "Parametric Sweep",
-      "Electrochemical kinetics"
+      "Tertiary Current Distribution, Nernst–Planck",
+      "Stationary study",
+      "Parametric sweep",
+      "Faraday-law rate conversion"
     ],
-    "future": "The model can be extended with FeCO₃ scale precipitation, fluid shear/mass-transfer correlations, chloride/salinity effects, pipeline hydrodynamics and validation against laboratory corrosion measurements."
+    "future": "Compare against corrosion measurements and investigate scale precipitation, salinity and flow-dependent mass transfer before extending the model to pipeline conditions.",
+    "note": "The results belong to a stationary 1D diffusion-layer model. The supplied description does not establish experimental validation or a resolved pipeline-flow calculation."
   },
   {
     "id": "oil",
     "number": "07",
     "title": "Oil Degradation & Condition Monitoring",
-    "subtitle": "Large-scale multi-sensor machine-learning workflow for predicting an Oil Degradation Index while screening target leakage and reporting prediction uncertainty.",
+    "subtitle": "Multi-sensor MLP regression estimating an Oil Degradation Index from condition-monitoring measurements, with data-quality analysis, target-leakage screening and an uncertainty indicator.",
     "category": "ai",
     "filters": [
       "ai"
@@ -431,29 +430,28 @@ const projects = [
         "Test RMSE"
       ]
     ],
-    "overview": "This project develops a data-driven framework for estimating lubricant degradation from heterogeneous oil-condition monitoring data. Instead of interpreting viscosity, density, moisture, particles, temperature and dielectric response independently, the model learns their combined nonlinear relationship with an Oil Degradation Index and provides an additional uncertainty indicator.",
-    "challenge": "Lubricant degradation is multivariable and sensor datasets are rarely clean. Missing observations, anomalous readings, different numerical scales and target-derived variables can distort a model. A particularly important part of the project was identifying oil-health parameters that may be directly involved in calculating the target and therefore could introduce target leakage if used naively as predictors.",
-    "build": "I consolidated approximately 258,646 observations with 19 recorded variables, assessed data completeness and anomalous values, grouped features by engineering meaning, screened leakage-prone variables, prepared the numerical predictors and trained an MLP regression model. Performance was assessed on training and test data, while an uncertainty estimate was retained alongside the predicted degradation index.",
-    "outcome": "The reported model achieved train R² ≈ 0.955 with RMSE ≈ 0.77 and test R² ≈ 0.940 with RMSE ≈ 0.85, indicating a relatively small performance drop under the documented evaluation procedure. A mean uncertainty of about 0.658 was also reported, enabling predictions to be interpreted together with a confidence-related indicator.",
+    "overview": "I developed a supervised regression workflow to estimate lubricant degradation from heterogeneous sensor measurements. The study combines rheological, physicochemical, contamination and operating-condition indicators into an Oil Degradation Index prediction.",
+    "challenge": "Oil condition depends on interacting variables, while industrial sensor records contain missing and extreme values. A further concern is target integrity: some recorded oil-health parameters are involved in calculating the degradation index itself.",
+    "build": "I structured approximately 258,646 observations with 19 recorded variables, audited missingness and extreme readings, organized predictors by engineering meaning and developed an MLP regression model. The workflow also examined leakage risks associated with oh_parama, oh_paramb and oh_paramc and reported a prediction-uncertainty indicator.",
+    "outcome": "The documented model achieved train/test R² of approximately 0.955/0.940 and RMSE of 0.77/0.85, with reported mean uncertainty near 0.658. These values describe performance under the supplied evaluation procedure; time-based or independent-machine testing remains a further validation step.",
     "methodology": [
-      "Structured multi-sensor measurements covering humidity/moisture, oil flow, temperatures, ISO cleanliness, particle counts, viscosity, density, dielectric response and oil-health indicators.",
-      "Audited missing data, extreme values, inconsistent records and feature scales before modelling.",
-      "Identified oh_parama / oh_paramb / oh_paramc as potential target-leakage risks because they are described as parameters involved in calculating degradation.",
-      "Organized features into moisture/operating conditions, contamination/cleanliness, rheology, physicochemical properties and thermal condition.",
-      "Used a Multilayer Perceptron to model nonlinear interactions between the selected condition indicators.",
-      "Compared train and test metrics and retained a prediction-uncertainty value for model interpretation."
+      "Consolidated humidity, oil flow, temperature, cleanliness, particle counts, viscosity, density, dielectric response and oil-health measurements.",
+      "Audited missing data, inconsistent records, extreme readings and numerical scales.",
+      "Identified oh_parama, oh_paramb and oh_paramc as potential leakage sources because of their involvement in the target calculation.",
+      "Organized predictors into moisture/operating conditions, contamination, rheology, physicochemical properties and thermal context.",
+      "Prepared the numerical inputs, fitted an MLP, compared training and held-out test errors and retained the reported uncertainty indicator."
     ],
     "engineering": [
-      "Dataset scale: ~258,646 observations and 19 recorded variables including the degradation index.",
-      "Raw data contain meaningful missingness in several measurements, making quality control a core part of the workflow.",
-      "Predictive-maintenance deployment requires careful temporal or independent validation, not only random splits.",
-      "The framework is designed to combine heterogeneous sensor signals into one interpretable degradation estimate."
+      "Dataset: approximately 258,646 observations and 19 recorded variables, including the oh_od degradation target.",
+      "Missingness: approximately 23% for oil flow, 5% for viscosity/density/dielectric measurements and 1% for oil-health temperature.",
+      "An independent-sensor formulation is preferred to avoid reconstructing the target from its own calculation parameters.",
+      "The report does not specify the final predictor list, exact imputation/scaling procedures, MLP architecture or uncertainty-estimation method."
     ],
     "results": [
-      "Train performance: R² ≈ 0.955, RMSE ≈ 0.77.",
-      "Test performance: R² ≈ 0.940, RMSE ≈ 0.85.",
-      "Reported mean uncertainty: ≈0.658.",
-      "The limited train–test gap suggests consistent behaviour under the documented split, while future industrial validation should use a separate machine, oil batch or operating period."
+      "Training: R² ≈ 0.955 and RMSE ≈ 0.77.",
+      "Testing: R² ≈ 0.940 and RMSE ≈ 0.85.",
+      "Reported mean prediction uncertainty: approximately 0.658.",
+      "The limited train–test gap supports consistency under the documented split, without establishing transfer to future machines or oil batches."
     ],
     "tools": [
       "Python",
@@ -462,13 +460,14 @@ const projects = [
       "Data-quality analysis",
       "Uncertainty assessment"
     ],
-    "future": "A stronger industrial deployment would add time-aware validation, independent machine/oil-batch testing, drift monitoring, feature attribution and calibrated alert thresholds for maintenance decisions."
+    "future": "Confirm the final predictors and preprocessing from the implementation, then add chronological splits, independent machine/oil-batch evaluation, uncertainty calibration and drift monitoring.",
+    "note": "The source identifies leakage-prone parameters but does not confirm their exclusion from the scored model. The reported uncertainty is an indicator; its statistical construction and calibration are not documented."
   },
   {
     "id": "distillation",
     "number": "08",
-    "title": "Distillation Vapour-Pressure ML Platform",
-    "subtitle": "Interactive Python/Streamlit engineering application that deploys an ONNX linear-regression model to predict vapour pressure from 17 distillation operating variables.",
+    "title": "Distillation Vapour-Pressure Prediction Platform",
+    "subtitle": "Python/Streamlit application deploying a 17-input ONNX linear regressor, with a column schematic, temperature profiles and interactive vapour-pressure estimates.",
     "category": "ai",
     "filters": [
       "ai",
@@ -497,29 +496,27 @@ const projects = [
         "R² on available dataset"
       ]
     ],
-    "overview": "The project converts historical distillation-column operating data into a lightweight predictive application. The goal is not to replace rigorous thermodynamic VLE calculations; instead, it demonstrates how a statistical relationship embedded in plant-like operating variables can be packaged into a fast engineering estimator with visual context.",
-    "challenge": "The dataset contains multiple temperature, flow, pressure-related and controller measurements that vary together and are strongly correlated. A user needs more than a raw regression coefficient table: the model should accept operating inputs, produce a prediction immediately and show those inputs in the context of the distillation column.",
-    "build": "I analysed a 253-row dataset containing 17 process variables and one VapourPressure target, developed a linear regression model, exported it to ONNX and integrated it into a Streamlit application. The interface allows users to modify operating variables, view the predicted vapour pressure, inspect a 2D column schematic and compare the current temperature profile with a reference profile.",
-    "outcome": "When evaluated over the available dataset, the exported model reports approximately R² = 0.95, MAE = 1.05 and RMSE = 1.53. The ONNX deployment removes the need to retrain the model when the app launches, and the interface demonstrates real-time prediction changes as the user modifies operating conditions.",
+    "overview": "I developed a data-driven application that predicts the VapourPressure target from a distillation-column operating dataset. The interface places the estimate alongside a visual column representation and temperature-profile comparison.",
+    "challenge": "Temperature, flow, pressure-related and controller measurements vary together and are often correlated. The task was to learn their combined statistical relationship with the target and package the fitted model into an accessible engineering interface.",
+    "build": "I analysed 253 observations with 17 process inputs, fitted a linear regression model and exported it to ONNX. A Streamlit application passes edited operating values to the saved model and displays the prediction, current/reference temperature profiles and a temperature-spread diagnostic.",
+    "outcome": "The exported model reports approximately R² = 0.95, MAE = 1.05 and RMSE = 1.53 over the available dataset. Demonstrated input changes produced predictions near 58.10 and 48.33, showing the interactive inference workflow.",
     "methodology": [
-      "Analysed ranges, means, standard deviations, correlations and relationships between 17 inputs and the vapour-pressure target.",
-      "Recognized that several temperature variables are strongly predictive but also correlated with one another.",
-      "Trained a linear regressor and exported the fitted coefficients/intercept to ONNX format.",
-      "Built a Streamlit interface that collects user inputs and passes them directly to the ONNX model.",
-      "Added a column schematic and temperature-profile visualization to communicate the operating condition around the numerical prediction.",
-      "Included a reference temperature profile and a temperature-spread diagnostic as application-level interpretation aids."
+      "Inspected variable ranges, descriptive statistics, input correlations and relationships with VapourPressure.",
+      "Modelled the target using all 17 numerical process inputs in the required ONNX input order.",
+      "Exported the fitted linear regressor with 17 coefficients, one intercept and one output.",
+      "Integrated saved-model inference into Streamlit and linked the numerical result to the column schematic.",
+      "Displayed current/reference temperature profiles and a separate temperature-spread indicator."
     ],
     "engineering": [
-      "Dataset: 253 observations, 17 numerical process inputs and one VapourPressure target.",
-      "Exported ONNX model contains 17 coefficients, one intercept and one predicted output.",
-      "The application separates the data-driven estimator from rigorous thermodynamic equations such as Antoine/Raoult/EOS calculations.",
-      "Demonstrated conditions produced example predictions around 58.10 and 48.33 as operating inputs were changed."
+      "Inputs: Temp1, FlowC1, Temp2, TempC1, Temp3, TempC3, Temp4, PressureC1, OC1, Temp7, Temp8, TempC9, FlowC2, Temp10, FlowC4, Temp11 and Temp12.",
+      "Dataset: 253 observations; prediction target: VapourPressure.",
+      "Strong input correlations limit interpretation of individual coefficients as independent physical effects.",
+      "The estimator learns dataset relationships; it does not implement an Antoine, Raoult or equation-of-state calculation."
     ],
     "results": [
-      "R² ≈ 0.95 on the available dataset.",
-      "MAE ≈ 1.05.",
-      "RMSE ≈ 1.53.",
-      "Model inference is packaged into a visual application, turning a static regression into a usable engineering interface."
+      "Available-dataset performance: R² ≈ 0.95, MAE ≈ 1.05 and RMSE ≈ 1.53.",
+      "Saved ONNX inference avoids retraining when the application starts.",
+      "The demonstration connects operating-input changes to immediate numerical and visual feedback."
     ],
     "tools": [
       "Python",
@@ -528,14 +525,14 @@ const projects = [
       "Linear Regression",
       "Interactive visualization"
     ],
-    "future": "The next validation step is a clearly separated test or time-based dataset, followed by comparison against thermodynamic calculations and possible deployment with real process tags or digital-twin data.",
-    "note": "The reported metrics are performance over the available dataset; the source documentation does not establish a separately documented independent test dataset."
+    "future": "Establish a separate test or chronological dataset, document target units and input limits, and compare predictions against thermodynamic calculations before operational use.",
+    "note": "The supplied description does not establish an independent test dataset. The reported scores therefore describe available-dataset fit, and the prediction examples are retained without an assumed pressure unit."
   },
   {
     "id": "hda",
     "number": "09",
-    "title": "Toluene Alkylation",
-    "subtitle": "COMSOL reaction-engineering study of a non-isothermal toluene reactor, using distributed hydrogen delivery through a membrane to compare reaction behaviour against a conventional plug-flow configuration.",
+    "title": "Toluene Hydrodealkylation in a Membrane Reactor",
+    "subtitle": "Non-isothermal COMSOL plug-flow comparison of inlet-only and membrane-assisted hydrogen delivery, coupling SRK thermodynamics, reaction kinetics and species/energy balances.",
     "category": "multiphysics",
     "filters": [
       "multiphysics",
@@ -543,12 +540,12 @@ const projects = [
     ],
     "tags": [
       "COMSOL",
-      "Toluene",
+      "Hydrodealkylation",
       "Reaction Engineering",
       "Membrane Reactor"
     ],
-    "image": "assets/img/toluene-alkylation-reaction.png",
-    "poster": "assets/img/toluene-alkylation-reaction.png",
+    "image": "assets/img/hda-poster.jpg",
+    "poster": "assets/img/hda-poster.jpg",
     "video": "assets/video/hda-membrane-reactor.mp4",
     "metrics": [
       [
@@ -564,45 +561,46 @@ const projects = [
         "Membrane Δp"
       ]
     ],
-    "overview": "The underlying COMSOL model studies toluene hydrodealkylation to benzene in a non-isothermal gas-phase plug-flow reactor and compares two hydrogen-delivery strategies: conventional inlet-only feeding and continuous addition through a hydrogen-permeable membrane. The portfolio uses the requested 'Toluene Alkylation' title and reaction cover image, while the technical case study describes the hydrodealkylation model contained in the source project.",
-    "challenge": "Hydrogen is consumed by the desired hydrodealkylation reaction and also influences the reversible secondary pathway associated with biphenyl formation. Introducing all hydrogen at the inlet creates a different concentration profile from distributing it along the reactor. The engineering question is whether spatial control of hydrogen availability can improve conversion/selectivity behaviour without confusing the effect of distribution with simply adding more hydrogen.",
-    "build": "I modelled a five-species, gas-phase, non-isothermal plug-flow reactor in COMSOL using the Soave–Redlich–Kwong equation of state. Reaction kinetics, thermodynamics and energy balance are solved together so temperature affects the Arrhenius rates and reaction heat feeds back into temperature. A membrane case adds hydrogen continuously through the reactor wall based on a shell-to-reactor pressure difference.",
-    "outcome": "The framework produces species-flow, concentration, reaction-rate and temperature profiles as functions of reactor volume. It also defines engineering indicators for toluene conversion, benzene yield/selectivity, biphenyl formation and total hydrogen utilization. The project demonstrates a process-intensification concept in which reaction and selective reactant transport are integrated in the same device.",
+    "overview": "I modelled the hydrodealkylation of toluene to benzene and compared a conventional tubular reactor with a hydrogen-permeable membrane reactor. The study examines how distributed hydrogen addition changes species and temperature profiles while accounting for a competing reversible biphenyl pathway.",
+    "challenge": "Toluene conversion alone does not describe reactor performance: benzene can be consumed through biphenyl formation, and extra membrane hydrogen changes both reactant distribution and total hydrogen supply. The comparison must account for conversion, selectivity and hydrogen utilization together.",
+    "build": "I used COMSOL’s Reaction Engineering interface for a gas-phase, non-isothermal PFR containing toluene, hydrogen, benzene, methane and biphenyl. SRK mixture properties, Arrhenius kinetics, a pressure-driven hydrogen source and the energy balance are solved along reactor volume.",
+    "outcome": "The model generates species, reaction-rate and temperature profiles for the two feeding configurations and defines conversion, benzene yield/selectivity and hydrogen-use indicators. It provides a framework for evaluating distributed feeding; the supplied description does not report a numerical improvement in yield or conversion.",
     "methodology": [
-      "Modelled the main reaction C₇H₈ + H₂ → C₆H₆ + CH₄ and a reversible benzene/biphenyl secondary pathway.",
-      "Used a non-isothermal plug-flow formulation with reactor volume as the independent coordinate.",
-      "Calculated mixture thermodynamic properties with the Soave–Redlich–Kwong equation of state.",
-      "Coupled Arrhenius kinetics and energy balance so reaction rate and temperature evolve together.",
-      "Added a distributed membrane hydrogen source driven by the shell-to-reactor pressure difference.",
-      "Defined fair-comparison metrics that account for total hydrogen supplied to the conventional and membrane configurations."
+      "Primary reaction: C₇H₈ + H₂ → C₆H₆ + CH₄.",
+      "Secondary reaction: 2 C₆H₆ ⇌ C₁₂H₁₀ + H₂.",
+      "Used reactor volume as the independent coordinate for species-flow and non-isothermal energy balances.",
+      "Coupled SRK thermodynamic properties to temperature-dependent kinetics and reaction enthalpies.",
+      "Compared zero wall addition with a distributed hydrogen source dependent on membrane area, pressure difference and shell-side concentration.",
+      "Included hydrogen-carried enthalpy and tracked total inlet-plus-membrane hydrogen supply for a fair comparison."
     ],
     "engineering": [
-      "Reference inlet temperature: ~1200 K.",
-      "Reactor pressure: ~2 atm in the documented setup.",
-      "Membrane driving pressure difference: ~50.66 kPa.",
-      "Outputs include toluene conversion, benzene yield/selectivity, biphenyl formation, hydrogen concentration/utilization and temperature profiles."
+      "Reference inlet temperature: 1,200 K; reactor pressure: 2 atm; shell-side hydrogen pressure: 2.5 atm.",
+      "Inlet toluene and hydrogen flows: 10 mol/s each; inlet H₂/toluene ratio: 1.",
+      "Membrane driving pressure: 0.5 atm, approximately 50.66 kPa.",
+      "Primary kinetics: first order in toluene and half order in normalized hydrogen concentration; activation energy: 228.2 kJ/mol.",
+      "Outputs are plotted against reactor volume (m³), with concentration in mol/m³ and temperature in K."
     ],
     "results": [
-      "The model enables direct comparison of inlet-only versus distributed hydrogen delivery.",
-      "Distributed feeding changes the local hydrogen environment as the reaction proceeds, creating an additional process-control degree of freedom.",
-      "The plug-flow formulation is computationally efficient for kinetics, sensitivity and optimization studies.",
-      "The source model is a reaction-engineering model and does not explicitly resolve detailed 2D/3D membrane-pore or shell-side hydrodynamics."
+      "Direct comparison of inlet-only and distributed hydrogen delivery within one reaction/thermodynamic framework.",
+      "Profiles track toluene consumption, benzene and methane formation, biphenyl behaviour and thermal evolution.",
+      "Total hydrogen accounting separates a distribution effect from the effect of adding more reactant."
     ],
     "tools": [
       "COMSOL Multiphysics",
       "Reaction Engineering",
-      "SRK thermodynamics",
+      "Soave–Redlich–Kwong EOS",
       "Non-isothermal PFR",
-      "Membrane mass transfer"
+      "Membrane source and energy balances"
     ],
-    "future": "The next fidelity level would add 2D/3D transport, detailed membrane permeation, shell-side hydrodynamics and optimization under equal total hydrogen input.",
-    "note": "The source project is hydrodealkylation; the displayed title and alkylation reaction cover are kept because you explicitly requested that portfolio presentation."
+    "future": "Quantify performance under equal total hydrogen input, study membrane/operating sensitivities and extend to radial transport or shell-side hydrodynamics where needed.",
+    "note": "This is a reaction-engineering PFR model. It does not resolve membrane pores, radial velocity fields or full 2D/3D shell-side transport.",
+    "videoFit": "contain"
   },
   {
     "id": "methane-co2-carbon",
     "number": "10",
-    "title": "Catalytic Methane–CO₂ Conversion to Syngas & Graphene/Carbon",
-    "subtitle": "COMSOL reactor-model workflow for dry reforming and carbon formation, structured as a physics-based evaluator for catalyst and operating-condition screening.",
+    "title": "Catalytic Methane–CO₂ Conversion to Syngas & Carbon",
+    "subtitle": "COMSOL multiphysics reactor evaluator coupling dry reforming, carbon-forming pathways, transport and catalyst-bed changes for automated catalyst and operating-condition screening.",
     "category": "multiphysics",
     "filters": [
       "multiphysics",
@@ -631,42 +629,43 @@ const projects = [
         "Reactor evaluator"
       ]
     ],
-    "overview": "This project investigates catalytic conversion of methane and carbon dioxide toward syngas while also considering solid-carbon formation with graphene/carbon-oriented output. The purpose is to move beyond a simple equilibrium calculation by using a COMSOL reactor model that couples reaction behaviour with transport and thermal effects and can be reused as an evaluator for comparing catalyst and operating-condition choices.",
-    "challenge": "Methane–CO₂ conversion involves competing engineering objectives. High gas-phase conversion and syngas production must be considered together with carbon formation, heat demand and catalyst-dependent behaviour. A useful model therefore needs to preserve the physical coupling between reaction kinetics, heat transfer, mass transport and catalyst state rather than treating catalyst selection as an isolated categorical label.",
-    "build": "I developed a COMSOL reactor model for dry reforming and carbon formation and structured the simulation so catalyst compositions and operating conditions can be changed systematically. The model couples transport, reaction kinetics and thermal behaviour, then returns engineering outputs that can be compared across cases. This creates the foundation for simulator-driven catalyst screening rather than relying only on trial-and-error experiments.",
-    "outcome": "The workflow supports comparative evaluation of conditions that favour syngas production while monitoring solid-carbon/graphene-oriented output. Its main portfolio value is the evaluator architecture: a physics-based COMSOL model can be linked later to DOE, active-learning or optimization methods so expensive simulation calls are concentrated in the most informative regions of the design space.",
+    "overview": "I developed a COMSOL reactor model to investigate methane–CO₂ conversion into syngas while tracking solid-carbon formation. The project combines catalytic reaction engineering with a computational evaluation workflow for comparing catalyst formulations and operating conditions.",
+    "challenge": "Gas conversion, H₂/CO ratio, carbon formation and catalyst stability create competing objectives. Carbon accumulation can alter bed porosity, permeability and transport, so catalyst screening needs to consider both reaction performance and evolving bed behaviour.",
+    "build": "I coupled reaction kinetics, heat and mass transfer, fluid flow and porous-media behaviour. Catalyst-dependent inputs and operating conditions can be supplied to the evaluator, which returns conversion, production, carbon-yield and deactivation indicators for comparison.",
+    "outcome": "The work provides an automated simulation-evaluation framework for studying syngas/carbon trade-offs and catalyst behaviour. The supplied description establishes the model architecture and screening capability without reporting numerical conversion gains, an optimum catalyst or experimentally verified carbon structure.",
     "methodology": [
-      "Defined the reacting methane–CO₂ system and catalytic reactor domain in COMSOL.",
-      "Coupled reaction kinetics with heat and mass transport so temperature and concentration changes influence reaction behaviour.",
-      "Included solid-carbon formation as an explicit performance dimension rather than treating it only as an unmodelled side effect.",
-      "Structured catalyst-dependent parameters and operating conditions so multiple candidate configurations can be compared using the same evaluator.",
-      "Extracted output quantities suitable for ranking cases by syngas and carbon-oriented performance."
+      "Dry reforming: CH₄ + CO₂ ⇌ 2 CO + 2 H₂.",
+      "Carbon-forming routes include CH₄ → C(s) + 2 H₂ and 2 CO ⇌ C(s) + CO₂.",
+      "Coupled reaction, fluid/porous-media transport and thermal behaviour in the reactor.",
+      "Represented carbon-accumulation effects on catalyst-bed porosity, permeability and transport.",
+      "Structured automated candidate inputs and output extraction for repeatable catalyst/process evaluation."
     ],
     "engineering": [
-      "Main feed variables are methane and CO₂ conditions together with catalyst-dependent properties and reactor operating conditions.",
-      "Primary outputs are gas-phase conversion/syngas indicators, carbon formation and thermal/reactor behaviour.",
-      "The same simulator structure can support catalyst composition screening and later closed-loop optimization.",
-      "The project bridges reaction engineering, materials development and scientific optimization."
+      "Candidate inputs include catalyst composition/support, kinetics, temperature, pressure, inlet composition, gas velocity, porosity and permeability.",
+      "Outputs include CH₄/CO₂ conversion, H₂/CO production and ratio, carbon yield, reaction rate and deactivation indicators.",
+      "The evaluator is intended to support DOE, ML, Bayesian optimization and multi-objective optimization.",
+      "Solid-carbon formation is an R&D objective alongside syngas production; graphene-like structure remains a characterization question."
     ],
     "results": [
-      "The model provides a repeatable evaluator for comparing catalyst and operating-condition combinations.",
-      "It creates a physics-based pathway for reducing experimental search space before higher-cost validation.",
-      "The project is positioned as an R&D screening and optimization foundation; no unsupported final catalyst-performance claim is presented in the portfolio."
+      "Established a common evaluator for comparing catalyst and operating-condition candidates.",
+      "Linked carbon formation to catalyst-bed changes rather than treating deposition as a standalone output.",
+      "Defined objectives balancing conversion, syngas ratio, useful carbon production and catalyst stability."
     ],
     "tools": [
       "COMSOL Multiphysics",
-      "Reaction engineering",
-      "Heat & mass transport",
-      "Catalyst screening",
-      "Scientific optimization-ready workflow"
+      "Catalytic reaction kinetics",
+      "Heat and mass transport",
+      "Porous-media flow",
+      "Automated simulation evaluation"
     ],
-    "future": "The evaluator can be connected to DOE/RSM, Bayesian optimization or active learning, then validated against experimental methane conversion, H₂/CO ratio, carbon yield and carbon-structure characterization."
+    "future": "Run documented screening/optimization campaigns and validate conversion, H₂/CO ratio, carbon yield and deactivation against experiments, including characterization of the recovered carbon.",
+    "note": "The model tracks carbon formation. A graphene/graphitic product claim requires carbon-structure evidence; no quantified experimental yield or completed optimization result is given in the supplied description."
   },
   {
     "id": "co2-battery",
     "number": "11",
     "title": "CO₂ Battery & Packed-Bed Thermal Energy Storage",
-    "subtitle": "Integrated 10 MW / 60 MWh long-duration energy-storage project combining Aspen Plus thermodynamics, COMSOL packed-bed TES, PIPESIM/OLGA flow assurance and AutoCAD Plant 3D process design.",
+    "subtitle": "10 MW / 60 MWh CO₂ storage study integrating Aspen Plus cycle simulation, COMSOL transient packed-bed TES, PIPESIM/OLGA flow analysis and Plant 3D engineering.",
     "category": "process",
     "filters": [
       "process",
@@ -695,32 +694,29 @@ const projects = [
         "Storage duration"
       ]
     ],
-    "overview": "This project develops a complete engineering workflow for a long-duration CO₂ Battery intended to store variable renewable electricity. The system is rated at approximately 10 MW / 60 MWh for about six hours of storage and follows the cycle from gaseous CO₂ compression and heat recovery through liquefaction/storage, high-pressure liquid pumping, thermal re-heating and turbine expansion. The work extends beyond thermodynamic simulation into packed-bed thermal storage, hydraulic analysis, transient flow assurance, PFD/P&ID development and preliminary plant layout.",
-    "challenge": "A practical CO₂ Battery must manage large pressure changes, gas/liquid phase transitions, compression heat, thermal-storage utilization, hydraulic losses and dynamic charge/discharge transitions. It is not enough to show that the thermodynamic cycle closes: compressors, pumps, heat exchangers, storage vessels, TES, turbines, pipelines, valves and control instrumentation must be treated as one integrated engineering system.",
-    "build": "I modelled the complete charge and discharge cycle in Aspen Plus, including multi-stage compression, intercooling, condensation, liquid CO₂ storage, high-pressure pumping, thermal recovery, evaporation/heating and turbine expansion. A dedicated COMSOL packed-bed TES model resolves transient CO₂–solid heat transfer and thermal-front propagation. PIPESIM was used for steady-state hydraulics, OLGA for dynamic/transient transport scenarios, and AutoCAD Plant 3D for PFD, P&ID, instrumentation and preliminary spatial layout.",
-    "outcome": "The optimized Aspen Plus case reached approximately 69.3% round-trip efficiency, within the investigated 65–70% target range. The discharge turbine train was configured for approximately 10 MW combined electrical output. The integrated workflow links process concept, thermodynamic design, TES behaviour, flow assurance and plant engineering, providing a basis for later equipment sizing, HAZOP/HAZID, techno-economics, renewable integration and digital-twin/AI optimization.",
+    "overview": "I developed an engineering model of a CO₂ Battery targeting 10 MW output and 60 MWh storage, or approximately six hours. The workflow follows compression, heat recovery, liquefaction, storage, liquid pumping, reheating and turbine expansion, then extends to thermal storage, piping and plant arrangement.",
+    "challenge": "The cycle combines large pressure/density changes, phase transitions and recovered compression heat. Thermodynamic performance therefore needs to be considered alongside TES utilization, hydraulic losses, transient operation and equipment connectivity.",
+    "build": "I modelled charge/discharge cycles in Aspen Plus, a transient CO₂/solid packed-bed TES in COMSOL, steady hydraulics in PIPESIM and transient flow scenarios in OLGA. I also developed PFD/P&ID content and a preliminary equipment/piping layout in AutoCAD Plant 3D.",
+    "outcome": "The optimized simulation case reports approximately 69.3% round-trip efficiency, within the investigated 65–70% target range. The turbine train was configured for approximately 10 MW combined electrical output. The result is a simulation/design workflow; detailed equipment and operating validation remain subsequent tasks.",
     "methodology": [
-      "Charge cycle: CO₂ dome/gas storage → multi-stage compression → intercooling and heat recovery → thermal-energy storage → condensation/liquefaction → liquid CO₂ storage.",
-      "Discharge cycle: liquid CO₂ storage → high-pressure pump → heating/evaporation using stored heat → turbine expansion → generator → return to CO₂ dome.",
-      "Calculated compressor power, pump power, heat-exchanger duties, turbine generation, enthalpy, vapor fraction and phase behaviour in Aspen Plus.",
-      "Built a transient packed-bed TES model in COMSOL to track temperature distribution, thermal-front movement, convective heat transfer and storage utilization.",
-      "Used PIPESIM to evaluate CO₂ network pressure losses, velocity, pipe diameter/length, elevation and density effects under steady operation.",
-      "Used OLGA to investigate start-up, charge/discharge transitions, flow-rate changes, pressure transients and possible dynamic phase changes.",
-      "Translated the process into PFD/P&ID and preliminary Plant 3D layout including equipment, piping, valves, measurement and control concepts."
+      "Charge: gas storage → multi-stage compression → intercooling/heat recovery → TES → condensation → liquid CO₂ storage.",
+      "Discharge: liquid storage → high-pressure pumping → heating/evaporation with recovered heat → turbine generation → gas storage.",
+      "Calculated compressor/pump power, heat-exchanger duties, turbine output and CO₂ temperature, pressure, enthalpy and vapour fraction.",
+      "Resolved packed-bed temperature profiles and thermal-front propagation over charge/discharge cycles.",
+      "Extended the process through steady/transient hydraulics, instrumentation concepts and preliminary layout."
     ],
     "engineering": [
-      "Charging flow: ~200,000 kg/h CO₂.",
-      "Discharging flow: ~170,000 kg/h CO₂.",
-      "High-pressure operation reaches approximately 85–110 bar; liquid CO₂ is pumped to around 110 bar during discharge.",
-      "Packed-bed TES hot-side temperature reaches approximately 180 °C in the documented design.",
-      "Turbine stages are configured for ~10 MW combined output.",
-      "Instrumentation concepts include PT, TT, FT, LT plus PCV/FCV/TCV loops around the major equipment and storage sections."
+      "Charging/discharging flows: approximately 200,000/170,000 kg/h CO₂.",
+      "High-pressure conditions: approximately 85–110 bar; discharge liquid pump outlet near 110 bar.",
+      "TES hot-side temperature: approximately 180 °C.",
+      "Source RTE definition: electrical energy recovered divided by electrical energy consumed during charging.",
+      "P&ID concepts include PT/TT/FT/LT measurements and pressure/flow/temperature control valves."
     ],
     "results": [
-      "Optimized round-trip efficiency: ~69.3%.",
-      "Target energy rating: 10 MW / 60 MWh for ~6 hours.",
-      "Compression heat is recovered into TES rather than being fully rejected, then returned to the high-pressure CO₂ before turbine expansion.",
-      "The multi-software workflow bridges ideal thermodynamic modelling with thermal storage, piping hydraulics, dynamic flow assurance and process/plant engineering."
+      "Reported optimized-case RTE: approximately 69.3%.",
+      "Design target: 10 MW / 60 MWh, corresponding to approximately six hours.",
+      "Compression heat is stored for reuse in reheating the discharge CO₂ stream.",
+      "The workflow connects cycle thermodynamics, transient TES, transport analysis and preliminary plant engineering."
     ],
     "tools": [
       "Aspen Plus",
@@ -730,13 +726,14 @@ const projects = [
       "AutoCAD Plant 3D",
       "PFD / P&ID"
     ],
-    "future": "The documented framework is ready for further development through PV integration, techno-economic analysis and LCOS/LCOE, detailed equipment sizing, HAZOP/HAZID, control-system design, optimization, digital-twin implementation and AI-assisted operation."
+    "future": "Develop detailed equipment sizing, renewable integration, control design, HAZOP/HAZID and techno-economics/LCOS. Document cycle durations, storage inventory and electrical/auxiliary boundaries alongside any further RTE comparison.",
+    "note": "The 10 MW / 60 MWh rating is a design target and 69.3% is a simulation-case result. The supplied description does not fully specify auxiliary-load accounting or provide an independently verified plant efficiency."
   },
   {
     "id": "solarinc",
     "number": "12",
     "title": "Solarinc — AI-Powered Solar Digital Twin",
-    "subtitle": "Intelligent solar-energy monitoring and optimization platform combining AI, digital twins, IoT telemetry, computer vision and predictive analytics for photovoltaic assets.",
+    "subtitle": "Solar digital-twin and monitoring concept combining IoT measurements, machine learning, visual inspection and smart-tracker analytics for photovoltaic asset management.",
     "category": "ai",
     "filters": [
       "ai",
@@ -768,30 +765,27 @@ const projects = [
         "Asset management"
       ]
     ],
-    "overview": "Solarinc is an intelligent solar-energy monitoring and optimization platform designed to improve the operational performance, reliability and efficiency of photovoltaic systems. It moves beyond conventional monitoring by comparing environmental conditions, equipment behaviour, historical performance and real-time measurements with expected system behaviour to identify losses, detect abnormal operation and support maintenance decisions.",
-    "challenge": "Photovoltaic performance is affected by interacting environmental and operational factors including irradiance, temperature, dust and soiling, tracker position, weather, degradation and equipment anomalies. In hot and arid regions these effects can change rapidly, so operators need more than a production dashboard: they need a system that can locate a problem, estimate its severity and energy impact, and recommend the next action.",
-    "build": "I developed the Solarinc concept as an integrated AI and solar digital-twin platform. The workflow combines IoT measurements, environmental and electrical variables, a controllable 3D PV-system representation, machine-learning analytics, visual inspection data and smart-tracker analysis. The interface organizes asset intelligence, forecast intelligence, storage intelligence and digital-twin control into a single engineering environment.",
-    "outcome": "The platform creates a foundation for predictive solar-asset management. It is designed to forecast energy yield, compare expected and actual performance, identify abnormal behaviour, assess degradation and tracker inefficiency, and translate raw telemetry into actionable engineering information for operators, engineers, maintenance teams and energy managers.",
+    "overview": "I developed Solarinc as a solar-asset monitoring and digital-twin concept that combines environmental, electrical and operational information. Its objective is to compare expected and observed photovoltaic behaviour and turn performance deviations into useful maintenance and operating decisions.",
+    "challenge": "Irradiance, module temperature, dust, weather, degradation and tracker position can affect production together. The platform needs to connect a detected deviation with its location, severity, likely energy impact and a practical next action.",
+    "build": "I structured the platform around IoT telemetry, a digital representation of the PV system, performance forecasting, anomaly/degradation analysis, visual-inspection inputs and smart-tracker evaluation. The workflow links monitoring with prediction and engineering interpretation.",
+    "outcome": "Solarinc defines an integrated route from asset data to fault/loss assessment and maintenance support. The supplied material describes the platform and its intended capabilities; quantified forecasting accuracy, recoverable energy and operating savings are not reported.",
     "methodology": [
-      "Collect operational and environmental variables including irradiance, ambient/module temperature, weather, panel orientation, tracker angles, electrical production and historical performance indicators.",
-      "Combine IoT telemetry with a digital-twin representation of the photovoltaic system and compare measured behaviour against expected operating behaviour.",
-      "Apply machine-learning workflows for yield forecasting, performance prediction, anomaly detection, degradation analysis and tracker-performance evaluation.",
-      "Use computer-vision and image-analysis inputs to complement sensor-based monitoring and support visible-defect or abnormal-condition screening.",
-      "Estimate the location, severity and energy impact of detected performance deviations before presenting decision-support information.",
-      "Evaluate solar position, irradiance, weather and tracker orientation to support improved energy capture throughout the day."
+      "Collect irradiance, ambient/module temperature, weather, orientation/tracker angles, electrical output and historical records.",
+      "Compare measurements with expected digital-twin behaviour to identify deviations.",
+      "Use ML workflows for yield forecasting, performance prediction, anomaly detection and degradation analysis.",
+      "Complement telemetry with images and visual-inspection information.",
+      "Relate detected issues to location, severity, estimated loss and recommended action; evaluate tracker-position inefficiency."
     ],
     "engineering": [
-      "Primary inputs include solar irradiance, temperature, humidity/weather, production telemetry, servo/tracker position and historical performance data.",
-      "The 3D digital-twin interface supports scene controls, telemetry simulation, capture/export and synthetic-dataset generation.",
-      "Target fault and loss modes include dust/soiling, thermal losses, overheating, abnormal power production, degradation, tracker-position errors and equipment anomalies.",
-      "The physical prototype demonstrates a compact solar panel with tracking hardware, sensors, control electronics and connected data acquisition.",
-      "The platform is particularly relevant to hot and arid operating environments affected by high temperature, dust and sandstorms."
+      "Target conditions include soiling, overheating, abnormal production, degradation, tracking errors and equipment anomalies.",
+      "Intended users include solar operators, engineers, maintenance teams and energy managers.",
+      "The concept addresses hot and arid environments where heat, dust and variable weather affect performance.",
+      "Predictive monitoring and tracker analysis depend on representative operational records and validation."
     ],
     "results": [
-      "Unifies monitoring, prediction, anomaly detection and digital-twin control in one solar-asset workflow.",
-      "Supports a transition from reactive maintenance toward predictive, data-driven maintenance planning.",
-      "Provides a structured path from detected deviation to estimated loss, likely cause and recommended engineering action.",
-      "Connects a physical solar-tracking prototype with a software environment for future validation, forecasting and optimization studies."
+      "Defined a common workflow for monitoring, forecasting, anomaly analysis and digital-twin interpretation.",
+      "Connected asset-level deviations with proposed loss assessment and maintenance decisions.",
+      "Established a development path toward predictive solar-asset management and smart tracking."
     ],
     "tools": [
       "Artificial Intelligence / Machine Learning",
@@ -802,8 +796,8 @@ const projects = [
       "Smart Solar Tracking",
       "3D visualization"
     ],
-    "future": "Next development should connect longer-term field data to the digital twin, validate forecasting and fault-detection performance against labelled operating events, quantify recoverable energy and maintenance savings, and evaluate the system under representative hot, dusty and variable-weather conditions.",
-    "note": "The portfolio presents the Solarinc platform architecture and prototype. Production-scale performance, fault-detection accuracy and quantified energy or cost savings require field deployment and validation.",
+    "future": "Connect longer-term field records, validate forecasts and labelled fault events, and quantify energy recovery, maintenance benefit and tracker performance under representative conditions.",
+    "note": "The supplied description presents the platform architecture and intended functions. Production-scale performance and quantified savings require field validation.",
     "links": [
       {
         "label": "Visit the Solarinc YouTube channel",
@@ -813,6 +807,57 @@ const projects = [
   }
 ];
 
+
+const siteHeader = document.querySelector('.site-header');
+const navToggle = document.querySelector('.nav-toggle');
+const primaryNav = document.querySelector('#primaryNav');
+const compactNavigation = window.matchMedia('(max-width: 980px)');
+
+function setNavigationOpen(open, restoreFocus = false) {
+  siteHeader.classList.toggle('is-menu-open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  navToggle.querySelector('.nav-toggle-label').textContent = open ? 'Close' : 'Menu';
+  if (restoreFocus) navToggle.focus();
+}
+
+siteHeader.classList.add('has-mobile-nav');
+navToggle.addEventListener('click', () => {
+  setNavigationOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+});
+
+primaryNav.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !compactNavigation.matches) return;
+  setNavigationOpen(false);
+  const target = document.querySelector(link.getAttribute('href'));
+  if (target) {
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+});
+
+document.addEventListener('click', event => {
+  if (!siteHeader.contains(event.target)) setNavigationOpen(false);
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && siteHeader.classList.contains('is-menu-open')) {
+    setNavigationOpen(false, true);
+  }
+});
+
+siteHeader.addEventListener('focusout', event => {
+  if (!siteHeader.contains(event.relatedTarget)) setNavigationOpen(false);
+});
+
+compactNavigation.addEventListener('change', () => {
+  const focusInNavigation = primaryNav.contains(document.activeElement);
+  const focusOnToggle = document.activeElement === navToggle;
+  setNavigationOpen(false);
+  if (compactNavigation.matches && focusInNavigation) navToggle.focus();
+  if (!compactNavigation.matches && focusOnToggle) primaryNav.querySelector('a').focus();
+});
 
 const featuredEl = document.querySelector('#featuredProjects');
 const gridEl = document.querySelector('#projectGrid');
@@ -912,14 +957,19 @@ function openProject(id) {
       ${p.note ? `<div class="case-note"><strong>Validation / scope note</strong><span>${p.note}</span></div>` : ''}
     </div>`;
   dialog.showModal();
+  dialog.scrollTop = 0;
   document.body.style.overflow = 'hidden';
 }
 
-function closeDialog() {
-  const vid = dialog.querySelector('video');
-  if (vid) vid.pause();
-  dialog.close();
+function resetDialogState() {
+  const video = dialog.querySelector('video');
+  if (video) video.pause();
   document.body.style.overflow = '';
+}
+
+function closeDialog() {
+  resetDialogState();
+  dialog.close();
 }
 
 document.addEventListener('click', e => {
@@ -928,18 +978,89 @@ document.addEventListener('click', e => {
 });
 closeButton.addEventListener('click', closeDialog);
 dialog.addEventListener('click', e => { if (e.target === dialog) closeDialog(); });
-dialog.addEventListener('close', () => { document.body.style.overflow = ''; });
+dialog.addEventListener('cancel', resetDialogState);
+dialog.addEventListener('close', resetDialogState);
 
-const filterButtons = [...document.querySelectorAll('.filter')];
-filterButtons.forEach(btn => btn.addEventListener('click', () => {
-  filterButtons.forEach(b => b.classList.remove('is-active'));
-  btn.classList.add('is-active');
-  const filter = btn.dataset.filter;
-  [...gridEl.children].forEach(card => {
-    const show = filter === 'all' || card.dataset.category.split(' ').includes(filter);
-    card.classList.toggle('is-hidden', !show);
+// ---- Category filters, drawn as glass folders ------------------------------
+// Each folder holds thumbnails of its projects; the selected folder opens and
+// fans them out, and clicking a thumbnail opens that case study.
+const shortTitles = {
+  refinery: 'Integrated refinery',
+  zeolite: 'Zeolite synthesis ML',
+  exchanger: 'Baffled heat exchanger',
+  solubility: 'Solubility prediction',
+  vcm: 'VCM production',
+  corrosion: 'CO₂ corrosion',
+  oil: 'Oil degradation',
+  distillation: 'Distillation predictor',
+  hda: 'HDA membrane reactor',
+  'methane-co2-carbon': 'Methane–CO₂ to syngas',
+  'co2-battery': 'CO₂ Battery',
+  solarinc: 'Solarinc digital twin'
+};
+
+const folderCategories = [
+  {
+    filter: 'all',
+    label: 'All projects',
+    seed: 3,
+    art: { style: 'streak', colors: ['#f4f7fb', '#cfdcef', '#6f97d6', '#2159b5', '#142b45', '#3f7fc4', '#dce7f5'], scale: 0.7, warp: 1.4, angle: -0.62, gloss: 0.2, veins: 0 }
+  },
+  {
+    filter: 'process',
+    label: 'Process simulation',
+    seed: 7,
+    art: { style: 'marble', colors: ['#0d1826', '#1d3550', '#4f6f93', '#2a1c18', '#b5562c', '#f0a15e', '#fbe3c4'], scale: 0.7, warp: 3.2, angle: -0.5, gloss: 0.5, veins: 0.5 }
+  },
+  {
+    filter: 'multiphysics',
+    label: 'Multiphysics',
+    seed: 11,
+    art: { style: 'marble', colors: ['#061416', '#0f3a3c', '#118279', '#0e2230', '#2f8fb0', '#9fd8d2', '#eef8f6'], scale: 0.72, warp: 3.4, angle: 0.8, gloss: 0.5, veins: 0.45 }
+  },
+  {
+    filter: 'ai',
+    label: 'AI & ML',
+    seed: 5,
+    art: { style: 'streak', colors: ['#f1effa', '#c9c3ee', '#6f63c9', '#1d1a3f', '#2159b5', '#8fb3ea', '#eef3fb'], scale: 0.7, warp: 1.6, angle: 0.35, gloss: 0.25, veins: 0 }
+  }
+];
+
+const inCategory = (project, filter) => filter === 'all' || project.filters.includes(filter);
+const folderFiltersEl = document.querySelector('#folderFilters');
+
+const folders = folderCategories.map((category, index) => {
+  const members = projects.filter(p => inCategory(p, category.filter));
+  // "All" shows the featured work; each domain shows its first four projects.
+  const shown = (category.filter === 'all' ? projects.filter(p => p.featured) : members).slice(0, 4);
+  const folder = GlassFolder.create({
+    label: category.label,
+    meta: `${members.length} projects`,
+    art: category.art,
+    seed: category.seed,
+    appearDelay: index * 120,
+    // the first project sits at the front of the stack, nearest the glass
+    files: shown.reverse().map(p => ({
+      name: shortTitles[p.id] || p.title,
+      meta: p.number,
+      image: p.image,
+      projectId: p.id,
+      title: p.title
+    })),
+    onSelect: () => setFilter(category.filter)
   });
-}));
+  folderFiltersEl.append(folder.el);
+  return { filter: category.filter, folder };
+});
+
+function setFilter(filter) {
+  folders.forEach(entry => entry.folder.setActive(entry.filter === filter));
+  [...gridEl.children].forEach(card => {
+    card.classList.toggle('is-hidden', !inCategory({ filters: card.dataset.category.split(' ') }, filter));
+  });
+}
+
+setFilter('all');
 
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
