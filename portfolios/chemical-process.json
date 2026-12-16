@@ -16,7 +16,9 @@
   "cv": { "source": "portfolios/cv/chemical-process.pdf", "file": "Ishak-Seddiki-CV-Chemical-Process-Engineer.pdf" },
 
   "hero": {
-    "role": "Chemical process engineer. Refinery and chemical process modelling with Aspen HYSYS, Aspen Plus, DWSIM and COMSOL, optimized for yield, efficiency and sustainability.",
+    "title": "Chemical Process Engineer",
+    "lead": "Refinery and chemical process modelling with Aspen HYSYS, Aspen Plus, DWSIM and COMSOL, optimized for yield, efficiency and sustainability.",
+    "chips": ["MSc Process Engineering", "Sonatrach internships", "Aspen HYSYS · Aspen Plus · COMSOL", "Blida, Algeria"],
     "secondary": "cv"
   },
 

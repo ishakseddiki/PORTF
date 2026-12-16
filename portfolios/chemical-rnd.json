@@ -16,7 +16,9 @@
   "cv": { "source": "portfolios/cv/chemical-rnd.pdf", "file": "Ishak-Seddiki-CV-Chemical-RnD-Engineer.pdf" },
 
   "hero": {
-    "role": "Chemical R&D engineer. Multiphysics modelling and Bayesian optimization for hydrogen, CO₂ utilization, corrosion control, energy storage and materials discovery.",
+    "title": "Chemical R&D Engineer",
+    "lead": "Multiphysics modelling and Bayesian optimization for hydrogen, CO₂ utilization, corrosion control, energy storage and materials discovery.",
+    "chips": ["MSc Process Engineering", "Sonatrach internships", "COMSOL · Python · BoTorch", "Blida, Algeria"],
     "secondary": "cv"
   },
 

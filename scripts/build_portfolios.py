@@ -371,20 +371,20 @@ def build_home(profile, shared):
 {header(nav, cv, "#top")}
 
   <main>
-    <section class="hero section-shell" aria-labelledby="hero-title">
-      <div class="hero-copy reveal">
-        <h1 id="hero-title">ISHAK<br><em>SEDDIKI</em></h1>
-        <p class="hero-role">{h(profile["hero"]["role"])}</p>
+    <section class="hero hero-profile section-shell" aria-labelledby="hero-title">
+      <div class="hero-photo reveal">
+        <img src="{root}assets/img/portrait.webp" alt="Portrait of Ishak Seddiki" width="633" height="580" />
+      </div>
+      <div class="hero-copy reveal" data-delay="1">
+        <h1 id="hero-title">ISHAK <em>SEDDIKI</em></h1>
+        <p class="hero-title">{h(profile["hero"]["title"])}</p>
+        <p class="hero-role">{h(profile["hero"]["lead"])}</p>
+        <ul class="hero-chips" aria-label="At a glance">
+{chr(10).join(f'          <li>{h(c)}</li>' for c in profile["hero"]["chips"])}
+        </ul>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore selected work</a>
           {secondary}
-        </div>
-      </div>
-
-      <div class="hero-visual reveal" data-delay="1">
-        <div class="portrait-wrap">
-          <div class="portrait-grid" aria-hidden="true"></div>
-          <img src="{root}assets/img/portrait.webp" alt="Portrait of Ishak Seddiki" width="633" height="580" />
         </div>
       </div>
     </section>
