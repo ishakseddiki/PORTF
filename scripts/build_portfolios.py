@@ -379,9 +379,6 @@ def build_home(profile, shared):
         <h1 id="hero-title">ISHAK <em>SEDDIKI</em></h1>
         <p class="hero-title">{h(profile["hero"]["title"])}</p>
         <p class="hero-role">{h(profile["hero"]["lead"])}</p>
-        <ul class="hero-chips" aria-label="At a glance">
-{chr(10).join(f'          <li>{h(c)}</li>' for c in profile["hero"]["chips"])}
-        </ul>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore selected work</a>
           {secondary}

@@ -18,7 +18,6 @@
   "hero": {
     "title": "Chemical R&D Engineer",
     "lead": "Multiphysics modelling and Bayesian optimization for hydrogen, CO₂ utilization, corrosion control, energy storage and materials discovery.",
-    "chips": ["MSc Process Engineering", "Sonatrach internships", "COMSOL · Python · BoTorch", "Blida, Algeria"],
     "secondary": "cv"
   },
 

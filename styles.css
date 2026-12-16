@@ -1985,10 +1985,10 @@ main,
 /* Hero: round profile photo, centred. */
 .hero.hero-profile {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  min-height: 0; padding-top: 128px; padding-bottom: 72px; gap: 0; text-align: center;
+  min-height: 0; padding-top: 118px; padding-bottom: 72px; gap: 0; text-align: center;
 }
 .hero-profile .hero-photo {
-  width: 230px; height: 230px; border-radius: 50%; padding: 6px;
+  width: 320px; height: 320px; border-radius: 50%; padding: 7px;
   background: conic-gradient(var(--accent), var(--accent-2), var(--accent));
   box-shadow: 0 30px 60px -30px rgba(20, 43, 69, .6);
 }
@@ -2002,14 +2002,9 @@ main,
 }
 .hero-profile .hero-title { margin: 14px 0 0; color: var(--accent); font-size: clamp(19px, 1.6vw, 22px); font-weight: 700; letter-spacing: -.01em; }
 .hero-profile .hero-role { max-width: 620px; margin: 12px 0 0; font-size: 17px; line-height: 1.6; }
-.hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
-.hero-chips li {
-  padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .7);
-  color: var(--muted); font-size: 13px; font-weight: 600;
-}
-.hero-profile .hero-actions { justify-content: center; margin-top: 30px; }
+.hero-profile .hero-actions { justify-content: center; margin-top: 28px; }
 @media (max-width: 680px) {
   .hero.hero-profile { padding-top: 100px; padding-bottom: 48px; }
-  .hero-profile .hero-photo { width: 180px; height: 180px; }
+  .hero-profile .hero-photo { width: 240px; height: 240px; }
   .hero.hero-profile h1 { font-size: clamp(38px, 11.5vw, 48px) !important; }
 }

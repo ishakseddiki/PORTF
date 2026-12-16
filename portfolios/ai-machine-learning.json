@@ -18,7 +18,6 @@
   "hero": {
     "title": "AI and Machine Learning Engineer",
     "lead": "Predictive models, Gaussian Process surrogates and Bayesian optimization for chemical, materials and energy systems.",
-    "chips": ["MSc Process Engineering", "Sonatrach internships", "Python · BoTorch · COMSOL", "Blida, Algeria"],
     "secondary": "cv"
   },
 
