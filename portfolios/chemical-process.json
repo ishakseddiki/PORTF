@@ -32,7 +32,7 @@
     { "id": "refinery", "subtitle": "Aspen HYSYS V11 refinery at 450.7 t/h of Basrah Medium crude: CDU, VDU, hydrocracking, FCC, visbreaking, naphtha hydrotreating, catalytic reforming, isomerization and alkylation, with refinery-wide mass and energy balances and the hydrogen network." },
     { "id": "hydrocracking", "subtitle": "Aspen HYSYS hydrocracking simulation studying temperature, pressure, hydrogen-to-oil ratio, LHSV and recycle ratio against conversion, product yields and hydrogen consumption, then optimized with active learning." },
     { "id": "vcm" },
-    { "id": "co2-battery", "subtitle": "10 MW / 60 MWh CO₂ Battery cycle in Aspen Plus (compression, liquefaction, pumping, heat recovery, turbine expansion), packed-bed thermal storage in COMSOL, CO₂ hydraulics in PIPESIM and OLGA, and PFD, P&ID and layout in AutoCAD Plant 3D." },
+    { "id": "co2-battery" },
     { "id": "corrosion-inhibition", "subtitle": "Pipeline integrity study: COMSOL model of CO₂ corrosion inhibition by TOFA–DETA imidazoline in carbon steel lines, with parametric and sensitivity studies and an optimized inhibitor-dosing strategy." },
     { "id": "hda" },
     { "id": "exchanger" },

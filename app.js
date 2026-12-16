@@ -64,9 +64,15 @@ function cardTemplate(project, featured = false) {
       <img src="${project.image}" alt="${project.title} project visual" loading="lazy" />
       <div class="card-open" aria-hidden="true">↗</div>
       <div class="card-content">
-        <h3>${project.title}</h3>
+        <h3>${project.title}</h3>${project.card ? `
+        <div class="card-details">
+          <p>${project.subtitle}</p>
+          <p class="card-tech">${project.card.tech}</p>
+          <p class="card-metrics">${project.card.metrics}</p>
+          <span class="card-cta">${project.card.cta} <span aria-hidden="true">↗</span></span>
+        </div>` : ''}
       </div>
-      <a class="card-button" href="project.html?id=${project.id}" aria-label="Open case study: ${project.title}"></a>
+      <a class="card-button" href="project.html?id=${project.id}" aria-label="${project.card ? project.card.cta : 'Open case study'}: ${project.title}"></a>
     </article>`;
 }
 

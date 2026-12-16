@@ -19,10 +19,7 @@ window.PORTFOLIO_CONFIG = {
       "id": "vcm"
     },
     {
-      "id": "co2-battery",
-      "overrides": {
-        "subtitle": "10 MW / 60 MWh CO₂ Battery cycle in Aspen Plus (compression, liquefaction, pumping, heat recovery, turbine expansion), packed-bed thermal storage in COMSOL, CO₂ hydraulics in PIPESIM and OLGA, and PFD, P&ID and layout in AutoCAD Plant 3D."
-      }
+      "id": "co2-battery"
     },
     {
       "id": "corrosion-inhibition",

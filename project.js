@@ -57,6 +57,43 @@
       </div>
       <div class="case-visuals">${p.visuals.map(window.ProjectCharts.render).join('')}</div>` : '';
 
+  const pager = `
+    <nav class="case-pager" aria-label="More case studies">
+      <a href="project.html?id=${prev.id}"><span class="kicker">Previous</span><strong>${prev.title}</strong></a>
+      <a href="project.html?id=${next.id}"><span class="kicker">Next</span><strong>${next.title}</strong></a>
+    </nav>
+    <div class="case-return">${backLink('case-back case-back--end')}</div>`;
+
+  main.addEventListener('click', event => {
+    if (!event.target.closest('[data-back-to-projects]')) return;
+    try { sessionStorage.setItem(`${RETURN_KEY}:return`, '1'); } catch { /* the link still works */ }
+  });
+
+  // A project with its own case-study module (cases/<name>/) gets a dedicated page;
+  // the back link and pager stay the same. If the module cannot load, the standard page is used.
+  if (p.caseModule) {
+    const base = `cases/${p.caseModule}/`;
+    const load = file => new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = window.SITE.asset(base + file);
+      s.onload = resolve; s.onerror = reject;
+      document.head.append(s);
+    });
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = window.SITE.asset(base + 'case.css');
+    document.head.append(css);
+    main.innerHTML = `${backLink('case-back')}<p class="case-loading">Loading case study…</p>`;
+    load('data.js').then(() => load('charts.js')).then(() => load('case.js')).then(() => {
+      const mod = window.CaseModules[p.caseModule];
+      main.innerHTML = `${backLink('case-back')}${mod.render({ asset: window.SITE.asset, project: p })}${pager}`;
+      mod.init(main.querySelector('.cx'));
+      if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    }).catch(renderStandard);
+    return;
+  }
+  renderStandard();
+
+  function renderStandard() {
   main.innerHTML = `
     ${backLink('case-back')}
     <article class="case-page">
@@ -109,16 +146,7 @@
       </div>
     </article>
 
-    <nav class="case-pager" aria-label="More case studies">
-      <a href="project.html?id=${prev.id}"><span class="kicker">Previous</span><strong>${prev.title}</strong></a>
-      <a href="project.html?id=${next.id}"><span class="kicker">Next</span><strong>${next.title}</strong></a>
-    </nav>
-    <div class="case-return">${backLink('case-back case-back--end')}</div>`;
-
-  main.addEventListener('click', event => {
-    if (!event.target.closest('[data-back-to-projects]')) return;
-    try { sessionStorage.setItem(`${RETURN_KEY}:return`, '1'); } catch { /* the link still works */ }
-  });
+    ${pager}`;
 
   // ---- motion (GSAP ScrollTrigger; the page is complete without it) -------------
   window.ProjectCharts.animate(main);
@@ -151,4 +179,5 @@
   main.querySelectorAll('.case-overview, .case-sections > section, .deep-dive-head, .detail-block, .case-recording, .future-block, .case-note, .case-pager a').forEach(el => {
     gsap.from(el, { opacity: 0, y: 28, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
+  }
 })();

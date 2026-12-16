@@ -1141,8 +1141,9 @@ window.PROJECTS = [
   {
     "id": "co2-battery",
     "number": "11",
-    "title": "CO₂ Battery & Packed-Bed Thermal Energy Storage",
-    "subtitle": "10 MW / 60 MWh CO₂ storage study integrating Aspen Plus cycle simulation, COMSOL transient packed-bed TES, PIPESIM/OLGA flow analysis and Plant 3D engineering.",
+    "title": "CO₂ Battery — Integrated Energy Storage Engineering",
+    "subtitle": "Multidisciplinary computational assessment of a nominal 60 MWh CO₂-based energy storage system integrated with a 20 MWp solar photovoltaic plant, combining thermodynamic simulation, transient heat transfer, hydraulic analysis and industrial process design.",
+    "caseModule": "co2-battery",
     "category": "process",
     "filters": [
       "process",
@@ -1150,136 +1151,62 @@ window.PROJECTS = [
     ],
     "tags": [
       "Aspen Plus",
-      "COMSOL",
-      "PIPESIM / OLGA",
-      "Plant 3D",
+      "COMSOL Multiphysics",
+      "PIPESIM",
+      "AutoCAD Plant 3D",
       "Energy Storage"
     ],
     "image": "assets/img/co2-battery-plant.webp",
     "featured": true,
+    "card": {
+      "tech": "Aspen Plus · COMSOL Multiphysics · PIPESIM · AutoCAD Plant 3D",
+      "metrics": "60 MWh nominal design · 11.94 MW gross turbine output · 882 tonnes CO₂ per cycle",
+      "cta": "View Engineering Case Study"
+    },
     "metrics": [
       [
-        "10 MW / 60 MWh",
-        "Target system"
+        "60 MWh",
+        "Nominal design"
       ],
       [
-        "≈69.3%",
-        "Optimized RTE"
+        "11.94 MW",
+        "Modeled gross turbine output"
       ],
       [
-        "~6 h",
-        "Storage duration"
+        "882 t",
+        "CO₂ per cycle"
       ]
     ],
-    "overview": "I developed an engineering model of a CO₂ Battery targeting 10 MW output and 60 MWh storage, or approximately six hours. The workflow follows compression, heat recovery, liquefaction, storage, liquid pumping, reheating and turbine expansion, then extends to thermal storage, piping and plant arrangement.",
-    "challenge": "The cycle combines large pressure/density changes, phase transitions and recovered compression heat. Thermodynamic performance therefore needs to be considered alongside TES utilization, hydraulic losses, transient operation and equipment connectivity.",
-    "build": "I modelled charge/discharge cycles in Aspen Plus, a transient CO₂/solid packed-bed TES in COMSOL, steady hydraulics in PIPESIM and transient flow scenarios in OLGA. I also developed PFD/P&ID content and a preliminary equipment/piping layout in AutoCAD Plant 3D.",
-    "outcome": "The optimized simulation case reports approximately 69.3% round-trip efficiency, within the investigated 65–70% target range. The turbine train was configured for approximately 10 MW combined electrical output. The result is a simulation/design workflow; detailed equipment and operating validation remain subsequent tasks.",
+    "overview": "Collaborative technical study (with Sid Souhil, University of Boumerdes) of a nominal 10 MW / 60 MWh closed-loop CO₂ Battery coupled with the existing 20 MWp PV plant in Adrar, Algeria. Aspen Plus models the charging and discharging cycles, COMSOL the transient packed-bed TES, PIPESIM the CO₂ network hydraulics, and AutoCAD Plant 3D the preliminary P&ID.",
+    "challenge": "Shift daytime PV energy into the evening at utility scale under hot desert conditions (35 °C base case, 45 °C design case), where CO₂ cooling and liquefaction become harder.",
+    "build": "Three-stage compression to 85 bar with compression-heat storage in a basalt packed bed, liquid CO₂ storage at 25 °C, then pumping to 110 bar, reheating and turbine expansion, followed by steady-state hydraulic checks and a P&ID.",
+    "outcome": "Compression demand of 18.24 MW (82.1 MWh over 4.5 h) and a gross turbine output of 11.94 MW (71.65 MWh over 6 h) for 882 t of CO₂ per cycle. Line losses are 0.053 bar (charging) and 0.024 bar (discharging). The 87.3 % turbine-to-compressor energy ratio is not a round-trip efficiency.",
     "methodology": [
-      "Charge: gas storage → multi-stage compression → intercooling/heat recovery → TES → condensation → liquid CO₂ storage.",
-      "Discharge: liquid storage → high-pressure pumping → heating/evaporation with recovered heat → turbine generation → gas storage.",
-      "Calculated compressor/pump power, heat-exchanger duties, turbine output and CO₂ temperature, pressure, enthalpy and vapour fraction.",
-      "Resolved packed-bed temperature profiles and thermal-front propagation over charge/discharge cycles.",
-      "Extended the process through steady/transient hydraulics, instrumentation concepts and preliminary layout."
+      "Aspen Plus steady-state charging and discharging cycles.",
+      "COMSOL 2D axisymmetric porous-medium TES model, charge and discharge.",
+      "PIPESIM 2026.2 steady-state charging and discharging networks.",
+      "AutoCAD Plant 3D preliminary P&ID."
     ],
     "engineering": [
-      "Charging/discharging flows: approximately 200,000/170,000 kg/h CO₂.",
-      "High-pressure conditions: approximately 85–110 bar; discharge liquid pump outlet near 110 bar.",
-      "TES hot-side temperature: approximately 180 °C.",
-      "Source RTE definition: electrical energy recovered divided by electrical energy consumed during charging.",
-      "P&ID concepts include PT/TT/FT/LT measurements and pressure/flow/temperature control valves."
+      "Charging: 2.5 → 5 → 15 → 85 bar; 200,000 kg/h; 4.5 h.",
+      "Storage: 85 bar, 25 °C, liquid.",
+      "Discharging: 85 → 110 bar pump, 4 bar turbine outlet; 150,000 kg/h; 6 h.",
+      "TES: basalt bed, r = 6 m, H = 10.1 m, porosity 0.40."
     ],
     "results": [
-      "Reported optimized-case RTE: approximately 69.3%.",
-      "Design target: 10 MW / 60 MWh, corresponding to approximately six hours.",
-      "Compression heat is stored for reuse in reheating the discharge CO₂ stream.",
-      "The workflow connects cycle thermodynamics, transient TES, transport analysis and preliminary plant engineering."
+      "Compression power 18.24 MW; COMP3 ≈ 58.1 % of it.",
+      "Gross turbine output 11.94 MW; 71.65 MWh over 6 h.",
+      "TES discharge temperature 305.22 → 266.59 °C over 6 h.",
+      "Total line losses 0.053 bar (charging) and 0.024 bar (discharging)."
     ],
     "tools": [
       "Aspen Plus",
       "COMSOL Multiphysics",
       "PIPESIM",
-      "OLGA",
-      "AutoCAD Plant 3D",
-      "PFD / P&ID"
+      "AutoCAD Plant 3D"
     ],
-    "future": "Develop detailed equipment sizing, renewable integration, control design, HAZOP/HAZID and techno-economics/LCOS. Document cycle durations, storage inventory and electrical/auxiliary boundaries alongside any further RTE comparison.",
-    "note": "The 10 MW / 60 MWh rating is a design target and 69.3% is a simulation-case result. The supplied description does not fully specify auxiliary-load accounting or provide an independently verified plant efficiency.",
-    "visuals": [
-      {
-        "type": "range",
-        "title": "Round-trip efficiency against the target",
-        "min": 55,
-        "max": 80,
-        "band": [
-          65,
-          70
-        ],
-        "bandLabel": "Target range 65–70%",
-        "marker": 69.3,
-        "markerLabel": "Optimized case 69.3%",
-        "unit": "%"
-      },
-      {
-        "type": "flow",
-        "title": "Charge cycle",
-        "columns": [
-          [
-            "Gas storage"
-          ],
-          [
-            "Multi-stage compression"
-          ],
-          [
-            "Heat recovery to TES"
-          ],
-          [
-            "Condensation"
-          ],
-          [
-            "Liquid CO₂ storage"
-          ]
-        ]
-      },
-      {
-        "type": "flow",
-        "title": "Discharge cycle",
-        "columns": [
-          [
-            "Liquid CO₂ storage"
-          ],
-          [
-            "High-pressure pump (≈110 bar)"
-          ],
-          [
-            "Evaporation with stored heat"
-          ],
-          [
-            "Turbine, ≈10 MW"
-          ],
-          [
-            "Gas storage"
-          ]
-        ]
-      },
-      {
-        "type": "bars",
-        "title": "CO₂ mass flow by mode",
-        "unit": "kg/h",
-        "data": [
-          [
-            "Charging",
-            200000,
-            "≈200,000"
-          ],
-          [
-            "Discharging",
-            170000,
-            "≈170,000"
-          ]
-        ]
-      }
-    ],
+    "future": "Plant-level energy balance, TES dataset reconciliation, net round-trip efficiency, cooling design for desert conditions, OLGA transient flow and experimental validation.",
+    "note": "Simulation-based assessment. The 70 % round-trip efficiency is a design assumption, and no net round-trip efficiency has been calculated.",
     "trailer": "assets/video/showcase/co2-battery.mp4",
     "trailerPoster": "assets/img/showcase/co2-battery.jpg"
   },

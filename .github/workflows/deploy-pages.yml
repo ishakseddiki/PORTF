@@ -34,7 +34,7 @@ jobs:
       - name: Collect website files
         run: |
           mkdir _site
-          cp -r index.html project.html 404.html sitemap.xml .nojekyll \
+          cp -r index.html project.html 404.html sitemap.xml .nojekyll cases \
                 app.js project.js portfolio.js charts.js site.js styles.css project.css \
                 assets components data p _site/
 

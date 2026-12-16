@@ -2008,3 +2008,11 @@ main,
   .hero-profile .hero-photo { width: 240px; height: 240px; }
   .hero.hero-profile h1 { font-size: clamp(38px, 11.5vw, 48px) !important; }
 }
+
+/* Optional card details (projects with a "card" field). */
+.card-details p { margin: 8px 0 0; max-width: 640px; color: #dbe4ec; font-size: 12.5px; line-height: 1.5; -webkit-line-clamp: 2; }
+.card-details .card-tech, .card-details .card-metrics { -webkit-line-clamp: 1; color: #fff; font-weight: 650; font-size: 12px; }
+.card-details .card-metrics { color: #9fd3e6; }
+.card-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 7px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 750; }
+.project-grid .card-details p { display: none; }
+.project-grid .card-cta { margin-top: 10px; }
