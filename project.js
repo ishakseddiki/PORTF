@@ -1,0 +1,154 @@
+/*
+ * One case study per page (project.html?id=<id>), using the original
+ * case-study layout and styles, with the project film at the top, the
+ * software recording and the data visuals.
+ */
+(() => {
+  'use strict';
+
+  const projects = window.SITE.projects;
+  const main = document.querySelector('#project');
+  const id = new URLSearchParams(location.search).get('id');
+  const index = projects.findIndex(p => p.id === id);
+
+  if (index < 0) {
+    main.innerHTML = `<article class="case-page case-missing">
+      <span class="kicker">Case study</span>
+      <h1>This case study could not be found.</h1>
+      <a class="button button-primary" href="index.html#work">Back to all projects</a>
+    </article>`;
+    return;
+  }
+
+  const p = projects[index];
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+  document.title = `${p.title} — Ishak Seddiki`;
+  document.querySelector('meta[name="description"]').setAttribute('content', p.subtitle);
+
+  // "Back to projects" returns to the home page gallery as it was left (folder, row positions and
+  // page position, saved by app.js when the project was opened); without a saved view it goes to #work.
+  const RETURN_KEY = window.SITE.storageKey;
+  let hasSavedView = false;
+  try { hasSavedView = !!sessionStorage.getItem(RETURN_KEY); } catch { hasSavedView = false; }
+  const backHref = hasSavedView ? 'index.html' : 'index.html#work';
+  const backLink = cls => `<a class="${cls}" href="${backHref}" data-back-to-projects><span aria-hidden="true">←</span> Back to projects</a>`;
+
+  const list = items => (items && items.length ? `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>` : '');
+  const detailBlock = (title, items) => (items && items.length
+    ? `<section class="detail-block"><h3>${title}</h3>${list(items)}</section>` : '');
+
+  const film = p.trailer
+    ? `<video class="case-film" autoplay muted loop playsinline controls preload="metadata" poster="${p.trailerPoster || p.image}">
+      <source src="${p.trailer}" type="video/mp4">Your browser does not support the video element.</video>`
+    : `<img src="${p.caseImage || p.image}" alt="${p.title}">`;
+
+  const recording = p.video ? `
+      <section class="case-recording">
+        <h3>The model running in ${p.tools[0]}</h3>
+        <video${p.videoFit === 'contain' ? ' class="is-contain"' : ''} controls playsinline preload="none" poster="${p.poster || p.image}">
+          <source src="${p.video}" type="video/mp4">Your browser does not support the video element.
+        </video>
+      </section>` : '';
+
+  const visuals = p.visuals && p.visuals.length ? `
+      <div class="deep-dive-head">
+        <h3>Results, process flow and model relations</h3>
+      </div>
+      <div class="case-visuals">${p.visuals.map(window.ProjectCharts.render).join('')}</div>` : '';
+
+  main.innerHTML = `
+    ${backLink('case-back')}
+    <article class="case-page">
+      <div class="dialog-media">${film}</div>
+      <div class="dialog-body">
+        <div class="dialog-head">
+          <div>
+            <h1 id="caseTitle">${p.title}</h1>
+          </div>
+          <p class="dialog-summary">${p.subtitle}</p>
+        </div>
+
+        <div class="metric-grid">
+          ${p.metrics.map(([value, label]) => `<div class="metric"><strong>${value}</strong><span>${label}</span></div>`).join('')}
+        </div>
+
+        <section class="case-overview">
+          <p>${p.overview}</p>
+          ${p.links?.length ? `<div class="project-links">${p.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener">${link.label} <span aria-hidden="true">↗</span></a>`).join('')}</div>` : ''}
+        </section>
+
+        ${p.caseImage ? `<figure class="case-figure">
+          <img src="${p.caseImage}" alt="${p.caseImageAlt || p.title}" loading="lazy" />
+          ${p.caseImageCaption ? `<figcaption>${p.caseImageCaption}</figcaption>` : ''}
+        </figure>` : ''}
+
+        <div class="case-sections">
+          <section><h3>Engineering challenge</h3><p>${p.challenge}</p></section>
+          <section><h3>What I built</h3><p>${p.build}</p></section>
+          <section><h3>Outcome / insight</h3><p>${p.outcome}</p></section>
+        </div>
+
+        ${visuals}
+
+        <div class="deep-dive-head">
+          <h3>Method, model scope and engineering evidence</h3>
+        </div>
+
+        <div class="case-detail-grid">
+          ${detailBlock('Methodology &amp; workflow', p.methodology)}
+          ${detailBlock('Engineering configuration', p.engineering)}
+          ${detailBlock('Key results &amp; insights', p.results)}
+          ${detailBlock('Software &amp; deliverables', p.tools)}
+        </div>
+
+        ${recording}
+
+        ${p.future ? `<section class="future-block"><h3>Next development</h3><p>${p.future}</p></section>` : ''}
+        ${p.note ? `<div class="case-note"><strong>Validation / scope note</strong><span>${p.note}</span></div>` : ''}
+      </div>
+    </article>
+
+    <nav class="case-pager" aria-label="More case studies">
+      <a href="project.html?id=${prev.id}"><span class="kicker">Previous</span><strong>${prev.title}</strong></a>
+      <a href="project.html?id=${next.id}"><span class="kicker">Next</span><strong>${next.title}</strong></a>
+    </nav>
+    <div class="case-return">${backLink('case-back case-back--end')}</div>`;
+
+  main.addEventListener('click', event => {
+    if (!event.target.closest('[data-back-to-projects]')) return;
+    try { sessionStorage.setItem(`${RETURN_KEY}:return`, '1'); } catch { /* the link still works */ }
+  });
+
+  // ---- motion (GSAP ScrollTrigger; the page is complete without it) -------------
+  window.ProjectCharts.animate(main);
+  const gsap = window.gsap;
+  if (!gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(window.ScrollTrigger);
+
+  gsap.from('.case-page', { opacity: 0, y: 40, duration: 0.9, ease: 'power3.out' });
+  gsap.from('.dialog-head > div > *, .dialog-summary', { opacity: 0, y: 22, duration: 0.8, ease: 'power3.out', stagger: 0.07, delay: 0.2 });
+
+  // count the metrics up, keeping their own formatting
+  main.querySelectorAll('.metric strong').forEach(el => {
+    const match = el.textContent.match(/^([≈~]?)(\d[\d,]*\.?\d*)(.*)$/);
+    if (!match) return;
+    const [, prefix, number, suffix] = match;
+    const target = parseFloat(number.replace(/,/g, ''));
+    const decimals = (number.split('.')[1] || '').length;
+    const grouped = number.includes(',');
+    const state = { v: 0 };
+    gsap.to(state, {
+      v: target, duration: 1.4, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      onUpdate: () => {
+        const n = Number(state.v.toFixed(decimals));
+        el.textContent = prefix + (grouped ? n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : n.toFixed(decimals)) + suffix;
+      }
+    });
+  });
+
+  main.querySelectorAll('.case-overview, .case-sections > section, .deep-dive-head, .detail-block, .case-recording, .future-block, .case-note, .case-pager a').forEach(el => {
+    gsap.from(el, { opacity: 0, y: 28, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+  });
+})();

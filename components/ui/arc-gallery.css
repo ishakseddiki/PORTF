@@ -1,0 +1,67 @@
+/* Arc Gallery — vanilla port; see arc-gallery.js. */
+.arc-gallery {
+  position: relative;
+  height: clamp(440px, 52svh, 520px);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  /* bleed to the screen edges so panels glide in from outside the content column */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+.arc-gallery__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.arc-gallery__cursor {
+  position: absolute; top: 0; left: 0; z-index: 2;
+  pointer-events: none; will-change: transform;
+}
+.arc-gallery__cursor span {
+  display: flex; align-items: center; justify-content: center;
+  width: 68px; height: 68px; border-radius: 50%;
+  background: var(--accent, #2159B5); color: #fff;
+  font-size: 12px; font-weight: 750; letter-spacing: .04em;
+  box-shadow: 0 16px 36px -12px rgba(20, 43, 69, .55);
+}
+.arc-gallery__list {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.arc-gallery__list:focus-within {
+  /* keyboard users tabbing through the projects see the focused link */
+  left: 50%; bottom: 18px; width: auto; height: auto; margin: 0; clip: auto; overflow: visible;
+  transform: translateX(-50%); list-style: none; z-index: 3; white-space: normal;
+}
+.arc-gallery__list:focus-within li { display: none; }
+.arc-gallery__list:focus-within li:focus-within { display: block; }
+.arc-gallery__list a:focus {
+  display: block; max-width: min(90vw, 640px); padding: 10px 14px; border-radius: 10px;
+  background: var(--accent, #2159B5); color: #fff; font-size: 14px; font-weight: 650; text-decoration: none;
+}
+.project-grid.has-arc { display: block; }
+.project-grid.has-arc > .project-card { display: none; }
+
+/* The projects stage: the chosen folder's name, then two compact rows. */
+.arc-stage { scroll-margin-top: 96px; }
+.arc-stage__head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding-top: 6px;
+  transition: opacity .26s ease, transform .26s ease;
+}
+.arc-stage__title {
+  margin: 0; color: var(--text, #142B45);
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -0.02em;
+}
+@media (pointer: coarse) { .arc-stage__hint { display: none; } }
+.arc-stage__rows { transition: opacity .26s ease, transform .26s ease, filter .26s ease; }
+.arc-stage .arc-gallery { height: clamp(340px, 44svh, 440px); } /* the script fits it to the panels */
+.arc-stage .arc-gallery:first-child { margin-top: -6px; }
+.arc-stage .arc-gallery + .arc-gallery { margin-top: -10px; }
+/* switching folders: the old rows fade and sink before the new ones wipe in */
+.arc-stage.is-leaving .arc-stage__rows { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+.arc-stage.is-leaving .arc-stage__head { opacity: 0; transform: translateY(8px); }
+@media (max-width: 640px) {
+  .arc-stage__head { flex-direction: column; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc-stage__rows, .arc-stage__head { transition: none; }
+}

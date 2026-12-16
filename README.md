@@ -2,16 +2,44 @@
 
 A static, host-ready engineering portfolio created from Ishak Seddiki's supplied project descriptions, project media, portrait and CV.
 
+## Four portfolios from one site
+
+The site holds the public main portfolio and three unlisted portfolios (AI and Machine
+Learning Engineer, Chemical Process Engineer, Chemical R&D Engineer), each with its own
+address, CV, texts and project selection, and no links between them. `index.html`,
+`project.html` and the `p/` folders are generated from `portfolios/*.json` by
+`python scripts/build_portfolios.py`. See [docs/PORTFOLIOS.md](docs/PORTFOLIOS.md) for how to
+update them and add another one. The unlisted links are kept only on your computer, in
+`private/PORTFOLIO-LINKS.md`.
+
 ## Portfolio contents
 
-- Responsive engineering portfolio with project filtering, reveal interactions and detailed modal case studies.
-- **12 engineering case studies** spanning process simulation, COMSOL multiphysics, scientific machine learning, materials informatics, renewable energy and long-duration energy storage.
-- Expanded descriptions for every project: project overview, engineering challenge, methodology/workflow, engineering configuration, key results, software/deliverables, validation notes and next-development steps.
-- New **CO₂ Battery & Packed-Bed Thermal Energy Storage** case study using the supplied plant image and detailed CO₂ Battery project document.
-- Local project images and seven web-optimized demo videos.
-- CV-grounded Ishak Seddiki profile, Sonatrach experience, education and contact information.
-- Downloadable Ishak Seddiki CV.
-- No framework, package manager or build step required.
+- `index.html` + `app.js` + `styles.css`: the original home page design, with
+  featured projects, glass-folder filters (`components/ui/glass-folder.*`) and
+  the projects in two compact rows of a curved WebGL gallery
+  (`components/ui/arc-gallery.*`). A folder swaps both rows to that domain's
+  projects, split between the rows so none shows twice. Each panel opens its
+  project page, whose "Back to projects" button returns to the same folder, row
+  positions and page position. Where WebGL can't run, the original card grid
+  shows instead. Opened straight from disk (`file://`), browsers block WebGL
+  from reading picture files, so the gallery uses the embedded copies in
+  `data/project-thumbs.js`; rebuild them with
+  `python scripts/make_project_thumbs.py` after changing a project picture.
+- `project.html` + `project.js` + `project.css`: one page per project
+  (`project.html?id=refinery`) in the same design. Each page has the project film,
+  key figures, method, charts and diagrams, results, the software recording and
+  the limits of each model.
+- `data/projects.js`: all project content in one place. Add or edit a project here.
+- `charts.js`: bar charts, model comparisons, target ranges, process-flow
+  diagrams, equation blocks and tables, animated with GSAP ScrollTrigger (loaded
+  from jsDelivr; the pages work without it).
+- `assets/video/showcase/`: a 30 s, 1920×1080 film for each of the 15 projects,
+  with posters in `assets/img/showcase/`. Nine films come from the per-project Remotion projects
+  (`*-video/`). The other six (refinery, methane–CO₂, CO₂ corrosion,
+  hydrodealkylation, heat exchanger, Solarinc) come from `portfolio-videos/`, a shared Remotion + Three.js project with one composition
+  per film. The films use only figures from `data/projects.js`. Any chart without
+  documented data carries an "illustrative" label.
+- No framework, package manager or build step.
 
 ## Project content sources
 
@@ -32,6 +60,10 @@ their documented evaluation scope; proposed work is listed under next developmen
 | Methane–CO₂ conversion | `reactor.docx` |
 | CO₂ Battery | `CO2.docx` |
 | Solarinc | `Solarinc.docx` |
+| Hydrocracking, methane decomposition, corrosion inhibition | `Ishak_Seddiki_CV.pdf` (Dec 2026) |
+
+The hydrocracking conversion and yields (78.94%; 36.77 / 26.52 / 1.43 wt%) are documented
+Aspen HYSYS simulation results supplied with the hydrocracking film brief (December 2026).
 
 The refinery demo in `assets/video/integrated-refinery.mp4` is the supplied
 `refnry.mp4` recording (approximately 25 seconds, 3840×2160). It is remuxed for

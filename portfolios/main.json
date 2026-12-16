@@ -1,0 +1,67 @@
+{
+  "key": "main",
+  "public": true,
+
+  "meta": {
+    "title": "Ishak Seddiki — Engineering R&D Portfolio",
+    "description": "Ishak Seddiki — engineering R&D portfolio spanning process simulation, COMSOL multiphysics, materials informatics and machine learning.",
+    "ogTitle": "Ishak Seddiki — Chemical R&D and Process Engineer",
+    "ogDescription": "Process simulation, multiphysics modelling and machine learning for energy, reaction and materials problems.",
+    "headline": "Chemical R&D and Process Engineer",
+    "caseTitle": "Case study — Ishak Seddiki",
+    "caseDescription": "Engineering case study by Ishak Seddiki."
+  },
+
+  "cv": { "href": "assets/docs/Ishak-Seddiki-CV.pdf" },
+
+  "hero": {
+    "role": "Chemical R&D and process engineer. Process simulation, multiphysics modelling and machine learning for energy, reaction and materials problems.",
+    "secondary": "contact"
+  },
+
+  "ribbon": ["Aspen HYSYS / Plus", "COMSOL Multiphysics", "Scientific ML", "Materials Informatics", "CFD & Heat Transfer", "Reaction Engineering", "PIPESIM / OLGA", "Plant 3D", "RDKit", "Streamlit / ONNX"],
+
+  "work": {
+    "title": "Engineering case studies.",
+    "text": "Each project opens into a detailed engineering case study covering the problem, methodology, model configuration, technical scope, software stack, key results, validation limits and next development steps."
+  },
+
+  "capabilities": {
+    "nav": "Capabilities",
+    "label": "Capabilities",
+    "title": "From complex challenges to real-world impact",
+    "text": "An integrated engineering workflow spanning physics, data and product — turning ideas into scalable solutions.",
+    "columns": [
+      { "title": "Process & Multiphysics", "items": ["Aspen HYSYS, Aspen Plus & COMSOL", "PIPESIM, OLGA & Plant 3D", "Mass and energy balances", "Equipment modelling & PFD/P&ID", "Energy, carbon & decarbonization"] },
+      { "title": "AI, Data & Optimization", "items": ["Python & machine learning", "Data cleaning & feature engineering", "DOE/RSM & active learning", "Optimization & decision support", "Data analysis with Excel"] },
+      { "title": "R&D & Product Delivery", "items": ["Technology scouting & requirements", "Prototype development", "Validation & testing", "Technical documentation", "Stakeholder demonstrations"] }
+    ]
+  },
+
+  "experience": {
+    "title": "Field exposure meets computational R&D.",
+    "text": "Practical industrial experience in gas treatment and petroleum laboratory operations complements the simulation, modelling and research portfolio, while academic training in process engineering and petroleum refining provides the foundation for the technical work shown throughout this site.",
+    "jobs": [
+      { "id": "sonatrach-gas", "text": "Oued Noumer, Ghardaïa — process monitoring, RVP optimization support, separation systems, rotating equipment, utilities and industrial operations." },
+      { "id": "sonatrach-lab", "title": "Transport Operations Intern · Sonatrach Laboratory of Analyses", "text": "In Amenas, Illizi — petroleum sampling, testing, quality control, operational data, technical reporting and transport/logistics exposure." }
+    ],
+    "education": "short"
+  },
+
+  "credentials": {
+    "title": "Certifications, recognition and leadership.",
+    "certifications": ["kaggle", "microsoft", "ibm", "hp", "unido", "unu", "openlearn"],
+    "awards": ["stars-of-science", "venture-craft", "edis"]
+  },
+
+  "about": {
+    "title": ["Engineer by training.", "Model builder by instinct."],
+    "lead": "I’m a Blida-based Chemical R&D and Process Engineer. My work combines refinery and chemical-process simulation, multiphysics modelling, scientific machine learning and engineering design for energy, reaction and materials challenges.",
+    "text": "Using Aspen HYSYS, Aspen Plus, DWSIM, COMSOL Multiphysics, PIPESIM, OLGA, AutoCAD Plant 3D and Python, I build workflows that move from process understanding to decision-support models and clear technical deliverables."
+  },
+
+  "contact": {
+    "title": "Let’s make complex engineering problems modelable.",
+    "text": "Available for R&D work, process simulation, scientific ML, multiphysics modelling and technical collaboration."
+  }
+}

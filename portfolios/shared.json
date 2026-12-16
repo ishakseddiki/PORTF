@@ -1,0 +1,78 @@
+{
+  "person": {
+    "name": "Ishak Seddiki",
+    "email": "seddikiishak298@gmail.com",
+    "phone": "+213697475496",
+    "phoneDisplay": "+213 697 475 496",
+    "linkedin": "https://www.linkedin.com/in/ishak-seddiki-920243305/",
+    "location": "Blida, Algeria"
+  },
+
+  "experience": {
+    "sonatrach-gas": {
+      "date": "Mar 2026 — Apr 2026",
+      "title": "Process Engineering Intern · Sonatrach Gas Treatment Division",
+      "place": "Oued Noumer, Ghardaïa, Algeria",
+      "bullets": {
+        "monitoring": "Supported process engineers in monitoring, analyzing and optimizing natural gas treatment and hydrocarbon processing operations.",
+        "rvp": "Contributed to Reid Vapor Pressure (RVP) optimization to improve hydrocarbon stabilization, product quality and compliance with operating specifications.",
+        "parameters": "Analyzed temperature, pressure, flow rate and fluid composition to evaluate process performance and operating efficiency.",
+        "processes": "Gained practical knowledge of gas–liquid separation, hydrocarbon stabilization, compression, heat transfer and fluid transport.",
+        "equipment": "Developed technical knowledge of industrial equipment: separators, heat exchangers, compressors, centrifugal pumps and control valves.",
+        "pid": "Developed an understanding of Process Flow Diagrams (PFDs), Piping and Instrumentation Diagrams (P&IDs), industrial instrumentation and process control systems.",
+        "data": "Supported operational data collection, performance evaluation, identification of process improvements and technical reporting.",
+        "hse": "Worked with multidisciplinary engineering and operations teams under Health, Safety and Environment (HSE) procedures."
+      }
+    },
+    "sonatrach-lab": {
+      "date": "Dec 2024 — Jan 2025",
+      "title": "Operations Intern · Sonatrach Transport, Laboratory of Analyses",
+      "place": "In Amenas, Illizi, Algeria",
+      "bullets": {
+        "qc": "Assisted in physicochemical characterization, laboratory analysis and quality control (QC) of petroleum and hydrocarbon products.",
+        "sampling": "Took part in hydrocarbon sampling, sample preparation, analytical testing and interpretation of results to industrial procedures.",
+        "properties": "Developed knowledge of petroleum product properties: density, viscosity, vapor pressure, water content and hydrocarbon composition.",
+        "instruments": "Gained practical exposure to laboratory instrumentation, analytical methods, measurement techniques and quality assurance.",
+        "compliance": "Supported the evaluation of product quality against technical specifications and industry standards.",
+        "reporting": "Contributed to analytical data interpretation, technical reporting and laboratory documentation.",
+        "safety": "Worked with engineers and technicians under laboratory safety, chemical handling and HSE requirements."
+      }
+    }
+  },
+
+  "education": [
+    {
+      "date": "2025 — 2027",
+      "title": "Master of Process Engineering · Petroleum Refining",
+      "text": "Faculty of Hydrocarbons and Chemistry, University of Boumerdes. Gas treatment, process modelling, petroleum refining, industrial thermodynamics, process equipment, oil and gas analysis and process safety."
+    },
+    {
+      "date": "2022 — 2025",
+      "title": "Bachelor of Process Engineering",
+      "text": "Faculty of Hydrocarbons and Chemistry, University of Boumerdes. Water treatment, heat transfer, thermodynamics, distillation, chemical kinetics, organic chemistry and process simulation."
+    }
+  ],
+
+  "certifications": {
+    "kaggle": { "issuer": "Kaggle", "items": "Intermediate Machine Learning; Machine Learning Explainability", "year": "2026" },
+    "microsoft": { "issuer": "Microsoft Learn", "items": "Get Started with Generative AI and Agents in Azure", "year": "2026" },
+    "ibm": { "issuer": "IBM SkillsBuild", "items": "AI Fundamentals: Foundations for Understanding AI; Enterprise Design Thinking Practitioner; Fundamentals of Sustainability and Technology", "year": "2026" },
+    "hp": { "issuer": "HP LIFE (HP Foundation)", "items": "Critical Thinking in the AI Era; Strategic Planning in the AI Age", "year": "2026" },
+    "unido": { "issuer": "UNIDO and AIM Global", "items": "Root Cause Analysis (RCA) and Corrective and Preventive Action (CAPA), Quality Management Tool", "year": "2026" },
+    "unu": { "issuer": "United Nations University (UNU-IAS)", "items": "Net Zero 101: What, Why and How", "year": "2026" },
+    "openlearn": { "issuer": "The Open University (OpenLearn)", "items": "Sustainable Chemistry; Climate Change and Renewable Energy", "year": "2026" }
+  },
+
+  "awards": {
+    "stars-of-science": { "title": "Stars of Science, Season 18", "role": "Participant · Qatar Foundation, Qatar · 2026", "text": "Scientific innovation and technology entrepreneurship programme: applied research, invention, prototype development and commercialization." },
+    "venture-craft": { "title": "Venture Craft 2026", "role": "Participant · Entrepreneurship and innovation competition · 2026", "text": "Took part with Solarinc, an AI-driven solar energy management project combining a digital twin, predictive analytics and performance monitoring." },
+    "edis": { "title": "EDiS 2026 International Conference", "role": "AISCIA Informatics representative and volunteer · Oran, Algeria · 2026", "text": "Presented AISCIA Informatics' research and R&D work and engaged with researchers, professors and industry professionals." }
+  },
+
+  "volunteering": [
+    { "title": "Head of Training & Talent Management", "role": "AIChE, University of Boumerdes Student Chapter · 1 year", "text": "Led training and professional development; coordinated technical workshops and team activities." },
+    { "title": "Active Member", "role": "AIChE, University of Boumerdes Student Chapter · 4 years", "text": "Scientific events, engineering workshops and student-led initiatives." }
+  ],
+
+  "languages": "Arabic (native) · English (advanced) · French (intermediate)"
+}

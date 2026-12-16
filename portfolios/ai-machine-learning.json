@@ -1,0 +1,100 @@
+{
+  "key": "ai-machine-learning",
+  "slug": "txgkccqjv506k9e0ze06u83drlcy",
+  "public": false,
+
+  "meta": {
+    "title": "Ishak Seddiki — AI and Machine Learning Engineer",
+    "description": "Machine learning, deep learning and Bayesian optimization for chemical, materials and energy systems: Gaussian Process surrogates and active learning on Aspen HYSYS and COMSOL simulations.",
+    "ogTitle": "Ishak Seddiki — AI and Machine Learning Engineer",
+    "ogDescription": "Predictive models, Gaussian Process surrogates and Bayesian optimization for chemical, materials and energy systems.",
+    "headline": "AI and Machine Learning Engineer",
+    "caseTitle": "Case study — Ishak Seddiki, AI and Machine Learning Engineer",
+    "caseDescription": "Machine learning and optimization case study by Ishak Seddiki."
+  },
+
+  "cv": { "source": "portfolios/cv/ai-machine-learning.pdf", "file": "Ishak-Seddiki-CV-AI-Machine-Learning-Engineer.pdf" },
+
+  "hero": {
+    "role": "AI and machine learning engineer. Predictive models, Gaussian Process surrogates and Bayesian optimization for chemical, materials and energy systems.",
+    "secondary": "cv"
+  },
+
+  "ribbon": ["Python", "BoTorch", "Machine Learning", "Deep Learning", "Bayesian Optimization", "Gaussian Process Surrogates", "Active Learning", "Pareto-front Analysis", "DOE / RSM", "Feature Engineering", "RDKit", "COMSOL & Aspen HYSYS"],
+
+  "work": {
+    "title": "Machine learning and optimization case studies.",
+    "text": "Each project opens into a full case study: the data or simulation behind it, the model, how it was trained or optimized, the results and the limits of what it shows."
+  },
+
+  "projects": [
+    { "id": "zeolite" },
+    { "id": "methane-decomposition", "subtitle": "BoTorch multi-objective Bayesian optimization with Gaussian Process surrogates driving a COMSOL Ni/Al₂O₃ reactor model: 15 simulations (6 Sobol + 9 Bayesian) trading hydrogen output against porosity loss from carbon deposition." },
+    { "id": "hydrocracking", "subtitle": "Active learning and multi-objective Bayesian optimization on an Aspen HYSYS hydrocracking model, locating high-conversion operating regions in fewer simulation runs." },
+    { "id": "solarinc", "subtitle": "AI and analytics for a solar digital twin: IoT and weather data, computer vision and machine-learning models for yield forecasting, performance monitoring and anomaly detection." },
+    { "id": "solubility" },
+    { "id": "corrosion-inhibition", "subtitle": "Bayesian optimization of inhibitor dosing on a physics-based COMSOL model of CO₂ corrosion inhibition by TOFA–DETA imidazoline, improving protection while reducing chemical consumption." },
+    { "id": "oil" },
+    { "id": "methane-co2-carbon", "subtitle": "Design of Experiments and Bayesian optimization over a COMSOL dry-reforming reactor model, screening catalyst formulations and operating windows for syngas and hydrogen yield while limiting deactivation." },
+    { "id": "distillation" },
+    { "id": "vcm", "subtitle": "Bayesian optimization framework for reactor conditions, feedstock distribution and recycle strategy on an Aspen HYSYS VCM flowsheet, to raise VCM yield and reduce material losses." }
+  ],
+  "featured": ["zeolite", "methane-decomposition", "hydrocracking", "solarinc"],
+  "folders": [
+    { "filter": "all", "label": "All projects" },
+    { "filter": "ai", "label": "AI & ML" },
+    { "filter": "multiphysics", "label": "Physics + AI" },
+    { "filter": "process", "label": "Process + AI" }
+  ],
+
+  "capabilities": {
+    "nav": "Expertise",
+    "label": "Expertise",
+    "title": "Machine learning built on engineering physics",
+    "text": "Models that learn from data and from simulations, used to screen, forecast and find better operating conditions in fewer runs.",
+    "columns": [
+      { "title": "Machine Learning & Data", "items": ["Python & machine learning", "Deep learning", "Classification & regression models", "Data cleaning & imputation", "Feature engineering & selection"] },
+      { "title": "Bayesian Optimization", "items": ["BoTorch & Gaussian Process surrogates", "Multi-objective optimization", "Pareto-front analysis", "Active learning", "DOE & response surface methodology"] },
+      { "title": "Simulation-Driven AI", "items": ["Aspen HYSYS & Aspen Plus models", "COMSOL Multiphysics models", "Digital twins & IoT data", "Forecasting & anomaly detection", "Model validation & documentation"] }
+    ]
+  },
+
+  "focus": {
+    "nav": "Research",
+    "label": "Research focus",
+    "title": "Applied AI research.",
+    "items": [
+      { "title": "Bayesian optimization of simulations", "text": "Gaussian Process surrogates and multi-objective Bayesian optimization (BoTorch) wrapped around Aspen HYSYS and COMSOL models, for hydrogen production, hydrocracking, corrosion inhibition and VCM manufacture." },
+      { "title": "Materials informatics", "text": "Predicting zeolite framework topology from gel composition, synthesis conditions and SMILES-based OSDA descriptors, and organic solubility from RDKit molecular descriptors." },
+      { "title": "Solar digital twins", "text": "Yield forecasting, performance monitoring and anomaly detection for PV systems and solar trackers from IoT, weather, irradiance and panel-orientation data." },
+      { "title": "Active learning for process design", "text": "Choosing each next simulation run with the model, to locate high-performance operating regions in fewer runs than a full parameter sweep." }
+    ]
+  },
+
+  "experience": {
+    "title": "Industry data meets machine learning.",
+    "text": "Internships at Sonatrach in gas treatment and petroleum laboratory analysis give first-hand experience of real operating data and quality measurements, alongside academic training in process engineering and petroleum refining.",
+    "jobs": [
+      { "id": "sonatrach-gas", "bullets": ["parameters", "rvp", "data", "hse"] },
+      { "id": "sonatrach-lab", "bullets": ["qc", "sampling", "reporting"] }
+    ],
+    "education": "full"
+  },
+
+  "credentials": {
+    "title": "Certifications, recognition and leadership.",
+    "certifications": ["kaggle", "microsoft", "ibm", "hp", "unu"],
+    "awards": ["venture-craft", "edis", "stars-of-science"]
+  },
+
+  "about": {
+    "title": ["Process engineer by training.", "Machine learning by practice."],
+    "lead": "I’m a Blida-based process engineer specialising in machine learning, deep learning and Bayesian optimization for chemical, materials and energy systems.",
+    "text": "I use Python and BoTorch to build predictive models, Gaussian Process surrogates and active-learning workflows on top of Aspen HYSYS and COMSOL Multiphysics simulations, and turn them into tools for screening, forecasting and decision support."
+  },
+
+  "contact": {
+    "title": "Let’s turn engineering data into decisions.",
+    "text": "Open to roles and collaborations in machine learning, Bayesian optimization and AI for chemical, materials and energy systems."
+  }
+}

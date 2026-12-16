@@ -1,0 +1,103 @@
+{
+  "key": "chemical-rnd",
+  "slug": "enufw6m98qproe581og0rc9aj89y",
+  "public": false,
+
+  "meta": {
+    "title": "Ishak Seddiki — Chemical R&D Engineer",
+    "description": "Chemical R&D and process engineer combining process simulation, COMSOL multiphysics modelling and Bayesian optimization for hydrogen production, CO₂ utilization, corrosion control, energy storage and materials discovery.",
+    "ogTitle": "Ishak Seddiki — Chemical R&D Engineer",
+    "ogDescription": "Multiphysics modelling and Bayesian optimization for hydrogen, CO₂ utilization, corrosion control, energy storage and materials discovery.",
+    "headline": "Chemical R&D Engineer",
+    "caseTitle": "Case study — Ishak Seddiki, Chemical R&D Engineer",
+    "caseDescription": "Research and development case study by Ishak Seddiki."
+  },
+
+  "cv": { "source": "portfolios/cv/chemical-rnd.pdf", "file": "Ishak-Seddiki-CV-Chemical-RnD-Engineer.pdf" },
+
+  "hero": {
+    "role": "Chemical R&D engineer. Multiphysics modelling and Bayesian optimization for hydrogen, CO₂ utilization, corrosion control, energy storage and materials discovery.",
+    "secondary": "cv"
+  },
+
+  "ribbon": ["COMSOL Multiphysics", "Aspen HYSYS / Plus", "Reaction Kinetics", "Heat & Mass Transfer", "Porous-media Flow", "Electrochemical Kinetics", "Nernst–Planck Transport", "Catalyst Deactivation", "Bayesian Optimization", "DOE / RSM", "Python / BoTorch", "Sensitivity Analysis"],
+
+  "work": {
+    "title": "Research and development case studies.",
+    "text": "Each project opens into a full case study: the research question, the physics and model, the optimization method, the results, the validation limits and the next development steps."
+  },
+
+  "projects": [
+    { "id": "corrosion-inhibition" },
+    { "id": "methane-decomposition" },
+    { "id": "methane-co2-carbon", "subtitle": "Methane–CO₂ conversion to syngas and graphene/carbon: dry reforming and carbon-forming pathways in a COMSOL reactor model, with DOE and Bayesian optimization to identify catalyst formulations and operating windows." },
+    { "id": "co2-battery" },
+    { "id": "zeolite", "subtitle": "AI-assisted materials discovery: predicting zeolite framework topology from gel composition, hydrothermal conditions and SMILES-based OSDA descriptors to guide synthesis-route screening." },
+    { "id": "hydrocracking" },
+    { "id": "corrosion" },
+    { "id": "hda" },
+    { "id": "vcm" },
+    { "id": "solubility" },
+    { "id": "exchanger" }
+  ],
+  "featured": ["corrosion-inhibition", "methane-decomposition", "methane-co2-carbon", "co2-battery"],
+  "folders": [
+    { "filter": "all", "label": "All projects" },
+    { "filter": "multiphysics", "label": "Multiphysics" },
+    { "filter": "process", "label": "Process simulation" },
+    { "filter": "ai", "label": "AI & optimization" },
+    { "filter": "materials", "label": "Materials" }
+  ],
+
+  "capabilities": {
+    "nav": "Expertise",
+    "label": "Expertise",
+    "title": "From research question to validated model",
+    "text": "Physics-based models, optimization and clear technical delivery for sustainable energy and materials problems.",
+    "columns": [
+      { "title": "Multiphysics Modelling", "items": ["COMSOL Multiphysics", "Reaction kinetics & catalyst deactivation", "Heat, mass & porous-media transport", "Electrochemical kinetics & Nernst–Planck", "Adsorption–desorption modelling"] },
+      { "title": "Optimization & Data", "items": ["Bayesian & multi-objective optimization", "Gaussian Process surrogates (BoTorch)", "Design of experiments & RSM", "Parametric & sensitivity studies", "Machine learning for materials"] },
+      { "title": "R&D Delivery", "items": ["Technology scouting & literature review", "Requirements & research methodology", "Prototype development", "Model validation & numerical verification", "Technical documentation & demonstrations"] }
+    ]
+  },
+
+  "focus": {
+    "nav": "Research",
+    "label": "Research activities",
+    "title": "Five research directions.",
+    "items": [
+      { "title": "Hydrogen production", "text": "Catalytic methane decomposition over Ni/Al₂O₃: reaction kinetics, carbon deposition and catalyst deactivation, optimized for hydrogen output against porosity loss." },
+      { "title": "CO₂ utilization", "text": "Dry reforming and carbon-forming reactions converting methane and CO₂ to syngas and graphene/carbon, with DOE and Bayesian optimization of catalysts and operating windows." },
+      { "title": "Corrosion control", "text": "Electrochemical kinetics, Nernst–Planck transport and inhibitor adsorption for CO₂ corrosion inhibition by TOFA–DETA imidazoline in carbon steel pipelines." },
+      { "title": "Energy storage", "text": "A CO₂ Battery cycle in Aspen Plus with a transient packed-bed thermal energy store in COMSOL Multiphysics." },
+      { "title": "Materials discovery", "text": "Machine learning for zeolite synthesis outcomes and for organic solubility from molecular descriptors." }
+    ]
+  },
+
+  "experience": {
+    "title": "Field exposure meets computational R&D.",
+    "text": "Sonatrach internships in a gas treatment plant and a petroleum laboratory ground the research on this site in real operating data, equipment and product specifications, on top of academic training in process engineering and petroleum refining.",
+    "jobs": [
+      { "id": "sonatrach-gas", "bullets": ["parameters", "rvp", "data", "pid"] },
+      { "id": "sonatrach-lab", "bullets": ["qc", "instruments", "reporting"] }
+    ],
+    "education": "full"
+  },
+
+  "credentials": {
+    "title": "Certifications, recognition and leadership.",
+    "certifications": ["unido", "unu", "openlearn", "kaggle"],
+    "awards": ["stars-of-science", "edis"]
+  },
+
+  "about": {
+    "title": ["Engineer by training.", "Researcher by method."],
+    "lead": "I’m a Blida-based Chemical R&D and Process Engineer combining process simulation, multiphysics modelling and Bayesian optimization to develop sustainable solutions.",
+    "text": "My work covers hydrogen production, CO₂ utilization, corrosion control, energy storage and materials discovery, from technology scouting and literature review to a validated model, clear technical documentation and stakeholder demonstrations."
+  },
+
+  "contact": {
+    "title": "Let’s take research from question to validated model.",
+    "text": "Open to R&D roles and collaborations in hydrogen, CO₂ utilization, corrosion, energy storage and materials modelling."
+  }
+}

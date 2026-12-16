@@ -1,0 +1,103 @@
+{
+  "key": "chemical-process",
+  "slug": "rin3lynq15fzs6eltx89dhhhmyig",
+  "public": false,
+
+  "meta": {
+    "title": "Ishak Seddiki — Chemical Process Engineer",
+    "description": "Chemical and process engineer: refinery and chemical process modelling with Aspen HYSYS, Aspen Plus, DWSIM and COMSOL, Sonatrach gas treatment and laboratory experience, and Bayesian process optimization.",
+    "ogTitle": "Ishak Seddiki — Chemical Process Engineer",
+    "ogDescription": "Refinery and chemical process modelling with Aspen HYSYS, Aspen Plus, DWSIM and COMSOL, with Sonatrach gas treatment experience.",
+    "headline": "Chemical Process Engineer",
+    "caseTitle": "Case study — Ishak Seddiki, Chemical Process Engineer",
+    "caseDescription": "Process engineering case study by Ishak Seddiki."
+  },
+
+  "cv": { "source": "portfolios/cv/chemical-process.pdf", "file": "Ishak-Seddiki-CV-Chemical-Process-Engineer.pdf" },
+
+  "hero": {
+    "role": "Chemical process engineer. Refinery and chemical process modelling with Aspen HYSYS, Aspen Plus, DWSIM and COMSOL, optimized for yield, efficiency and sustainability.",
+    "secondary": "cv"
+  },
+
+  "ribbon": ["Aspen HYSYS", "Aspen Plus", "DWSIM", "COMSOL Multiphysics", "PIPESIM", "OLGA", "AutoCAD Plant 3D", "PFD & P&ID", "Mass & Energy Balances", "Reactor Modelling", "Gas Treatment", "Bayesian Optimization"],
+
+  "work": {
+    "title": "Process engineering case studies.",
+    "text": "Each project opens into a full case study: the process, the flowsheet or reactor model, operating conditions, mass and energy balances, results and validation limits."
+  },
+
+  "projects": [
+    { "id": "refinery", "subtitle": "Aspen HYSYS V11 refinery at 450.7 t/h of Basrah Medium crude: CDU, VDU, hydrocracking, FCC, visbreaking, naphtha hydrotreating, catalytic reforming, isomerization and alkylation, with refinery-wide mass and energy balances and the hydrogen network." },
+    { "id": "hydrocracking", "subtitle": "Aspen HYSYS hydrocracking simulation studying temperature, pressure, hydrogen-to-oil ratio, LHSV and recycle ratio against conversion, product yields and hydrogen consumption, then optimized with active learning." },
+    { "id": "vcm" },
+    { "id": "co2-battery", "subtitle": "10 MW / 60 MWh CO₂ Battery cycle in Aspen Plus (compression, liquefaction, pumping, heat recovery, turbine expansion), packed-bed thermal storage in COMSOL, CO₂ hydraulics in PIPESIM and OLGA, and PFD, P&ID and layout in AutoCAD Plant 3D." },
+    { "id": "corrosion-inhibition", "subtitle": "Pipeline integrity study: COMSOL model of CO₂ corrosion inhibition by TOFA–DETA imidazoline in carbon steel lines, with parametric and sensitivity studies and an optimized inhibitor-dosing strategy." },
+    { "id": "hda" },
+    { "id": "exchanger" },
+    { "id": "methane-co2-carbon", "subtitle": "COMSOL reactor model of dry reforming and carbon-forming reactions: effect of temperature, feed composition, gas velocity and catalyst properties on CH₄/CO₂ conversion, syngas quality and carbon formation." },
+    { "id": "methane-decomposition", "subtitle": "COMSOL packed-bed reactor for methane decomposition over Ni/Al₂O₃ with kinetics, heat and mass transfer, porous-media flow and carbon deposition, with operating temperature and bed porosity optimized for hydrogen output." },
+    { "id": "corrosion" },
+    { "id": "distillation" },
+    { "id": "zeolite" }
+  ],
+  "featured": ["refinery", "hydrocracking", "vcm", "co2-battery"],
+  "folders": [
+    { "filter": "all", "label": "All projects" },
+    { "filter": "process", "label": "Process simulation" },
+    { "filter": "multiphysics", "label": "Reactors & transport" },
+    { "filter": "ai", "label": "Optimization & data" }
+  ],
+
+  "capabilities": {
+    "nav": "Expertise",
+    "label": "Expertise",
+    "title": "From flowsheet to plant layout",
+    "text": "Process simulation, reactor modelling and design deliverables for refining, petrochemical and energy systems.",
+    "columns": [
+      { "title": "Process Simulation & Design", "items": ["Aspen HYSYS, Aspen Plus & DWSIM", "Mass and energy balances", "Reactor & equipment modelling", "PFD & P&ID development", "AutoCAD Plant 3D layout"] },
+      { "title": "Multiphysics & Flow", "items": ["COMSOL Multiphysics", "Reaction kinetics", "Heat & mass transfer", "Fluid & porous-media flow", "PIPESIM & OLGA hydraulics"] },
+      { "title": "Operations & Optimization", "items": ["Gas treatment & RVP stabilization", "Hydrocarbon quality control", "Bayesian process optimization", "DOE & sensitivity studies", "HSE procedures & technical reporting"] }
+    ]
+  },
+
+  "focus": {
+    "nav": "Industries",
+    "label": "Industry focus",
+    "title": "Where the process work applies.",
+    "items": [
+      { "title": "Petroleum refining", "text": "Refinery-wide simulation from CDU and VDU to hydrocracking, FCC, reforming, isomerization and alkylation: hydrogen networks, product yields, fuel quality and sulfur reduction." },
+      { "title": "Natural gas processing", "text": "Gas–liquid separation, hydrocarbon stabilization, RVP control, compression and heat transfer, seen in operation at Sonatrach’s Gas Treatment Division." },
+      { "title": "Petrochemicals", "text": "Vinyl chloride monomer production: direct chlorination, oxychlorination, EDC thermal cracking, separation and recycle." },
+      { "title": "Energy and decarbonization", "text": "A 10 MW / 60 MWh CO₂ Battery with packed-bed thermal storage, hydrogen from methane decomposition and CO₂ conversion to syngas." },
+      { "title": "Pipeline integrity", "text": "CO₂ corrosion of carbon steel and corrosion-inhibitor dosing for oil and gas pipelines." }
+    ]
+  },
+
+  "experience": {
+    "title": "Plant experience meets process design.",
+    "text": "Two Sonatrach internships, in a gas treatment plant and a petroleum laboratory, connect the simulation work on this site to real equipment, operating limits and product specifications.",
+    "jobs": [
+      { "id": "sonatrach-gas", "bullets": ["monitoring", "rvp", "equipment", "pid", "hse"] },
+      { "id": "sonatrach-lab", "bullets": ["qc", "properties", "compliance", "safety"] }
+    ],
+    "education": "full"
+  },
+
+  "credentials": {
+    "title": "Certifications, recognition and leadership.",
+    "certifications": ["unido", "unu", "openlearn"],
+    "awards": ["stars-of-science"]
+  },
+
+  "about": {
+    "title": ["Engineer by training.", "Plant-minded by experience."],
+    "lead": "I’m a Blida-based chemical and process engineer with a Master’s in Process Engineering (Petroleum Refining) and Sonatrach internship experience in gas treatment and hydrocarbon laboratory analysis.",
+    "text": "I model refinery and chemical processes in Aspen HYSYS, Aspen Plus, DWSIM and COMSOL Multiphysics, evaluate hydraulics in PIPESIM and OLGA, produce PFDs, P&IDs and layouts in AutoCAD Plant 3D, and apply Bayesian optimization to improve yield, efficiency and sustainability."
+  },
+
+  "contact": {
+    "title": "Let’s build processes that run better.",
+    "text": "Open to process engineering roles in refining, gas processing, petrochemicals and energy, and to process simulation and optimization work."
+  }
+}

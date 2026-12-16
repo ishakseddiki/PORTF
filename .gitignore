@@ -23,3 +23,6 @@ Thumbs.db
 
 # Local portfolio rollback copies.
 .portfolio-backup/
+
+# Unlisted portfolio links: private, never committed or deployed.
+private/

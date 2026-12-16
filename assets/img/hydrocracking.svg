@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Schematic of a hydrocracking unit: feed heater, two reactors, high-pressure separator, hydrogen recycle compressor and fractionator">
+  <rect width="1200" height="800" fill="#eef1f4"/>
+  <g fill="none" stroke="#c9d1da" stroke-width="1">
+    <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M0 600H1200M0 700H1200"/>
+    <path d="M100 0V800M200 0V800M300 0V800M400 0V800M500 0V800M600 0V800M700 0V800M800 0V800M900 0V800M1000 0V800M1100 0V800"/>
+  </g>
+  <g fill="none" stroke="#14273d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- feed line and heater -->
+    <path d="M60 600H170"/>
+    <rect x="170" y="480" width="110" height="200" rx="6"/>
+    <path d="M190 640l20-30 20 30 20-30 20 30"/>
+    <path d="M280 520H340V180H390"/>
+    <!-- reactor 1 -->
+    <rect x="390" y="130" width="120" height="420" rx="60"/>
+    <path d="M400 250H500M400 350H500M400 450H500" stroke-width="3"/>
+    <path d="M450 550V620H560V180H610"/>
+    <!-- reactor 2 -->
+    <rect x="610" y="130" width="120" height="420" rx="60"/>
+    <path d="M620 280H720M620 420H720" stroke-width="3"/>
+    <!-- to separator -->
+    <path d="M670 550V640H800"/>
+    <ellipse cx="860" cy="640" rx="70" ry="50"/>
+    <!-- hydrogen recycle -->
+    <path d="M860 590V80H330V180" stroke="#2159b5"/>
+    <circle cx="600" cy="80" r="34" stroke="#2159b5"/>
+    <path d="M582 66l36 14-36 14" stroke="#2159b5"/>
+    <!-- fractionator -->
+    <path d="M930 650H1000V560"/>
+    <rect x="1000" y="160" width="100" height="520" rx="50"/>
+    <path d="M1010 260H1090M1010 340H1090M1010 420H1090M1010 500H1090" stroke-width="3"/>
+    <path d="M1100 210H1160M1100 380H1160M1100 470H1160M1100 640H1160" stroke="#b5562c"/>
+  </g>
+  <g font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="26" fill="#14273d">
+    <text x="60" y="580">Feed</text>
+    <text x="165" y="720">Heater</text>
+    <text x="395" y="600">Reactor 1</text>
+    <text x="615" y="600">Reactor 2</text>
+    <text x="800" y="725">HP separator</text>
+    <text x="645" y="60" fill="#2159b5">H₂ recycle</text>
+    <text x="960" y="730">Fractionator</text>
+  </g>
+</svg>

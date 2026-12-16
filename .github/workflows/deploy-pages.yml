@@ -29,10 +29,19 @@ jobs:
         with:
           enablement: true
 
+      # Publish only the website itself. The portfolio sources (portfolios/, with the
+      # unlisted links), scripts and video projects stay out of the deployed site.
+      - name: Collect website files
+        run: |
+          mkdir _site
+          cp -r index.html project.html 404.html sitemap.xml .nojekyll \
+                app.js project.js portfolio.js charts.js site.js styles.css project.css \
+                assets components data p _site/
+
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
