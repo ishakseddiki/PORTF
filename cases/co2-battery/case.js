@@ -305,9 +305,6 @@
     const A = ctx.asset;
     const img = (file, alt, cap) => `<figure class="cx-fig"><button type="button" class="cx-zoom" data-full="${A('assets/img/co2-battery/' + file)}" data-cap="${cap}" aria-label="Open full size: ${alt}"><img src="${A('assets/img/co2-battery/' + file)}" alt="${alt}" loading="lazy"></button><figcaption>${cap}</figcaption></figure>`;
     const ch = D.charging, E = D.energy;
-    const nav = [['cx-overview', 'Overview'], ['cx-basis', 'Design basis'], ['cx-architecture', 'Architecture'], ['cx-workflow', 'Workflow'],
-      ['cx-aspen', 'Aspen Plus'], ['cx-comsol', 'COMSOL'], ['cx-pipesim', 'PIPESIM'], ['cx-pid', 'P&ID'], ['cx-dashboard', 'Dashboard'],
-      ['cx-audit', 'Limitations'], ['cx-outcomes', 'Outcomes'], ['cx-roadmap', 'Roadmap'], ['cx-docs', 'Documentation']];
     const kpi = (k, kind) => `<div class="cx-kpi cx-kpi--${kind}" title="${k.label} — source: report ${k.src}"><strong data-count="${k.value}" data-dec="${k.decimals}">${fmt(k.value, k.decimals)}</strong><span class="u">${k.unit}</span><span class="l">${k.label}</span></div>`;
 
     return `
@@ -333,8 +330,6 @@
           <div class="cx-kpi-group"><h3>Simulated performance <small>Aspen Plus results</small></h3><div class="cx-kpi-row">${D.kpis.modeled.map(k => kpi(k, 'model')).join('')}</div></div>
         </div>
       </section>
-
-      <nav class="cx-toc" aria-label="Case study sections"><ul>${nav.map(([id, l]) => `<li><a href="#${id}">${l}</a></li>`).join('')}</ul></nav>
 
       <section class="cx-section" id="cx-overview">
         ${head('01', 'Executive overview', 'A utility-scale thermo-mechanical store for desert solar power')}
@@ -852,16 +847,6 @@
       root.querySelectorAll('[data-count]').forEach(el => io.observe(el));
     } else {
       root.classList.add('is-static');
-    }
-
-    // highlight the current section in the in-page nav
-    const links = [...root.querySelectorAll('.cx-toc a')];
-    if ('IntersectionObserver' in window) {
-      const so = new IntersectionObserver(entries => entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        links.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === `#${en.target.id}`));
-      }), { rootMargin: '-40% 0px -55% 0px' });
-      root.querySelectorAll('.cx-section').forEach(s => so.observe(s));
     }
   }
 
