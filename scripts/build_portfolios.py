@@ -241,10 +241,9 @@ def credentials(block, shared, number):
           </ul>
         </article>
         <article class="capability-stage reveal" data-delay="2">
-          <h3>Leadership &amp; languages</h3>
+          <h3>Leadership</h3>
           <ul>
 {leadership}
-            <li><strong>Languages</strong><span>{h(shared["languages"])}</span></li>
           </ul>
         </article>
       </div>

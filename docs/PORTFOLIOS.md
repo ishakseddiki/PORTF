@@ -23,7 +23,7 @@ you are in.
 ```
 portfolios/                  sources (not published)
   shared.json                contact details, jobs with all their bullet points, education,
-                             certifications, awards, volunteering, languages
+                             certifications, awards, volunteering
   main.json                  the main portfolio
   ai-machine-learning.json   one file per specialised portfolio
   chemical-process.json
