@@ -1,7 +1,7 @@
 # Validation report: multi-portfolio build (16 Dec 2026)
 
 Tested in headless Chrome, with the site served exactly as GitHub Pages serves it
-(`https://ishakseddiki.github.io/Portfolio/`, folder addresses open their `index.html`, unknown
+(`https://ishakseddiki.github.io/PORTF/`, folder addresses open their `index.html`, unknown
 addresses return `404.html` with status 404). Each page was opened directly by its address, as
 a visitor following a shared link or refreshing would.
 

@@ -95,4 +95,4 @@ Then open `http://localhost:8000`.
 
 The portfolio is automatically deployed from `main` with GitHub Actions:
 
-https://ishakseddiki.github.io/Portfolio/
+https://ishakseddiki.github.io/PORTF/

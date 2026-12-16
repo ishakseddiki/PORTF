@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "portfolios"
-BASE_URL = "https://ishakseddiki.github.io/Portfolio/"
+BASE_URL = "https://ishakseddiki.github.io/PORTF/"
 
 
 def h(text: str) -> str:
