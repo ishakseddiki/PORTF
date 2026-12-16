@@ -73,14 +73,17 @@
   // the back link and pager stay the same. If the module cannot load, the standard page is used.
   if (p.caseModule) {
     const base = `cases/${p.caseModule}/`;
+    // The deploy replaces __BUILD__ with the commit id, so browsers fetch fresh case files after each publish.
+    const version = '__BUILD__';
+    const url = file => window.SITE.asset(base + file) + (version.startsWith('__') ? '' : `?v=${version}`);
     const load = file => new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = window.SITE.asset(base + file);
+      s.src = url(file);
       s.onload = resolve; s.onerror = reject;
       document.head.append(s);
     });
     const css = document.createElement('link');
-    css.rel = 'stylesheet'; css.href = window.SITE.asset(base + 'case.css');
+    css.rel = 'stylesheet'; css.href = url('case.css');
     document.head.append(css);
     main.innerHTML = `${backLink('case-back')}<p class="case-loading">Loading case study…</p>`;
     load('data.js').then(() => load('charts.js')).then(() => load('case.js')).then(() => {
