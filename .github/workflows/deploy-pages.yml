@@ -37,7 +37,6 @@ jobs:
           cp -r index.html project.html 404.html sitemap.xml .nojekyll cases \
                 app.js project.js portfolio.js charts.js site.js styles.css project.css \
                 assets components data p _site/
-          sed -i "s/__BUILD__/${GITHUB_SHA::8}/" _site/project.js
 
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3
