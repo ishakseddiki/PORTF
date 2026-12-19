@@ -154,3 +154,11 @@
   .sc-mark text { font-size: 22px; }
   .sc-label--y { display: none; }
 }
+
+/* Key terms in plain words (projects with a "glossary" field). */
+.key-terms { margin-top: 40px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.key-terms h3 { margin: 0 0 16px; font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: var(--text); }
+.key-terms dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; margin: 0; }
+.key-terms dt { color: var(--text); font-size: 14px; font-weight: 700; }
+.key-terms dd { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+@media (max-width: 760px) { .key-terms dl { grid-template-columns: minmax(0, 1fr); } }

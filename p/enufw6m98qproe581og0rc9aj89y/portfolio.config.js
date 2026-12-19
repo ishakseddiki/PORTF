@@ -12,7 +12,7 @@ window.PORTFOLIO_CONFIG = {
     {
       "id": "methane-co2-carbon",
       "overrides": {
-        "subtitle": "Methane–CO₂ conversion to syngas and graphene/carbon: dry reforming and carbon-forming pathways in a COMSOL reactor model, with DOE and Bayesian optimization to identify catalyst formulations and operating windows."
+        "subtitle": "Turning methane and CO₂ into syngas and solid carbon: a COMSOL reactor model with design of experiments and Bayesian optimization to find promising catalysts and operating windows."
       }
     },
     {
@@ -21,7 +21,7 @@ window.PORTFOLIO_CONFIG = {
     {
       "id": "zeolite",
       "overrides": {
-        "subtitle": "AI-assisted materials discovery: predicting zeolite framework topology from gel composition, hydrothermal conditions and SMILES-based OSDA descriptors to guide synthesis-route screening."
+        "subtitle": "AI-assisted materials discovery: predicting which zeolite crystal structure a synthesis recipe will give, from the gel composition, the crystallization conditions and the template molecule."
       }
     },
     {

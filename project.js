@@ -51,9 +51,16 @@
         </video>
       </section>` : '';
 
+  // Plain-language definitions of the technical terms used on the page.
+  const glossary = p.glossary && p.glossary.length ? `
+        <section class="key-terms">
+          <h3>Key terms in plain words</h3>
+          <dl>${p.glossary.map(([term, meaning]) => `<div><dt>${term}</dt><dd>${meaning}</dd></div>`).join('')}</dl>
+        </section>` : '';
+
   const visuals = p.visuals && p.visuals.length ? `
       <div class="deep-dive-head">
-        <h3>Results, process flow and model relations</h3>
+        <h3>Results in graphs</h3>
       </div>
       <div class="case-visuals">${p.visuals.map(window.ProjectCharts.render).join('')}</div>` : '';
 
@@ -124,15 +131,17 @@
         </figure>` : ''}
 
         <div class="case-sections">
-          <section><h3>Engineering challenge</h3><p>${p.challenge}</p></section>
-          <section><h3>What I built</h3><p>${p.build}</p></section>
-          <section><h3>Outcome / insight</h3><p>${p.outcome}</p></section>
+          <section><h3>The problem</h3><p>${p.challenge}</p></section>
+          <section><h3>My approach</h3><p>${p.build}</p></section>
+          <section><h3>The result</h3><p>${p.outcome}</p></section>
         </div>
+
+        ${glossary}
 
         ${visuals}
 
         <div class="deep-dive-head">
-          <h3>Method, model scope and engineering evidence</h3>
+          <h3>Technical details</h3>
         </div>
 
         <div class="case-detail-grid">
@@ -144,8 +153,8 @@
 
         ${recording}
 
-        ${p.future ? `<section class="future-block"><h3>Next development</h3><p>${p.future}</p></section>` : ''}
-        ${p.note ? `<div class="case-note"><strong>Validation / scope note</strong><span>${p.note}</span></div>` : ''}
+        ${p.future ? `<section class="future-block"><h3>What comes next</h3><p>${p.future}</p></section>` : ''}
+        ${p.note ? `<div class="case-note"><strong>Limits of this work</strong><span>${p.note}</span></div>` : ''}
       </div>
     </article>
 

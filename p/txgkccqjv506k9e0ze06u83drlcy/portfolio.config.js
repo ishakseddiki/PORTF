@@ -9,19 +9,19 @@ window.PORTFOLIO_CONFIG = {
     {
       "id": "methane-decomposition",
       "overrides": {
-        "subtitle": "BoTorch multi-objective Bayesian optimization with Gaussian Process surrogates driving a COMSOL Ni/Al₂O₃ reactor model: 15 simulations (6 Sobol + 9 Bayesian) trading hydrogen output against porosity loss from carbon deposition."
+        "subtitle": "AI-guided reactor design: Bayesian optimization with Gaussian-process models chose 15 COMSOL simulations that found 46% more hydrogen with 24% less clogging of the catalyst bed."
       }
     },
     {
       "id": "hydrocracking",
       "overrides": {
-        "subtitle": "Active learning and multi-objective Bayesian optimization on an Aspen HYSYS hydrocracking model, locating high-conversion operating regions in fewer simulation runs."
+        "subtitle": "Active learning and Bayesian optimization on an Aspen HYSYS hydrocracker, choosing which simulations to run so high-conversion operating conditions are found in fewer runs."
       }
     },
     {
       "id": "solarinc",
       "overrides": {
-        "subtitle": "AI and analytics for a solar digital twin: IoT and weather data, computer vision and machine-learning models for yield forecasting, performance monitoring and anomaly detection."
+        "subtitle": "AI for a solar digital twin: sensor, weather and image data with machine-learning models that forecast output, spot faults and turn them into maintenance decisions."
       }
     },
     {
@@ -30,7 +30,7 @@ window.PORTFOLIO_CONFIG = {
     {
       "id": "corrosion-inhibition",
       "overrides": {
-        "subtitle": "Bayesian optimization of inhibitor dosing on a physics-based COMSOL model of CO₂ corrosion inhibition by TOFA–DETA imidazoline, improving protection while reducing chemical consumption."
+        "subtitle": "Bayesian optimization of corrosion-inhibitor dosing, using a physics-based COMSOL model as the evaluator, to protect steel pipelines with less chemical."
       }
     },
     {
@@ -39,7 +39,7 @@ window.PORTFOLIO_CONFIG = {
     {
       "id": "methane-co2-carbon",
       "overrides": {
-        "subtitle": "Design of Experiments and Bayesian optimization over a COMSOL dry-reforming reactor model, screening catalyst formulations and operating windows for syngas and hydrogen yield while limiting deactivation."
+        "subtitle": "An automatic test bench for catalysts: a COMSOL reactor model scores each candidate so that design of experiments and Bayesian optimization can search for better syngas and carbon output."
       }
     },
     {
@@ -48,7 +48,7 @@ window.PORTFOLIO_CONFIG = {
     {
       "id": "vcm",
       "overrides": {
-        "subtitle": "Bayesian optimization framework for reactor conditions, feedstock distribution and recycle strategy on an Aspen HYSYS VCM flowsheet, to raise VCM yield and reduce material losses."
+        "subtitle": "A Bayesian optimization framework for a vinyl chloride plant model in Aspen HYSYS, tuning reactor conditions, feed split and recycles to make more VCM with less waste."
       }
     }
   ],

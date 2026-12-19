@@ -6,13 +6,13 @@ window.PORTFOLIO_CONFIG = {
     {
       "id": "refinery",
       "overrides": {
-        "subtitle": "Aspen HYSYS V11 refinery at 450.7 t/h of Basrah Medium crude: CDU, VDU, hydrocracking, FCC, visbreaking, naphtha hydrotreating, catalytic reforming, isomerization and alkylation, with refinery-wide mass and energy balances and the hydrogen network."
+        "subtitle": "A complete refinery in Aspen HYSYS V11: 450.7 t/h of crude through distillation, three conversion units and four upgrading units, with the refinery producing part of its own hydrogen."
       }
     },
     {
       "id": "hydrocracking",
       "overrides": {
-        "subtitle": "Aspen HYSYS hydrocracking simulation studying temperature, pressure, hydrogen-to-oil ratio, LHSV and recycle ratio against conversion, product yields and hydrogen consumption, then optimized with active learning."
+        "subtitle": "Aspen HYSYS hydrocracker study: how temperature, pressure, hydrogen-to-oil ratio, space velocity and recycle affect conversion, product yields and hydrogen use, then optimized with active learning."
       }
     },
     {
@@ -24,7 +24,7 @@ window.PORTFOLIO_CONFIG = {
     {
       "id": "corrosion-inhibition",
       "overrides": {
-        "subtitle": "Pipeline integrity study: COMSOL model of CO₂ corrosion inhibition by TOFA–DETA imidazoline in carbon steel lines, with parametric and sensitivity studies and an optimized inhibitor-dosing strategy."
+        "subtitle": "Pipeline integrity: a COMSOL model of how a TOFA–DETA imidazoline inhibitor protects carbon-steel lines from CO₂ corrosion, with sensitivity studies and a dose-optimization method."
       }
     },
     {
@@ -36,13 +36,13 @@ window.PORTFOLIO_CONFIG = {
     {
       "id": "methane-co2-carbon",
       "overrides": {
-        "subtitle": "COMSOL reactor model of dry reforming and carbon-forming reactions: effect of temperature, feed composition, gas velocity and catalyst properties on CH₄/CO₂ conversion, syngas quality and carbon formation."
+        "subtitle": "COMSOL reactor model of methane and CO₂ turning into syngas and solid carbon: how temperature, feed, gas speed and catalyst affect conversion, gas quality and carbon build-up."
       }
     },
     {
       "id": "methane-decomposition",
       "overrides": {
-        "subtitle": "COMSOL packed-bed reactor for methane decomposition over Ni/Al₂O₃ with kinetics, heat and mass transfer, porous-media flow and carbon deposition, with operating temperature and bed porosity optimized for hydrogen output."
+        "subtitle": "COMSOL packed-bed reactor for splitting methane into hydrogen and carbon over Ni/Al₂O₃, with temperature and bed porosity optimized for more hydrogen and less clogging."
       }
     },
     {
