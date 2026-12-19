@@ -23,20 +23,22 @@ window.CO2_CASE = {
     software: ['Aspen Plus', 'COMSOL Multiphysics', 'PIPESIM 2026.2', 'AutoCAD Plant 3D']
   },
 
-  kpis: {
-    design: [
-      { value: 20, decimals: 0, unit: 'MWp', label: 'PV plant capacity', src: 'Table 1' },
-      { value: 60, decimals: 0, unit: 'MWh', label: 'Nominal storage design', src: 'Table 1' },
-      { value: 10, decimals: 0, unit: 'MW', label: 'Nominal discharge power', src: 'Table 1' },
-      { value: 6, decimals: 0, unit: 'h', label: 'Discharge duration', src: 'Table 1' }
-    ],
-    modeled: [
-      { value: 11.94, decimals: 2, unit: 'MW', label: 'Modeled gross turbine output', src: 'Table 4' },
-      { value: 71.65, decimals: 2, unit: 'MWh', label: 'Modeled gross turbine energy', src: 'Table 4' },
-      { value: 882, decimals: 0, unit: 't', label: 'CO₂ processed per cycle', src: 'Table 3' },
-      { value: 85, decimals: 0, unit: 'bar', label: 'Modeled storage pressure', src: 'Table 3' }
-    ]
-  },
+  // Opening of the page: three key numbers and a short four-step story (same layout as the other projects).
+  numbers: [
+    ['60 MWh', 'Nominal storage design'],
+    ['11.94 MW', 'Modeled gross turbine output'],
+    ['882 t', 'CO₂ processed per cycle']
+  ],
+  story: [
+    { label: 'Context', title: 'Solar power peaks at noon, demand continues after sunset',
+      text: 'The <b>20 MWp</b> plant in Adrar produces about <b>98–100 MWh</b> a day, mostly around midday, in a desert where the air reaches 35–45 °C.' },
+    { label: 'Goal', title: 'Store 60 MWh and return it as 10 MW for 6 hours',
+      text: 'Use a CO₂ battery: it needs no special geology and avoids the ageing of electrochemical cells.' },
+    { label: 'What we did', title: 'One storage cycle studied in four tools',
+      text: 'Aspen Plus for the thermodynamic cycle, COMSOL for the basalt heat store, PIPESIM for the pipe hydraulics and AutoCAD Plant 3D for the P&amp;ID.' },
+    { label: 'Result', title: '11.94 MW from the turbine over 6 hours',
+      text: 'Charging uses about <b>18.24 MW</b> for 4.5 h (<b>82.1 MWh</b>); discharge gives <b>71.65 MWh</b> gross while cycling <b>882 t</b> of CO₂.' }
+  ],
 
   designBasis: [
     ['Installed PV capacity', '20 MWp', 'Table 1'],

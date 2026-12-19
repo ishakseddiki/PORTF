@@ -20,84 +20,6 @@
   // ------------------------------------------------------------------------------------------
   // Illustrations (inline SVG)
   // ------------------------------------------------------------------------------------------
-  function heroSVG() {
-    const panels = [];
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
-      const x = 40 + c * 50 + r * 12, y = 352 + r * 30;
-      panels.push(`<polygon points="${x},${y} ${x + 44},${y} ${x + 36},${y + 20} ${x - 8},${y + 20}" fill="#1E4E8C" stroke="#7FB0E3" stroke-width="1"/>`);
-      panels.push(`<line x1="${x + 18}" y1="${y}" x2="${x + 14}" y2="${y + 20}" stroke="#7FB0E3" stroke-width=".6" opacity=".6"/>`);
-    }
-    const tanks = [0, 1, 2].map(i => {
-      const x = 905 + i * 38;
-      return `<rect x="${x}" y="330" width="30" height="140" rx="15" fill="url(#hgSteel)" stroke="#9FB3C8"/><text class="lbl-s" x="${x + 15}" y="486" text-anchor="middle">V-201${'ABC'[i]}</text>`;
-    }).join('');
-    return `<svg class="cx-hero-art" viewBox="0 190 1200 350" role="img" aria-labelledby="heroArtTitle">
-      <title id="heroArtTitle">Conceptual visualization of a CO₂ Battery beside a photovoltaic plant in a desert setting</title>
-      <defs>
-        <linearGradient id="hgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1A2C"/><stop offset="1" stop-color="#16314F"/></linearGradient>
-        <linearGradient id="hgSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FA3B8"/><stop offset=".45" stop-color="#E4EBF2"/><stop offset="1" stop-color="#7C90A6"/></linearGradient>
-        <linearGradient id="hgTes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4622A"/><stop offset=".48" stop-color="#E9A23B"/><stop offset=".62" stop-color="#3E78C4"/><stop offset="1" stop-color="#1F4D8F"/></linearGradient>
-        <radialGradient id="hgSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F7C66A" stop-opacity=".9"/><stop offset="1" stop-color="#F7C66A" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="1200" height="540" fill="url(#hgSky)"/>
-      <circle cx="1060" cy="250" r="60" fill="url(#hgSun)"/>
-      <circle cx="1060" cy="250" r="17" fill="#F7C66A" opacity=".85"/>
-      <path d="M0 400 Q150 340 320 380 T640 370 T980 360 T1200 380 V540 H0Z" fill="#203A57" opacity=".7"/>
-      <path d="M0 440 Q240 400 520 430 T1200 420 V540 H0Z" fill="#2A4563" opacity=".55"/>
-      <rect x="0" y="470" width="1200" height="70" fill="#26405D"/>
-      <line x1="0" y1="470" x2="1200" y2="470" stroke="#3D5B7C"/>
-      ${panels.join('')}
-      <text class="lbl" x="150" y="345" text-anchor="middle">20 MWp PV plant</text>
-      <!-- electrical: PV to compressor motors -->
-      <path class="flow flow-elec" d="M300 395 H360 V300 H660" fill="none" stroke="${C.elec}" stroke-width="3"/>
-      <!-- dome -->
-      <path d="M352 470 A82 96 0 0 1 516 470 Z" fill="#E8EEF5" stroke="#B9C8D8"/>
-      <path d="M380 470 A54 90 0 0 1 488 470 M410 470 A24 92 0 0 1 458 470 M362 430 H506 M372 400 H496 M392 372 H476" fill="none" stroke="#B9C8D8" stroke-width="1"/>
-      <text class="lbl" x="434" y="358" text-anchor="middle">Low-pressure CO₂ dome</text>
-      <!-- compressors -->
-      <g>
-        <path d="M540 470 V432 L576 440 V462 Z" fill="url(#hgSteel)"/><rect x="546" y="414" width="22" height="16" rx="3" fill="#5D7590"/>
-        <path d="M592 470 V438 L622 444 V462 Z" fill="url(#hgSteel)"/><rect x="596" y="420" width="20" height="16" rx="3" fill="#5D7590"/>
-        <path d="M638 470 V444 L662 448 V464 Z" fill="url(#hgSteel)"/><rect x="641" y="426" width="18" height="16" rx="3" fill="#5D7590"/>
-        <line x1="557" y1="414" x2="557" y2="300" stroke="${C.elec}" stroke-width="2" opacity=".8"/>
-        <line x1="606" y1="420" x2="606" y2="300" stroke="${C.elec}" stroke-width="2" opacity=".8"/>
-        <line x1="650" y1="426" x2="650" y2="300" stroke="${C.elec}" stroke-width="2" opacity=".8"/>
-        <text class="lbl" x="600" y="500" text-anchor="middle">3-stage compression</text>
-      </g>
-      <!-- TES -->
-      <rect x="712" y="250" width="66" height="220" rx="30" fill="url(#hgTes)" stroke="#C9D5E2" stroke-width="2"/>
-      <rect x="704" y="244" width="82" height="232" rx="36" fill="none" stroke="#C9D5E2" stroke-opacity=".35" stroke-width="6"/>
-      <text class="lbl" x="745" y="232" text-anchor="middle">Packed-bed TES</text>
-      <!-- heat exchangers -->
-      <rect x="812" y="410" width="70" height="30" rx="14" fill="url(#hgSteel)"/>
-      <path d="M822 425 h50" stroke="#5D7590" stroke-dasharray="4 4"/>
-      <text class="lbl" x="847" y="398" text-anchor="middle">Heat exchangers</text>
-      <!-- storage vessels -->
-      ${tanks}
-      <text class="lbl" x="962" y="316" text-anchor="middle">Liquid CO₂ storage</text>
-      <!-- pump, turbine, generator -->
-      <circle cx="1046" cy="452" r="14" fill="url(#hgSteel)"/><path d="M1040 446 L1054 452 L1040 458Z" fill="#5D7590"/>
-      <path d="M1074 462 L1074 430 L1116 412 L1116 470 Z" fill="url(#hgSteel)"/>
-      <rect x="1122" y="428" width="44" height="36" rx="6" fill="#5D7590"/><text x="1144" y="451" text-anchor="middle" class="lbl-s" fill="#fff">G</text>
-      <text class="lbl" x="1112" y="398" text-anchor="middle">Pump · turbine · generator</text>
-      <!-- grid -->
-      <path d="M1180 470 L1170 330 L1190 330 Z M1166 350 H1194 M1162 370 H1198" fill="none" stroke="#9FB3C8" stroke-width="2"/>
-      <path class="flow flow-elec" d="M1166 446 H1180 V356" fill="none" stroke="${C.elec}" stroke-width="3"/>
-      <!-- CO2 pipelines -->
-      <path class="flow flow-co2" d="M516 462 H540 M576 452 H592 M622 455 H638 M662 456 H690 V330 H712" fill="none" stroke="${C.co2}" stroke-width="3"/>
-      <path class="flow flow-co2" d="M778 330 H800 V425 H812 M882 425 H895 V360 H905" fill="none" stroke="${C.co2}" stroke-width="3"/>
-      <path class="flow flow-co2" d="M1019 455 H1032 M1060 452 H1074" fill="none" stroke="${C.co2}" stroke-width="3" opacity=".9"/>
-      <path class="flow flow-hot" d="M1095 470 V508 H434 V470" fill="none" stroke="${C.thermal}" stroke-width="2.5" opacity=".85"/>
-      <text class="lbl-s" x="760" y="524" text-anchor="middle">Low-pressure return to dome</text>
-      <g class="cx-hero-key" transform="translate(24 204)">
-        <rect width="250" height="86" rx="12" fill="#0B1A2C" opacity=".72" stroke="#2E4A69"/>
-        <line x1="16" y1="24" x2="48" y2="24" stroke="${C.elec}" stroke-width="3"/><text class="lbl-s" x="58" y="28">Electrical energy</text>
-        <line x1="16" y1="46" x2="48" y2="46" stroke="${C.co2}" stroke-width="3"/><text class="lbl-s" x="58" y="50">CO₂ circulation</text>
-        <line x1="16" y1="68" x2="48" y2="68" stroke="${C.thermal}" stroke-width="3"/><text class="lbl-s" x="58" y="72">Thermal energy / hot CO₂</text>
-      </g>
-    </svg>`;
-  }
-
   // Interactive process flow diagram ------------------------------------------------------------
   const NODES = {
     pv: { name: 'Photovoltaic plant', mode: 'Charging (energy source)', rows: [['Installed capacity', '20 MWp'], ['Average production', '98–100 MWh/day'], ['Annual reference production', '≈ 35.9 GWh']], src: 'Table 1; Section I, ref. [15]' },
@@ -305,30 +227,18 @@
     const A = ctx.asset;
     const img = (file, alt, cap) => `<figure class="cx-fig"><button type="button" class="cx-zoom" data-full="${A('assets/img/co2-battery/' + file)}" data-cap="${cap}" aria-label="Open full size: ${alt}"><img src="${A('assets/img/co2-battery/' + file)}" alt="${alt}" loading="lazy"></button><figcaption>${cap}</figcaption></figure>`;
     const ch = D.charging, E = D.energy;
-    const kpi = (k, kind) => `<div class="cx-kpi cx-kpi--${kind}" title="${k.label} — source: report ${k.src}"><strong data-count="${k.value}" data-dec="${k.decimals}">${fmt(k.value, k.decimals)}</strong><span class="u">${k.unit}</span><span class="l">${k.label}</span></div>`;
 
     return `
     <article class="cx" id="cxTop">
       <section class="cx-hero">
-        <div class="cx-hero-copy">
-          <p class="cx-cats">${D.meta.categories.join(' · ')}</p>
-          <h1 id="caseTitle">${D.meta.title}</h1>
-          <p class="cx-sub">${D.meta.subtitle}</p>
-          <dl class="cx-meta">
-            <div><dt>Location</dt><dd>${D.meta.location}</dd></div>
-            <div><dt>Project type</dt><dd>${D.meta.type}</dd></div>
-            <div><dt>Status</dt><dd>${D.meta.status}</dd></div>
-            <div><dt>Authors</dt><dd>${D.meta.authors.join(' and ')} · ${D.meta.affiliation}</dd></div>
-          </dl>
+        <h1 id="caseTitle">${D.meta.title}</h1>
+        <p class="cx-sub">${D.meta.subtitle}</p>
+        <div class="metric-grid metric-grid--boxes">
+          ${D.numbers.map(([value, label]) => `<div class="metric"><strong>${value}</strong><span>${label}</span></div>`).join('')}
         </div>
-        <figure class="cx-hero-figure">
-          ${heroSVG()}
-          <figcaption><b>Conceptual engineering visualization.</b> Not an existing or constructed facility. Equipment proportions are schematic.</figcaption>
-        </figure>
-        <div class="cx-kpis">
-          <div class="cx-kpi-group"><h3>Nominal design basis <small>targets from Table 1</small></h3><div class="cx-kpi-row">${D.kpis.design.map(k => kpi(k, 'design')).join('')}</div></div>
-          <div class="cx-kpi-group"><h3>Simulated performance <small>Aspen Plus results</small></h3><div class="cx-kpi-row">${D.kpis.modeled.map(k => kpi(k, 'model')).join('')}</div></div>
-        </div>
+        <ol class="case-story">${D.story.map((step, i) => `
+          <li><span class="case-story-n" aria-hidden="true">${i + 1}</span><small>${step.label}</small><h3>${step.title}</h3><p>${step.text}</p></li>`).join('')}
+        </ol>
       </section>
 
       <section class="cx-section" id="cx-overview">
