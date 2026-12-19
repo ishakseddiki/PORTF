@@ -307,7 +307,7 @@ def cv_href(profile):
     return profile["cv"]["href"] if profile.get("public") else profile["cv"]["file"]
 
 
-def build_home(profile, shared):
+def build_home(profile, shared, project_count):
     root, home_url, og_image = page_urls(profile)
     person = shared["person"]
     cv = cv_href(profile)
@@ -325,10 +325,8 @@ def build_home(profile, shared):
         nav.append(("#about", "About"))
     nav.append(("#contact", "Contact"))
 
-    if profile["hero"].get("secondary") == "cv":
-        secondary = f'<a class="button button-ghost" href="{cv}" download="{cv_file}">Download CV</a>'
-    else:
-        secondary = f'<a class="button button-ghost" href="mailto:{person["email"]}">Start a conversation</a>'
+    secondary = f'<a class="button button-ghost" href="{cv}" download="{cv_file}">Download CV</a>'
+    portfolio_label = profile["hero"]["title"].removesuffix(" Engineer")
 
     view_cv = f'<a href="{cv}" target="_blank" rel="noopener">{"CV" if public else "View CV"} ↗</a>'
     about_links = [view_cv,
@@ -371,17 +369,29 @@ def build_home(profile, shared):
 {header(nav, cv, "#top")}
 
   <main>
-    <section class="hero hero-profile section-shell" aria-labelledby="hero-title">
-      <div class="hero-photo reveal">
-        <img src="{root}assets/img/portrait.webp" alt="Portrait of Ishak Seddiki" width="633" height="580" />
-      </div>
-      <div class="hero-copy reveal" data-delay="1">
-        <h1 id="hero-title">ISHAK <em>SEDDIKI</em></h1>
+    <section class="hero hero-spotlight section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy reveal">
+        <p class="hero-eyebrow">Portfolio · {h(portfolio_label)}</p>
+        <h1 id="hero-title"><span>ISHAK</span> <em>SEDDIKI</em></h1>
         <p class="hero-title">{h(profile["hero"]["title"])}</p>
         <p class="hero-role">{h(profile["hero"]["lead"])}</p>
+        <div class="hero-stats" aria-label="Portfolio at a glance">
+          <div><strong>{project_count}</strong><span>Case studies</span></div>
+          <div><strong>{len(shared["experience"])}</strong><span>Sonatrach internships</span></div>
+          <div><strong>MSc</strong><span>Process Engineering</span></div>
+        </div>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore selected work</a>
           {secondary}
+        </div>
+      </div>
+      <div class="hero-visual reveal" data-delay="1">
+        <div class="portrait-wrap">
+          <img src="{root}assets/img/portrait.webp" alt="Portrait of Ishak Seddiki" width="633" height="580" fetchpriority="high" />
+          <div class="portrait-caption">
+            <div><strong>{h(person["name"])}</strong><span>{h(person["location"])} · Open to opportunities</span></div>
+            <span class="availability-dot" aria-hidden="true"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -607,7 +617,8 @@ def main():
             out.mkdir(parents=True, exist_ok=True)
             (out / "portfolio.config.js").write_text(build_config(profile, known_ids), encoding="utf-8")
             shutil.copyfile(ROOT / profile["cv"]["source"], out / profile["cv"]["file"])
-        (out / "index.html").write_text(build_home(profile, shared), encoding="utf-8")
+        project_count = len(projects) if profile.get("public") else len(profile["projects"])
+        (out / "index.html").write_text(build_home(profile, shared, project_count), encoding="utf-8")
         (out / "project.html").write_text(build_case_page(profile), encoding="utf-8")
         preview = ROOT / "assets/img/og-portfolio.jpg" if profile.get("public") else out / "preview.jpg"
         build_preview(profile, preview)
