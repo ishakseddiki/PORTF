@@ -155,10 +155,6 @@ main,
 .button-primary:hover { background: var(--accent); }
 .button-ghost { border-color: var(--line-strong); color: #dce1e4; background: rgba(255,255,255,.025); }
 .button-ghost:hover { border-color: rgba(33,89,181,.55); color: var(--accent); }
-.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 560px; margin-top: 58px; border-top: 1px solid var(--line); padding-top: 20px; gap: 18px; }
-.hero-stats div { display: grid; gap: 2px; }
-.hero-stats strong { font-size: 24px; letter-spacing: -.05em; }
-.hero-stats span { color: var(--muted); font-size: 12px; }
 
 .hero-visual { position: relative; min-width: 0; width: 100%; }
 .portrait-wrap {
@@ -171,8 +167,6 @@ main,
 }
 .portrait-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: saturate(1.02) contrast(1.02) brightness(1.06); }
 .portrait-grid { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(12,23,29,.38), transparent 42%); }
-.portrait-caption { position: absolute; z-index: 3; bottom: 22px; left: 22px; right: 22px; display: flex; justify-content: space-between; gap: 12px; color: #e6ebe8; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-.portrait-caption span:only-child { margin-left: auto; }
 
 .tech-ribbon { overflow: hidden; border-block: 1px solid var(--line); background: rgba(255,255,255,.045); }
 .marquee { display: flex; width: max-content; align-items: center; gap: 24px; padding: 16px 0; color: #ced9df; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 700; animation: marquee 42s linear infinite; }
@@ -383,9 +377,6 @@ main,
   .hero { padding-top: 70px; padding-bottom: 66px; gap: 46px; }
   .hero h1 { font-size: clamp(52px, 16vw, 76px); }
   .hero-lede { font-size: 17px; }
-  .hero-stats { margin-top: 40px; }
-  .hero-stats strong { font-size: 21px; }
-  .portrait-caption { left: 18px; right: 18px; bottom: 18px; }
   .section-heading { margin-bottom: 30px; }
   .section-heading h2, .method-intro h2, .about h2, .contact h2 { font-size: clamp(38px, 12vw, 54px); }
   .featured-grid .project-card, .project-grid .project-card { min-height: 330px; }
@@ -2023,14 +2014,6 @@ main,
   font-size: 17px;
   line-height: 1.65;
 }
-.hero-spotlight .hero-stats {
-  max-width: none;
-  margin-top: 30px;
-  padding-top: 20px;
-  gap: 12px;
-}
-.hero-spotlight .hero-stats div { gap: 4px; }
-.hero-spotlight .hero-stats strong { color: var(--accent); font-size: 26px; }
 .hero-spotlight .hero-actions { margin-top: 30px; }
 .hero-spotlight .button { min-height: 52px; padding-inline: 22px; border-radius: 999px; }
 .hero-spotlight .button-ghost { background: rgba(255,255,255,.5); }
@@ -2044,33 +2027,6 @@ main,
 }
 .hero-spotlight .portrait-wrap::before { display: none; }
 .hero-spotlight .portrait-wrap img { object-position: 50% 45%; filter: none; }
-.hero-spotlight .portrait-caption {
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  align-items: center;
-  min-height: 80px;
-  padding: 16px 20px;
-  border-radius: 19px;
-  background: rgba(244,247,251,.86);
-  backdrop-filter: blur(18px);
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.5;
-  letter-spacing: normal;
-  text-transform: none;
-}
-.hero-spotlight .portrait-caption strong { display: block; font-weight: 750; }
-.hero-spotlight .portrait-caption div span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
-.hero-spotlight .availability-dot {
-  flex: 0 0 9px;
-  width: 9px;
-  height: 9px;
-  margin: 0 0 0 12px;
-  border-radius: 50%;
-  background: #21a663;
-  box-shadow: 0 0 0 4px rgba(33,166,99,.14);
-}
 @media (max-width: 1100px) and (min-width: 981px) {
   .hero.hero-spotlight { gap: 36px; padding-top: 90px; padding-bottom: 70px; }
   .hero.hero-spotlight h1 { font-size: 7.5vw !important; }
@@ -2088,13 +2044,9 @@ main,
   .hero.hero-spotlight h1 { font-size: clamp(52px, 15vw, 90px) !important; }
   .hero-spotlight .hero-title { margin-top: 20px; font-size: 21px; }
   .hero-spotlight .hero-role { font-size: 16px; }
-  .hero-spotlight .hero-stats { margin-top: 26px; gap: 8px; }
-  .hero-spotlight .hero-stats strong { font-size: 23px; }
-  .hero-spotlight .hero-stats span { font-size: 11px; }
   .hero-spotlight .hero-actions { gap: 10px; margin-top: 26px; }
   .hero-spotlight .button { padding-inline: 18px; font-size: 12px; }
   .hero-spotlight .portrait-wrap { border-radius: 24px; }
-  .hero-spotlight .portrait-caption { left: 14px; right: 14px; bottom: 14px; padding: 14px 16px; border-radius: 16px; }
 }
 
 /* Optional card details (projects with a "card" field). */

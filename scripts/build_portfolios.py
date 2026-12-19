@@ -307,7 +307,7 @@ def cv_href(profile):
     return profile["cv"]["href"] if profile.get("public") else profile["cv"]["file"]
 
 
-def build_home(profile, shared, project_count):
+def build_home(profile, shared):
     root, home_url, og_image = page_urls(profile)
     person = shared["person"]
     cv = cv_href(profile)
@@ -375,11 +375,6 @@ def build_home(profile, shared, project_count):
         <h1 id="hero-title"><span>ISHAK</span> <em>SEDDIKI</em></h1>
         <p class="hero-title">{h(profile["hero"]["title"])}</p>
         <p class="hero-role">{h(profile["hero"]["lead"])}</p>
-        <div class="hero-stats" aria-label="Portfolio at a glance">
-          <div><strong>{project_count}</strong><span>Case studies</span></div>
-          <div><strong>{len(shared["experience"])}</strong><span>Sonatrach internships</span></div>
-          <div><strong>MSc</strong><span>Process Engineering</span></div>
-        </div>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore selected work</a>
           {secondary}
@@ -388,10 +383,6 @@ def build_home(profile, shared, project_count):
       <div class="hero-visual reveal" data-delay="1">
         <div class="portrait-wrap">
           <img src="{root}assets/img/portrait.webp" alt="Portrait of Ishak Seddiki" width="633" height="580" fetchpriority="high" />
-          <div class="portrait-caption">
-            <div><strong>{h(person["name"])}</strong><span>{h(person["location"])} · Open to opportunities</span></div>
-            <span class="availability-dot" aria-hidden="true"></span>
-          </div>
         </div>
       </div>
     </section>
@@ -617,8 +608,7 @@ def main():
             out.mkdir(parents=True, exist_ok=True)
             (out / "portfolio.config.js").write_text(build_config(profile, known_ids), encoding="utf-8")
             shutil.copyfile(ROOT / profile["cv"]["source"], out / profile["cv"]["file"])
-        project_count = len(projects) if profile.get("public") else len(profile["projects"])
-        (out / "index.html").write_text(build_home(profile, shared, project_count), encoding="utf-8")
+        (out / "index.html").write_text(build_home(profile, shared), encoding="utf-8")
         (out / "project.html").write_text(build_case_page(profile), encoding="utf-8")
         preview = ROOT / "assets/img/og-portfolio.jpg" if profile.get("public") else out / "preview.jpg"
         build_preview(profile, preview)
