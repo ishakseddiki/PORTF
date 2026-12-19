@@ -487,57 +487,6 @@
           <p>These are preliminary steady-state checks. They do not establish mechanical integrity, compliance with piping codes or final line sizing, all of which belong to detailed engineering.</p>
         </div>
       </section>
-
-      <section class="cx-section" id="cx-pid">
-        ${head('08', 'AutoCAD Plant 3D · industrial process design', 'From simulation outputs to a preliminary P&ID', 'The P&ID follows the same process sequence as the simulations. It shows the principal equipment, the HP and LP CO₂ lines, instrumentation, isolation and control valves, and pressure protection.')}
-        <div class="pid">
-          <div class="pid-view" data-pid tabindex="0" aria-label="P&ID viewer. Use the buttons, mouse wheel or drag to zoom and pan.">
-            <img src="${A('assets/img/co2-battery/plant3d-pid.png')}" alt="Original AutoCAD Plant 3D piping and instrumentation diagram of the CO₂ Battery" draggable="false">
-          </div>
-          <div class="pid-bar">
-            <button type="button" class="cx-btn" data-pid-act="in" aria-label="Zoom in">+</button>
-            <button type="button" class="cx-btn" data-pid-act="out" aria-label="Zoom out">−</button>
-            <button type="button" class="cx-btn" data-pid-act="reset">Reset</button>
-            <button type="button" class="cx-btn" data-pid-act="full">Fullscreen</button>
-            <span>Original drawing from the report (Section III.4), shown at its supplied resolution.</span>
-          </div>
-          <div class="pid-groups" role="tablist" aria-label="Equipment groups">${PID_GROUPS.map((g, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-pid-group="${i}">${g[0]}</button>`).join('')}</div>
-          <div class="pid-detail cx-card" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <section class="cx-section" id="cx-dashboard">
-        ${head('09', 'Integrated performance dashboard', 'Headline results by discipline', 'Hover over or focus on a value to see its definition and source.')}
-        <div class="dash">${DASH.map(([t, items]) => `<div class="dash-card"><h3>${t}</h3><ul>${items.map(([v, l, tip]) => `<li tabindex="0" data-tip="${tip}"><strong>${v}</strong><span>${l}</span></li>`).join('')}</ul></div>`).join('')}</div>
-      </section>
-
-      <section class="cx-section" id="cx-audit">
-        ${head('10', 'Scientific accuracy and engineering limitations', 'Technical consistency audit', 'Before presenting the results, every reported value was checked against the others. The values are shown as reported, and nothing has been adjusted to look better. Items that do not reconcile are listed here for follow-up.')}
-        <div class="audit">${AUDIT.map(([t, s, b]) => `<div class="audit-item audit-${s}"><span class="audit-tag">${s === 'open' ? 'To reconcile' : s === 'limit' ? 'Limitation' : 'Clarification'}</span><h3>${t}</h3><p>${b}</p></div>`).join('')}</div>
-      </section>
-
-      <section class="cx-section" id="cx-outcomes">
-        ${head('11', 'Main engineering outcomes', 'What this study demonstrates')}
-        <ul class="outcomes">${OUTCOMES.map(([t, b]) => `<li><h3>${t}</h3><p>${b}</p></li>`).join('')}</ul>
-      </section>
-
-      <section class="cx-section" id="cx-roadmap">
-        ${head('12', 'Future R&D roadmap', 'From a simulation baseline to a validated design')}
-        <div class="road">
-          <div class="road-done"><h3>Completed in this study</h3><ul><li>Aspen Plus charging and discharging cycles</li><li>COMSOL transient TES, charge and discharge</li><li>PIPESIM steady-state charging and discharging networks</li><li>AutoCAD Plant 3D preliminary P&ID</li></ul></div>
-          <ol class="road-next">${ROADMAP.map(([t, b]) => `<li><h3>${t}</h3><p>${b}</p></li>`).join('')}</ol>
-        </div>
-      </section>
-
-      <section class="cx-section" id="cx-docs">
-        ${head('13', 'Research documentation', 'Source report and references')}
-        <div class="cx-cols">
-          <div class="cx-card">
-            ${kv([['Original title', D.meta.reportTitle], ['Authors', `${D.meta.authors.join(', ')} · ${D.meta.affiliation}`], ['Method', 'Steady-state Aspen Plus cycle model → transient COMSOL packed-bed TES → steady-state PIPESIM networks → AutoCAD Plant 3D P&ID, with operating conditions passed between models by hand'], ['Software', `${D.meta.software.join(', ')}; OLGA planned`], ['Original figures used', 'Charging architecture (Fig. 1, redrawn), Aspen Plus charging and discharge flowsheets, COMSOL mesh, COMSOL temperature contour, AutoCAD Plant 3D P&ID'], ['Report file', 'The full report is not published on this page.']])}
-          </div>
-          <div><h3 class="cx-h3">Selected references cited in the report</h3><ol class="refs">${D.references.map(r => `<li>${r}</li>`).join('')}</ol></div>
-        </div>
-      </section>
     </article>
     <dialog class="cx-lightbox"><button type="button" class="cx-lb-close" aria-label="Close">×</button><img alt=""><p></p></dialog>`;
   }
@@ -549,81 +498,6 @@
     ['PIPESIM 2026.2', 'Steady-state hydraulics: pressure losses, velocities, diameters and erosional velocity ratios.', 'Pressures set close to Aspen Plus: 5 / 15 / 85 / 110 / 4 / 2.5 bar', 'Line diameters (48 → 8 in) and HP/LP split'],
     ['AutoCAD Plant 3D', 'P&ID: equipment, connectivity, instrumentation, valves and preliminary pressure protection.', 'Process sequence and pipe sizes', 'Engineering representation of the system'],
     ['Integrated assessment', 'A combined reading of all results and an open list of items still to reconcile.', '', '']
-  ];
-
-  const PID_GROUPS = [
-    ['Compression train', 'Three compressors in series raise the CO₂ from the dome to storage pressure, with pressure indication around each stage.', [['COMP1', '2.5 → 5 bar · 2.616 MW'], ['COMP2', '5 → 15 bar · 5.031 MW'], ['COMP3', '15 → 85 bar · 10.598 MW']]],
-    ['Storage vessel V-201A', 'The high-pressure liquid CO₂ storage bank. The vessel ties into the HP line with isolation valves, a pressure safety valve and a vent connection for overpressure relief.', [['Condition', '85 bar · 25 °C · liquid'], ['Inventory', '882 t CO₂ per cycle']]],
-    ['Thermal energy storage', 'Packed-bed TES between charging and discharging sides, with temperature measurement around the bed.', [['Charging inlet', '≈ 372 °C · 85 bar'], ['Discharge inlet', '60 °C · 41.67 kg/s']]],
-    ['Heat exchangers', 'Final cooler (charging) and preheater and final exchanger (discharge), with temperature instruments.', [['Cooler outlet', '25 °C at 85 bar'], ['Preheater outlet', '60 °C'], ['Final HX outlet', '38 °C']]],
-    ['Pump and turbine', 'HP pump and expansion turbine on the discharge side, each with pressure indication.', [['Pump', '85 → 110 bar'], ['Turbine', '→ 4 bar · 11.94 MW gross']]],
-    ['HP and LP lines', 'Separate high- and low-pressure lines, sized from the hydraulic model.', [['Charging lines', '48 → 8 in'], ['LP return', '2.5 bar after the valve']]],
-    ['Instrumentation', 'Pressure around the compressors, pump, vessel, expander and pressure-reduction section; temperature around the TES and heat exchangers; flow measurement in both modes.', [['Practice', 'ANSI/ISA-5.1 tagging [18]']]],
-    ['Valves and protection', 'Isolation and control valves on the principal lines, pressure safety valve and vent on the storage vessel.', [['Symbols', 'ISO 10628-2 [19]']]]
-  ];
-
-  const DASH = [
-    ['Thermodynamic performance', [
-      ['18.24 MW', 'Compression power', 'Sum of COMP1–COMP3 shaft power, Aspen Plus. Table 2 / Section III.1.A.'],
-      ['82.1 MWh', 'Compression energy', '18.24 MW × 4.5 h charging. Section III.1.A.'],
-      ['11.94 MW', 'Gross turbine output', 'Turbine shaft power before generator, pump and auxiliary losses. Table 4.'],
-      ['71.65 MWh', 'Gross turbine energy', '11.9415 MW × 6 h. Table 4.']]],
-    ['Operating conditions', [
-      ['85 bar', 'Storage pressure', 'Liquid CO₂ storage condition. Table 3.'],
-      ['110 bar', 'Pump outlet pressure', 'Discharge pump outlet. Table 4.'],
-      ['25 °C', 'Storage temperature', 'After TES and final cooling; vapor fraction 0. Table 3.'],
-      ['372.62 °C', 'COMP3 outlet temperature', 'Highest temperature in the charging train. Table 2.']]],
-    ['Thermal performance', [
-      ['6 h', 'TES discharge simulation', 'COMSOL transient discharge duration. Table 8.'],
-      ['≈ 305 °C', 'Initial discharge plateau', 'Bed temperature stays within 305.14–305.55 °C up to 4 h. Table 9.'],
-      ['266.59 °C', 'Final discharge temperature', 'At 6.0 h. Table 9.'],
-      ['38.63 K', 'Discharge temperature reduction', '305.22 − 266.59 °C. Derived from Table 9.']]],
-    ['Hydraulic performance', [
-      ['0.053 bar', 'Charging pressure drop', 'Sum of six flowlines, 0.769 psi. Table 11.'],
-      ['0.024 bar', 'Discharging pressure drop', 'Sum of six flowlines, 0.349 psi. Table 13.'],
-      ['0.728', 'Max charging EVR', 'FL5, 8 in line. Below the reference value of 1. Table 11.'],
-      ['0.662', 'Max discharging EVR', 'FL2. Below the reference value of 1. Table 13.']]]
-  ];
-
-  const AUDIT = [
-    ['87.3 % is not the round-trip efficiency', 'clar', '71.65 / 82.1 = 87.3 % compares gross turbine energy with compressor energy only. It leaves out pump power, cooling and liquefaction energy, motor and generator losses, TES losses and auxiliary loads. It must not be reported as round-trip efficiency.'],
-    ['70 % RTE is a design assumption', 'clar', 'The 70 % round-trip efficiency in Table 1 is a sizing assumption used to estimate the 86 MWh/day charging energy. It is not a result the model has shown.'],
-    ['Stored heat exceeds compression energy', 'open', 'Table 7 reports 123.90 MWhₜₕ stored after 4.5 h, more than the 82.1 MWhₑ of compression energy. This needs a full energy balance covering initial inventory, reference temperature, boundary conditions and any additional heat inputs. Arithmetic check: the energy column equals the basalt sensible heat ρ·c·(1 − ε)·V·(T − 40 °C) ≈ 0.464 MWh/K × ΔT, using the Table 7 temperatures. The Aspen TES1 block, by contrast, cools the CO₂ only from 372.62 to 370 °C. The 123.90 MWhₜₕ value is therefore not treated as validated recovered energy.'],
-    ['Two TES charging temperature series', 'open', 'Table 7 (40 → 307.16 °C) and the Section III.2.D narrative (40 → 371.82 °C) disagree at every shared time. The temperature definition behind each series must be confirmed from the COMSOL outputs.'],
-    ['Discharge starting temperature', 'open', 'The discharge model starts at 305.22 °C. That is close to the Table 7 end-of-charge value (307.16 °C) but well below the narrative value (371.82 °C), so the link between the charge and discharge runs should be documented.'],
-    ['Pump efficiency differs between models', 'open', 'The pump efficiency is 0.90 in Aspen Plus (Table 4) and 0.95 in PIPESIM (Table 12).'],
-    ['PIPESIM and Aspen Plus boundary conditions', 'open', 'Converted values from the PIPESIM sections: the low-pressure side is 21.76 psia ≈ 1.5 bar against 2.5 bar in Aspen Plus. The discharge source is 1305 psia ≈ 90 bar at 100.4 °F (38 °C), against 85 bar and 25 °C. The expander outlet is 69.5 °F ≈ 20.8 °C, against 77.09 °C. The heater outlet is 584.6 °F ≈ 307 °C, while Aspen Plus does not report a turbine-inlet temperature.'],
-    ['TES outlet temperature estimate', 'open', 'With the reported inputs, T_out = 60 °C + 20.5 MW / (41.67 kg/s × 1700 J/(kg·K)) ≈ 349.4 °C, not the reported 341.1 °C. 341.1 °C would correspond to about 19.9 MWₜₕ. The estimate should be recalculated.'],
-    ['Cooling under desert conditions', 'limit', 'Storage at 25 °C with 35–45 °C ambient air needs active cooling. Its duty and electrical demand are not quantified and would lower the net efficiency.'],
-    ['Fixed CO₂ properties', 'limit', 'COMSOL uses constant CO₂ properties (120 kg/m³, 1700 J/(kg·K), 0.04 W/(m·K), 3 × 10⁻⁵ Pa·s) between 40 and 372 °C at 85 bar, where real properties vary considerably.'],
-    ['No plant-level dynamic validation', 'limit', 'The cycle is modeled at steady state and the TES as a separate transient model. No integrated dynamic plant model and no OLGA results are reported.'],
-    ['No experimental validation', 'limit', 'All results come from simulation. No pilot or laboratory data has been compared with the models.']
-  ];
-
-  const OUTCOMES = [
-    ['Multidisciplinary process workflow', 'A single CO₂ Battery concept carried consistently through thermodynamic, thermal, hydraulic and P&ID models.'],
-    ['Preliminary utility-scale sizing', 'A 10 MW / 60 MWh store sized from the measured output of a real 20 MWp PV plant and a stated design RTE.'],
-    ['Thermodynamic characterization', 'Pressures, temperatures, phases and powers resolved for both charging and discharging.'],
-    ['Compression power distribution', 'COMP3 identified as the dominant consumer (≈ 58 %), which locates the main improvement lever.'],
-    ['Compression heat recovery', 'Charging delivers hot CO₂ at about 372 °C as a heat source for the TES, which is reused before expansion.'],
-    ['Transient packed-bed behavior', 'Bed temperature evolution and thermal-front development during charging, and a nearly flat plateau with a late decline during discharge.'],
-    ['High-pressure CO₂ hydraulics', 'Line losses below 0.06 bar and erosional velocity ratios below 1 in both modes.'],
-    ['Preliminary industrial design', 'Simulation outputs turned into a P&ID with instrumentation, isolation and pressure protection.'],
-    ['Critical review of results', 'Inconsistencies and missing loads identified and set out as concrete next steps.']
-  ];
-
-  const ROADMAP = [
-    ['Plant-level mass and energy balance', 'Close the balance across compression, TES, cooling, storage, pumping and expansion.'],
-    ['TES dataset reconciliation', 'Confirm the temperature definitions and the stored-energy basis from the COMSOL outputs.'],
-    ['Net round-trip efficiency', 'Include pump, cooling, motor and generator losses and auxiliary loads.'],
-    ['Cooling system for desert conditions', 'Size the duty and power needed to store at 25 °C with 35–45 °C ambient air.'],
-    ['Real-fluid CO₂ properties', 'Use temperature- and pressure-dependent property models in the TES and network models.'],
-    ['Dynamic CO₂ transport in OLGA', 'Simulate mode changes, start-up and shutdown in the network.'],
-    ['Integrated plant dynamics', 'Couple the cycle, TES and storage tank in one transient model.'],
-    ['Thermodynamic and exergy optimization', 'Revisit pressure ratios, intercooling and TES sizing.'],
-    ['Advanced process control', 'Develop control and operating strategies for the daily cycle.'],
-    ['Techno-economic and environmental assessment', 'Estimate costs and environmental indicators once the performance figures are consolidated.'],
-    ['Experimental and pilot-scale validation', 'Compare model predictions with measured TES and cycle data.']
   ];
 
   // ------------------------------------------------------------------------------------------
@@ -784,38 +658,6 @@
       const paused = front.classList.toggle('is-paused');
       e.target.textContent = paused ? 'Play' : 'Pause';
     });
-
-    // P&ID viewer
-    const view = root.querySelector('[data-pid]');
-    const pimg = view.querySelector('img');
-    let z = 1, tx = 0, ty = 0;
-    const apply = () => { pimg.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`; };
-    const zoom = (f, cx = view.clientWidth / 2, cy = view.clientHeight / 2) => {
-      const nz = Math.min(5, Math.max(1, z * f));
-      tx = cx - (cx - tx) * (nz / z); ty = cy - (cy - ty) * (nz / z); z = nz;
-      if (z === 1) { tx = 0; ty = 0; }
-      apply();
-    };
-    view.addEventListener('wheel', e => { e.preventDefault(); const r = view.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-    let drag = null;
-    view.addEventListener('pointerdown', e => { if (z === 1) return; drag = { x: e.clientX - tx, y: e.clientY - ty }; view.setPointerCapture(e.pointerId); view.classList.add('is-drag'); });
-    view.addEventListener('pointermove', e => { if (!drag) return; tx = e.clientX - drag.x; ty = e.clientY - drag.y; apply(); });
-    view.addEventListener('pointerup', () => { drag = null; view.classList.remove('is-drag'); });
-    view.addEventListener('keydown', e => { if (e.key === '+' || e.key === '=') zoom(1.2); if (e.key === '-') zoom(1 / 1.2); if (e.key === '0') { z = 1; tx = ty = 0; apply(); } });
-    root.querySelector('.pid-bar').addEventListener('click', e => {
-      const act = e.target.closest('[data-pid-act]')?.dataset.pidAct;
-      if (act === 'in') zoom(1.3); else if (act === 'out') zoom(1 / 1.3);
-      else if (act === 'reset') { z = 1; tx = ty = 0; apply(); }
-      else if (act === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else view.requestFullscreen?.(); }
-    });
-    const pidDetail = root.querySelector('.pid-detail');
-    const showGroup = i => {
-      const [t, b, rows] = PID_GROUPS[i];
-      pidDetail.innerHTML = `<h3>${t}</h3><p>${b}</p>${kv(rows)}`;
-      root.querySelectorAll('[data-pid-group]').forEach(x => x.setAttribute('aria-selected', String(Number(x.dataset.pidGroup) === i)));
-    };
-    root.querySelector('.pid-groups').addEventListener('click', e => { const b = e.target.closest('[data-pid-group]'); if (b) showGroup(Number(b.dataset.pidGroup)); });
-    showGroup(0);
 
     // lightbox for original figures
     const lb = document.querySelector('.cx-lightbox');
