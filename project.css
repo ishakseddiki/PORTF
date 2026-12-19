@@ -162,3 +162,25 @@
 .key-terms dt { color: var(--text); font-size: 14px; font-weight: 700; }
 .key-terms dd { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 @media (max-width: 760px) { .key-terms dl { grid-template-columns: minmax(0, 1fr); } }
+
+/* Style 3: key numbers as dark boxes, then a short numbered story (projects with a "story" field). */
+.metric-grid.metric-grid--boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 36px; border: 0; }
+.metric-grid--boxes .metric { padding: 22px; border: 0; border-radius: 18px; background: #0F2440; }
+.metric-grid--boxes .metric strong { color: #fff; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -.03em; line-height: 1.1; }
+.metric-grid--boxes .metric span { margin-top: 6px; color: #B9CBE2; font-size: 13px; letter-spacing: 0; text-transform: none; line-height: 1.4; }
+.case-story { position: relative; margin: 42px 0 0; padding: 0 0 0 48px; list-style: none; }
+.case-story::before { content: ""; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--accent), var(--accent-2)); }
+.case-story li { position: relative; max-width: 860px; }
+.case-story li + li { margin-top: 26px; }
+.case-story-n { position: absolute; left: -48px; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; }
+.case-story small { display: block; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.case-story h3 { margin: 4px 0 6px; color: var(--text); font-size: clamp(19px, 1.8vw, 22px); line-height: 1.3; letter-spacing: -.02em; }
+.case-story p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.case-story p b { color: var(--text); }
+@media (max-width: 680px) {
+  .metric-grid.metric-grid--boxes { grid-template-columns: minmax(0, 1fr); }
+  .case-story { padding-left: 42px; }
+  .case-story-n { left: -42px; width: 30px; height: 30px; }
+  .case-story::before { left: 14px; }
+  .case-story p { font-size: 15px; }
+}

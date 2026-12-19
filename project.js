@@ -116,10 +116,21 @@
           <p class="dialog-summary">${p.subtitle}</p>
         </div>
 
-        <div class="metric-grid">
+        <div class="metric-grid${p.story ? ' metric-grid--boxes' : ''}">
           ${p.metrics.map(([value, label]) => `<div class="metric"><strong>${value}</strong><span>${label}</span></div>`).join('')}
         </div>
 
+        ${p.story ? `
+        <ol class="case-story">${p.story.map((step, i) => `
+          <li><span class="case-story-n" aria-hidden="true">${i + 1}</span><small>${step.label}</small><h3>${step.title}</h3><p>${step.text}</p></li>`).join('')}
+        </ol>
+        ${p.links?.length ? `<div class="project-links">${p.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener">${link.label} <span aria-hidden="true">↗</span></a>`).join('')}</div>` : ''}
+        ${p.caseImage ? `<figure class="case-figure">
+          <img src="${p.caseImage}" alt="${p.caseImageAlt || p.title}" loading="lazy" />
+          ${p.caseImageCaption ? `<figcaption>${p.caseImageCaption}</figcaption>` : ''}
+        </figure>` : ''}
+
+        ` : `
         <section class="case-overview">
           <p>${p.overview}</p>
           ${p.links?.length ? `<div class="project-links">${p.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener">${link.label} <span aria-hidden="true">↗</span></a>`).join('')}</div>` : ''}
@@ -135,6 +146,8 @@
           <section><h3>My approach</h3><p>${p.build}</p></section>
           <section><h3>The result</h3><p>${p.outcome}</p></section>
         </div>
+
+        `}
 
         ${glossary}
 
@@ -188,7 +201,7 @@
     });
   });
 
-  main.querySelectorAll('.case-overview, .case-sections > section, .deep-dive-head, .detail-block, .case-recording, .future-block, .case-note, .case-pager a').forEach(el => {
+  main.querySelectorAll('.case-overview, .case-sections > section, .case-story > li, .deep-dive-head, .detail-block, .case-recording, .future-block, .case-note, .case-pager a').forEach(el => {
     gsap.from(el, { opacity: 0, y: 28, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
   }

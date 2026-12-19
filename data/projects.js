@@ -40,6 +40,28 @@ window.PROJECTS = [
         "Net H₂ production"
       ]
     ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Most of the barrel needs more than distillation",
+        "text": "When Basrah Medium crude is distilled, <b>63.7%</b> leaves the first column as heavy residue. Turning it into fuels takes a chain of units that depend on each other."
+      },
+      {
+        "label": "Goal",
+        "title": "One connected model, not ten separate units",
+        "text": "Each unit receives the real product of the unit before it, so yields, product quality and hydrogen can be studied across the whole refinery."
+      },
+      {
+        "label": "What I did",
+        "title": "Built the full processing chain in Aspen HYSYS V11",
+        "text": "Crude assay, atmospheric and vacuum columns, three conversion units (hydrocracking, FCC, visbreaking) and four upgrading units (hydrotreating, reforming, isomerization, alkylation)."
+      },
+      {
+        "label": "Result",
+        "title": "A connected refinery with measurable performance",
+        "text": "<b>77.6 wt%</b> hydrocracker conversion, <b>RON ≈ 108</b> reformate, <b>4,095 Sm³/h</b> of hydrogen, and naphtha sulfur cut from about 99 ppmw to near zero."
+      }
+    ],
     "overview": "Crude oil is a mixture of thousands of molecules, and a refinery is a chain of units that separates it and converts it into fuels. I built that whole chain as one connected simulation in Aspen HYSYS V11, from the incoming crude to petrol, diesel and jet-fuel components. Because each unit feeds the next, the model shows how a change in one place moves through the rest of the refinery.",
     "challenge": "Simulating one unit is routine; connecting ten is not. Each unit describes the oil in its own way, so the cuts passed between units must stay consistent, and the hydrogen made in one unit has to match what the others consume. The task was to keep the whole chain coherent and to record honestly where it still needs checking.",
     "build": "I described the crude (Basrah Medium) from its laboratory assay, prepared it with heating and washing, and split it by boiling range in an atmospheric column and a vacuum column. The heavy cuts go to three conversion units that break large molecules into smaller ones; the light cuts go to four units that clean them and raise their octane. The reformer also produces hydrogen for the rest of the plant.",
@@ -215,6 +237,28 @@ window.PROJECTS = [
         "RF macro recall"
       ]
     ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Thousands of zeolites are possible, only 255 have been made",
+        "text": "Zeolites are porous crystals used as catalysts and filters. Finding the recipe for a new structure takes many slow laboratory trials."
+      },
+      {
+        "label": "Goal",
+        "title": "Predict the structure before the experiment",
+        "text": "Learn from past synthesis records which crystal structure a recipe will give, so the most promising recipes are tested first."
+      },
+      {
+        "label": "What I did",
+        "title": "Trained three models on gel, conditions and template",
+        "text": "Inputs combine the gel chemistry, crystallization temperature and time, and descriptors of the template molecule. I compared a neural network, a random forest and XGBoost."
+      },
+      {
+        "label": "Result",
+        "title": "XGBoost predicts the right structure 76% of the time",
+        "text": "XGBoost reached <b>0.76</b> accuracy and weighted F1; the random forest recognized rare structures best (macro recall <b>0.63</b>)."
+      }
+    ],
     "overview": "Zeolites are porous crystals used as catalysts and molecular filters. Thousands of structures are possible on paper, but only 255 have ever been made, partly because finding the right recipe takes many slow laboratory trials. I trained models on past synthesis records to predict which structure a recipe will give, so the most promising experiments can be tried first.",
     "challenge": "Past synthesis records are incomplete, written in different ways, and dominated by a few common structures while many others appear only a handful of times. Many records also have no structure assigned at all. The model had to learn from this uneven data without throwing that information away.",
     "build": "I combined three kinds of input: the chemical make-up of the starting gel, the crystallization temperature and time, and a numerical description of the organic template molecule that steers the crystal's shape, generated from its SMILES text code. I kept the most useful inputs, filled gaps statistically, kept records without a structure as their own class, and compared a neural network, a random forest and XGBoost.",
@@ -346,6 +390,28 @@ window.PROJECTS = [
         "Shell-side ΔP"
       ]
     ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Baffles improve heating but cost pressure",
+        "text": "In a shell-and-tube exchanger, baffles make the air zig-zag across the tubes. That improves heating but adds resistance and dead zones."
+      },
+      {
+        "label": "Goal",
+        "title": "See both effects in one 3D model",
+        "text": "Show where the air flows, where it heats up and how much pressure the baffles cost."
+      },
+      {
+        "label": "What I did",
+        "title": "3D CFD model with turbulent flow and heat transfer",
+        "text": "Built in COMSOL with real water, air and steel properties, a k–ε turbulence model, thin-layer tube walls and a mesh refined near the walls."
+      },
+      {
+        "label": "Result",
+        "title": "Faster air for a small pressure loss",
+        "text": "With water at <b>80 °C</b> and air at <b>5 °C</b>, the air speeds up from 1 to about <b>1.2–1.3 m/s</b> in the gaps for only <b>≈ 10.5 Pa</b> of pressure loss."
+      }
+    ],
     "overview": "A shell-and-tube heat exchanger passes one fluid through tubes and another around them, so heat moves through the tube walls without the fluids mixing. I built a three-dimensional COMSOL model of one, with hot water in the tubes and cold air outside, to see where the air flows, where it heats up and what the baffles inside cost in pressure.",
     "challenge": "Baffles are plates that force the air to zig-zag across the tubes. That improves contact and heating, but it also adds resistance, so the fan has to push harder, and it can leave dead zones where the air barely moves. The model needed to show both effects in the same picture.",
     "build": "I drew the geometry, gave water, air and steel their real material properties, and solved the turbulent air flow together with heat transfer (a k–ε turbulence model coupled with heat transfer in fluids). The tube walls are modelled as thin heat-resisting layers, and the mesh is refined near the walls, where temperature and velocity change fastest.",
@@ -471,6 +537,28 @@ window.PROJECTS = [
         "0.00458",
         "External MAE"
       ]
+    ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Choosing a solvent usually means many experiments",
+        "text": "Measuring how well a compound dissolves in each candidate solvent is slow and repetitive laboratory work."
+      },
+      {
+        "label": "Goal",
+        "title": "Rule out poor solvents on a computer first",
+        "text": "Predict solubility from the compound, the solvent and the temperature."
+      },
+      {
+        "label": "What I did",
+        "title": "Trained four models on 54,273 measurements",
+        "text": "Each molecule became seven RDKit descriptors, plus temperature; 80/20 train–test split, bootstrap uncertainty and an extra experimental check."
+      },
+      {
+        "label": "Result",
+        "title": "The neural network explains 91% of the variation",
+        "text": "Test <b>R² = 0.9122</b> with almost the same error as in training, and an average error of <b>0.00458</b> on the extra experimental data."
+      }
     ],
     "overview": "Choosing a solvent for a reaction, a purification or a medicine usually means measuring solubility again and again. I trained machine-learning models on 54,273 published measurements (BigSolDB) to predict solubility from the structure of the compound, the structure of the solvent and the temperature, so poor combinations can be ruled out on a computer first.",
     "challenge": "Solubility depends on both molecules and on temperature at once, and the data came from many sources. The molecules had to be turned into numbers a model can use, bad records removed, and the models tested on data they had never seen, including how far each prediction can be trusted.",
@@ -611,6 +699,28 @@ window.PROJECTS = [
         "Internal recycle"
       ]
     ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "PVC starts with vinyl chloride",
+        "text": "VCM is made by turning ethylene and chlorine into EDC, then cracking the EDC into VCM and hydrogen chloride."
+      },
+      {
+        "label": "Goal",
+        "title": "Model the whole plant with its recycle loops",
+        "text": "The HCl and unconverted EDC are reused inside the plant, so every loop has to balance at the same time."
+      },
+      {
+        "label": "What I did",
+        "title": "Three reactions and three recycle loops in Aspen HYSYS V11",
+        "text": "Direct chlorination, oxychlorination and EDC cracking, with compression, quenching and the columns that separate HCl, EDC and VCM."
+      },
+      {
+        "label": "Result",
+        "title": "45.2 t/h of VCM with all loops closed",
+        "text": "The converged model produces <b>45,170 kg/h</b> of VCM while reusing its own HCl and EDC."
+      }
+    ],
     "overview": "Vinyl chloride monomer (VCM) is the raw material for PVC plastic. It is made in two steps: ethylene and chlorine are first combined into ethylene dichloride (EDC), which is then cracked by heat into VCM and hydrogen chloride (HCl). I modelled the full plant in Aspen HYSYS V11, including the loops that send unused material back to be used again.",
     "challenge": "The plant is a set of linked loops. The HCl released when EDC is cracked feeds another reaction step (oxychlorination), and EDC that did not crack is purified and sent back. All these loops have to balance at the same time, or the simulation does not converge.",
     "build": "I modelled the three reaction steps (direct chlorination, oxychlorination and EDC cracking), together with feed mixing, compression, heating, quenching and the columns that separate HCl, EDC and VCM. Three recycle loops connect them: EDC recovery, EDC returned from the VCM purification, and HCl returned to oxychlorination.",
@@ -745,6 +855,28 @@ window.PROJECTS = [
         "CR at 3 bar, 80 °C"
       ]
     ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "CO₂ in water attacks steel pipes",
+        "text": "Dissolved CO₂ forms a weak acid that corrodes carbon steel, a major cause of pipeline failures in oil and gas."
+      },
+      {
+        "label": "Goal",
+        "title": "Predict steel loss from CO₂ pressure and temperature",
+        "text": "Link the chemistry next to the steel surface to the millimetres of steel lost each year."
+      },
+      {
+        "label": "What I did",
+        "title": "Electrochemical model of a 50 µm surface layer",
+        "text": "Built in COMSOL 6.3 with ion transport, CO₂–water equilibria and the iron and hydrogen surface reactions; run for 8 CO₂ pressures at 20, 50 and 80 °C."
+      },
+      {
+        "label": "Result",
+        "title": "Five times faster corrosion at 80 °C",
+        "text": "At 3 bar CO₂ the rate rises from <b>0.5 mm/year</b> at 20 °C to <b>1.3 mm/year</b> at 50 °C and <b>2.6–2.7 mm/year</b> at 80 °C."
+      }
+    ],
     "overview": "When CO₂ dissolves in water it forms a weak acid that attacks carbon steel, a major cause of pipeline failures in oil and gas. I built an electrochemical model in COMSOL 6.3 that follows the chemistry in the thin layer of water next to the steel and turns the corrosion current into millimetres of steel lost per year.",
     "challenge": "The water touching the steel is not the same as the bulk water: reactions at the surface change its acidity and its concentrations. To predict corrosion, the model had to resolve those changes in a 50 µm layer and link them to the electrical current that dissolves the iron.",
     "build": "I modelled the 50 µm water layer next to the steel: how dissolved species move (diffusion and migration in the electric field), the CO₂–water chemical equilibria, and the two surface reactions, iron dissolving and hydrogen forming. I then ran the model for eight CO₂ pressures from 0.01 to 3 bar, each at 20, 50 and 80 °C.",
@@ -868,6 +1000,28 @@ window.PROJECTS = [
         "0.85",
         "Test RMSE"
       ]
+    ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Worn oil damages machines",
+        "text": "Lubricating oil degrades with heat, particles and water, yet it is often changed on a fixed schedule."
+      },
+      {
+        "label": "Goal",
+        "title": "Estimate oil condition from sensor readings",
+        "text": "Predict an Oil Degradation Index so the oil is changed when it is actually worn."
+      },
+      {
+        "label": "What I did",
+        "title": "Neural network on 258,646 sensor records",
+        "text": "Checked missing data (oil flow absent in about 23% of records), flagged inputs that could leak the answer and trained an MLP with an uncertainty indicator."
+      },
+      {
+        "label": "Result",
+        "title": "94% of the variation explained on test data",
+        "text": "Test <b>R² = 0.940</b>, close to the training score of <b>0.955</b>, so the model is not just memorizing its data."
+      }
     ],
     "overview": "Lubricating oil wears out as it heats up, collects particles and absorbs water, and worn oil damages machines. I trained a neural network on 258,646 sensor records to estimate an Oil Degradation Index from measurements such as humidity, temperature, viscosity and particle contamination, supporting condition-based maintenance.",
     "challenge": "Real sensor data are messy: oil flow was missing in about 23% of records and several other sensors in about 5%, with some extreme readings. There was also a hidden trap: three recorded oil-health values are partly used to calculate the index itself, so a model using them could look accurate without truly predicting anything.",
@@ -1002,6 +1156,28 @@ window.PROJECTS = [
         "R² on available dataset"
       ]
     ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Some quality values arrive only after lab tests",
+        "text": "Column operators watch many readings, but vapour pressure is not measured directly in real time."
+      },
+      {
+        "label": "Goal",
+        "title": "A what-if tool for operators",
+        "text": "Predict vapour pressure from 17 process readings and let users test a change before making it."
+      },
+      {
+        "label": "What I did",
+        "title": "Regression model inside a Streamlit app",
+        "text": "Linear regression on 253 operating points, saved in ONNX format and served in an app with a column drawing and temperature profiles."
+      },
+      {
+        "label": "Result",
+        "title": "R² ≈ 0.95 with instant predictions",
+        "text": "Typical error of <b>1.05</b> (MAE) on the available data; edited inputs update the prediction at once, for example to <b>58.10</b> or <b>48.33</b>."
+      }
+    ],
     "overview": "Operators of a distillation column watch many temperatures, flows and pressures, but some quality values are only known after laboratory tests. I trained a model on 253 recorded operating points to predict the column's vapour pressure from 17 process readings, and put it in a Streamlit web app where a user can change the inputs and see the prediction straight away.",
     "challenge": "The 17 readings move together and are strongly related, and the result had to be usable by someone who does not write code. The task was to learn the combined relationship and package it as a tool that answers the question: what happens if I change this?",
     "build": "I analysed the dataset, fitted a linear regression model and saved it in ONNX format, so the app loads it instantly without retraining. The Streamlit app shows a drawing of the column, the current and reference temperature profiles, and the predicted vapour pressure as the inputs are edited.",
@@ -1133,6 +1309,28 @@ window.PROJECTS = [
         "50.66 kPa",
         "Membrane Δp"
       ]
+    ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Benzene from toluene, with an unwanted side reaction",
+        "text": "Toluene reacts with hydrogen to make benzene, but some of the benzene turns into biphenyl."
+      },
+      {
+        "label": "Goal",
+        "title": "Compare two ways of feeding hydrogen",
+        "text": "All hydrogen at the inlet, or part of it added gradually through a membrane wall, compared on a fair basis."
+      },
+      {
+        "label": "What I did",
+        "title": "Non-isothermal reactor model in COMSOL",
+        "text": "Five chemicals, temperature-dependent kinetics and an energy balance; in the membrane case hydrogen enters through the wall, driven by <b>0.5 atm</b>."
+      },
+      {
+        "label": "Result",
+        "title": "A fair basis for comparing the two designs",
+        "text": "Profiles of every chemical and of the temperature along the reactor, with conversion, selectivity and total hydrogen use defined for both cases."
+      }
     ],
     "overview": "Benzene, a basic chemical for plastics and fibres, can be made by reacting toluene with hydrogen. I modelled this reactor in COMSOL and compared the usual design, where all the hydrogen enters at the start, with a membrane reactor that also feeds hydrogen in gradually through its wall as the reaction uses it up.",
     "challenge": "A side reaction turns some of the benzene into biphenyl, an unwanted heavier product, so converting more toluene is not enough: the benzene must survive. The membrane also adds extra hydrogen, so a fair comparison has to separate the benefit of spreading hydrogen out from the benefit of simply adding more of it.",
@@ -1279,6 +1477,28 @@ window.PROJECTS = [
         "COMSOL",
         "Reactor evaluator"
       ]
+    ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Two greenhouse gases, two useful products",
+        "text": "Methane and CO₂ can react into syngas (H₂ + CO) while also forming solid carbon."
+      },
+      {
+        "label": "Goal",
+        "title": "Screen catalysts and conditions automatically",
+        "text": "Judge conversion, gas quality, carbon and catalyst life together, without setting up each case by hand."
+      },
+      {
+        "label": "What I did",
+        "title": "A COMSOL reactor model used as a test bench",
+        "text": "Dry reforming plus two carbon-forming reactions, coupled with heat, flow and transport; carbon build-up changes the porosity of the bed."
+      },
+      {
+        "label": "Result",
+        "title": "Every candidate scored on the same basis",
+        "text": "The model returns conversion, H₂ and CO output, carbon yield and signs of deactivation, ready for design of experiments and Bayesian optimization."
+      }
     ],
     "overview": "Methane and CO₂ are both greenhouse gases. Over a catalyst they can react into syngas, a mix of hydrogen and carbon monoxide used to make fuels and chemicals, while also forming solid carbon that could become a valuable material. I built a COMSOL reactor model of this process and set it up as an automatic test bench for comparing catalysts and operating conditions.",
     "challenge": "The goals compete. More conversion and more carbon sound good, but carbon that builds up blocks the catalyst's pores, slows the gas and shortens the catalyst's life. A useful screening tool has to judge conversion, gas quality, carbon and catalyst stability together, including how the bed changes as carbon accumulates.",
@@ -1481,6 +1701,28 @@ window.PROJECTS = [
         "Asset management"
       ]
     ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Solar losses are easy to miss",
+        "text": "Dust, heat, ageing and badly aimed trackers lower output, especially in hot, dusty regions."
+      },
+      {
+        "label": "Goal",
+        "title": "Turn a drop in output into a clear decision",
+        "text": "Tell operators where the problem is, how serious it is, how much energy it costs and what to do."
+      },
+      {
+        "label": "What I did",
+        "title": "Designed a digital-twin monitoring platform",
+        "text": "Plant sensors, weather data, a digital twin, machine-learning forecasts, anomaly detection, image inspection and tracker checks in one workflow."
+      },
+      {
+        "label": "Result",
+        "title": "A complete route from data to maintenance",
+        "text": "Presented as a platform design; forecasting accuracy and savings still need to be measured in the field."
+      }
+    ],
     "overview": "Solar panels lose output to dust, heat, ageing and badly aimed trackers, and the losses are easy to miss. Solarinc is a platform concept that builds a digital twin (a live computer copy) of a solar plant, compares expected and measured production, and turns any gap into a clear maintenance decision. It is aimed especially at hot, dusty regions.",
     "challenge": "Many causes can lower production at the same time: sunlight, panel temperature, dust, weather, wear and tracker angle. Saying that output is down is not enough; operators need to know where the problem is, how serious it is, how much energy it costs and what to do.",
     "build": "I designed the platform around sensor data from the plant (IoT), weather data, a digital twin of the system, machine-learning models for yield forecasting and anomaly detection, image analysis for visual inspection, and checks on solar-tracker positioning. Together they link monitoring with prediction and practical advice.",
@@ -1613,6 +1855,28 @@ window.PROJECTS = [
         "26.52 wt%",
         "Distillate yield"
       ]
+    ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "More conversion is not always better",
+        "text": "Running a hydrocracker harder raises conversion but also hydrogen use, and the diesel yield eventually stops rising."
+      },
+      {
+        "label": "Goal",
+        "title": "Find good operating conditions in fewer simulations",
+        "text": "Avoid testing every combination in a slow, detailed simulator."
+      },
+      {
+        "label": "What I did",
+        "title": "Aspen HYSYS model linked to AI optimization",
+        "text": "Varied temperature, pressure, hydrogen-to-oil ratio, LHSV and recycle; active learning and Bayesian optimization choose each next run."
+      },
+      {
+        "label": "Result",
+        "title": "78.94% conversion and a working optimization loop",
+        "text": "<b>36.77 wt%</b> naphtha, <b>26.52 wt%</b> distillate and only <b>1.43 wt%</b> heavy residue in the documented case."
+      }
     ],
     "overview": "A hydrocracker uses hydrogen and a catalyst to break heavy oil into lighter, more valuable fuels. I simulated the full unit in Aspen HYSYS and connected it to machine-learning optimization, which decides where the next simulation is most useful instead of testing every combination.",
     "challenge": "The operating settings interact. Running hotter or harder raises conversion but also hydrogen use, and the most valuable product, diesel-range distillate, does not keep rising with conversion. Testing every combination in a detailed simulator takes too long, so the search had to be smarter than a grid.",
@@ -1770,6 +2034,28 @@ window.PROJECTS = [
         "15",
         "COMSOL simulations: 6 Sobol + 9 Bayesian"
       ]
+    ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Hydrogen without CO₂, but carbon clogs the bed",
+        "text": "Splitting methane gives hydrogen and solid carbon, and the carbon fills the catalyst pores."
+      },
+      {
+        "label": "Goal",
+        "title": "The most hydrogen with the least clogging, in few runs",
+        "text": "Two opposing goals, and every test is a long reactor simulation."
+      },
+      {
+        "label": "What I did",
+        "title": "COMSOL reactor linked to Bayesian optimization (BoTorch)",
+        "text": "6 starting designs, then 3 rounds of 3 chosen by Gaussian-process models, over 500–1000 K and a starting porosity of 0.30–0.60."
+      },
+      {
+        "label": "Result",
+        "title": "+46% hydrogen and −24% clogging in 15 runs",
+        "text": "<b>216.76 µmol/s</b> of hydrogen with a <b>25.41%</b> porosity loss, against 148.26 µmol/s and 33.64% for the best starting design."
+      }
     ],
     "overview": "Methane can be split into hydrogen and solid carbon, which makes hydrogen without releasing CO₂. I coupled a COMSOL reactor model with multi-objective Bayesian optimization (BoTorch) to find the best operating conditions. In only 15 full simulations it found a design that makes 46.21% more hydrogen while clogging the catalyst bed 24.45% less than the best starting design.",
     "challenge": "The carbon produced stays in the reactor: it covers the nickel catalyst, fills the pores and slows the gas. The conditions that make the most hydrogen can also clog the bed fastest. Every design therefore has two opposing goals, the most hydrogen and the least loss of open space (porosity), and every test is a long simulation, so the search had to succeed in very few runs.",
@@ -2094,6 +2380,28 @@ window.PROJECTS = [
         "Dose",
         "Optimization target"
       ]
+    ],
+    "story": [
+      {
+        "label": "Context",
+        "title": "Inhibitor dosing is a balance",
+        "text": "Too little inhibitor lets pipelines corrode; too much wastes chemicals and money."
+      },
+      {
+        "label": "Goal",
+        "title": "Find the smallest dose that still protects",
+        "text": "Explain protection from the physics, then search for the best dose."
+      },
+      {
+        "label": "What I did",
+        "title": "Coverage-based corrosion model in COMSOL",
+        "text": "Ion transport, inhibitor adsorption and electrochemistry, so only uncovered steel corrodes; plus sensitivity studies and a Bayesian dose optimizer."
+      },
+      {
+        "label": "Result",
+        "title": "A physics model ready to guide dosing",
+        "text": "Protection follows from surface coverage, not from a fitted curve. No optimized dose has been reported yet."
+      }
     ],
     "overview": "Oil and gas pipelines are protected by inhibitors: chemicals injected into the flow that stick to the steel and shield it. I built a COMSOL model that follows a TOFA–DETA imidazoline inhibitor from the liquid to the steel surface and links how much of the surface it covers to the corrosion rate, then designed an optimization method to find a dose that protects the pipe with less chemical.",
     "challenge": "Too little inhibitor lets corrosion through; too much wastes money and chemicals. Protection depends on how the molecules travel to the steel, how long they stay attached and how much surface they cover, which makes it a combined transport and electrochemistry problem.",
