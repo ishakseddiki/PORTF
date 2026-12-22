@@ -45,7 +45,7 @@
           <div class="bar-row bar-row--grouped">
             <span class="bar-label">${esc(v.series[s])}</span>
             <span class="bar-track"><span class="bar-fill s${s}" style="--w:${(value / (gmax || maxes[s])) * 100}%"></span></span>
-            <span class="bar-value">${esc(fmt(value))}</span>
+            <span class="bar-value">${esc(v.decimals ? value.toFixed(v.decimals) : fmt(value))}</span>
           </div>`).join('')}
       </div>`;
     }).join('');
@@ -94,7 +94,9 @@
   // Objective-space scatter with a non-dominated (Pareto) front.
   function scatter(v) {
     const { title, text } = caption(v);
-    const W = 640, H = 400, L = 58, R = 18, T = 18, B = 52;
+    // phones get a narrower drawing, so the labels keep their real size
+    const phone = window.matchMedia('(max-width: 640px)').matches;
+    const W = phone ? 340 : 640, H = phone ? 340 : 400, L = phone ? 62 : 58, R = 18, T = 18, B = 52;
     const sx = x => L + ((x - v.x.min) / (v.x.max - v.x.min)) * (W - L - R);
     const sy = y => H - B - ((y - v.y.min) / (v.y.max - v.y.min)) * (H - T - B);
     const grid = [];
@@ -111,7 +113,7 @@
     const front = v.front ? `<polyline class="sc-front" pathLength="1" points="${v.front.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')}"/>` : '';
     const marks = (v.marks || []).map(m => {
       const x = sx(m.at[0]), y = sy(m.at[1]), left = m.side === 'left';
-      return `<g class="sc-mark"><circle cx="${x}" cy="${y}" r="13"/><text x="${x + (left ? -20 : 20)}" y="${y + 4}" text-anchor="${left ? 'end' : 'start'}">${esc(m.label)}</text></g>`;
+      return `<g class="sc-mark"><circle cx="${x}" cy="${y}" r="13"/><text x="${x + (left ? -20 : 20)}" y="${y + 4}" text-anchor="${left ? 'end' : 'start'}">${phone ? esc(m.label).split(' ').map((w, i) => `<tspan x="${x + (left ? -20 : 20)}"${i ? ' dy="17"' : ''}>${w}</tspan>`).join('') : esc(m.label)}</text></g>`;
     }).join('');
     const legend = v.series.map(s => `<span class="legend-item"><i class="swatch sc-${esc(s.shape)}"></i>${esc(s.name)}</span>`).join('')
       + (v.front ? `<span class="legend-item"><i class="swatch sc-line"></i>${esc(v.frontLabel || 'Pareto front')}</span>` : '');

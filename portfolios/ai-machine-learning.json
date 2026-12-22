@@ -24,8 +24,7 @@
   "ribbon": ["Python", "BoTorch", "Machine Learning", "Deep Learning", "Bayesian Optimization", "Gaussian Process Surrogates", "Active Learning", "Pareto-front Analysis", "DOE / RSM", "Feature Engineering", "RDKit", "COMSOL & Aspen HYSYS"],
 
   "work": {
-    "title": "Machine learning and optimization case studies.",
-    "text": "Each project opens into a full case study: the data or simulation behind it, the model, how it was trained or optimized, the results and the limits of what it shows."
+    "title": "Machine learning and optimization case studies."
   },
 
   "projects": [
@@ -50,9 +49,7 @@
 
   "capabilities": {
     "nav": "Expertise",
-    "label": "Expertise",
     "title": "Machine learning built on engineering physics",
-    "text": "Models that learn from data and from simulations, used to screen, forecast and find better operating conditions in fewer runs.",
     "columns": [
       { "title": "Machine Learning & Data", "items": ["Python & machine learning", "Deep learning", "Classification & regression models", "Data cleaning & imputation", "Feature engineering & selection"] },
       { "title": "Bayesian Optimization", "items": ["BoTorch & Gaussian Process surrogates", "Multi-objective optimization", "Pareto-front analysis", "Active learning", "DOE & response surface methodology"] },
@@ -62,7 +59,6 @@
 
   "focus": {
     "nav": "Research",
-    "label": "Research focus",
     "title": "Applied AI research.",
     "items": [
       { "title": "Bayesian optimization of simulations", "text": "Gaussian Process surrogates and multi-objective Bayesian optimization (BoTorch) wrapped around Aspen HYSYS and COMSOL models, for hydrogen production, hydrocracking, corrosion inhibition and VCM manufacture." },
@@ -74,7 +70,6 @@
 
   "experience": {
     "title": "Industry data meets machine learning.",
-    "text": "Internships at Sonatrach in gas treatment and petroleum laboratory analysis give first-hand experience of real operating data and quality measurements, alongside academic training in process engineering and petroleum refining.",
     "jobs": [
       { "id": "sonatrach-gas", "bullets": ["parameters", "rvp", "data", "hse"] },
       { "id": "sonatrach-lab", "bullets": ["qc", "sampling", "reporting"] }

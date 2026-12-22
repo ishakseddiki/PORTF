@@ -219,9 +219,6 @@ window.PROJECTS = [
       "Multiclass Classification"
     ],
     "image": "assets/img/zeolite-hero.webp",
-    "caseImage": "assets/img/zeolite-performance.svg",
-    "caseImageAlt": "ZeoSyn model-performance comparison and top ten framework-class distribution",
-    "caseImageCaption": "Model comparison and dataset context: XGBoost reached 0.76 accuracy and 0.76 weighted F1, while the class distribution shows a large failed-synthesis group and substantial framework imbalance.",
     "featured": true,
     "metrics": [
       [
@@ -312,6 +309,7 @@ window.PROJECTS = [
     "visuals": [
       {
         "type": "grouped",
+        "decimals": 2,
         "title": "Model comparison",
         "series": [
           "Accuracy",
@@ -348,9 +346,51 @@ window.PROJECTS = [
         "caption": "Higher is better for every score. The two tree-based models beat the neural network on this table-style data; macro scores are lower for all three because rare structures are harder to predict."
       },
       {
-        "type": "figure",
-        "src": "assets/img/zeolite-performance.svg",
-        "alt": "Model performance comparison and framework class distribution",
+        "type": "bars",
+        "title": "Synthesis records per structure class",
+        "unit": "Number of synthesis routes, ten largest classes",
+        "data": [
+          [
+            "Failed",
+            6137
+          ],
+          [
+            "MFI",
+            2244
+          ],
+          [
+            "CHA",
+            1418
+          ],
+          [
+            "*BEA",
+            1164
+          ],
+          [
+            "AFI",
+            914
+          ],
+          [
+            "MTW",
+            593
+          ],
+          [
+            "LTA",
+            556
+          ],
+          [
+            "FAU",
+            546
+          ],
+          [
+            "MOR",
+            489
+          ],
+          [
+            "MWW",
+            464
+          ]
+        ],
         "caption": "How many records each structure class has: one large group without an assigned structure and a long tail of rare structures."
       }
     ],
@@ -1613,11 +1653,6 @@ window.PROJECTS = [
     ],
     "image": "assets/img/co2-battery-plant.webp",
     "featured": true,
-    "card": {
-      "tech": "Aspen Plus · COMSOL Multiphysics · PIPESIM · AutoCAD Plant 3D",
-      "metrics": "60 MWh nominal design · 11.94 MW gross turbine output · 882 tonnes CO₂ per cycle",
-      "cta": "View Engineering Case Study"
-    },
     "metrics": [
       [
         "60 MWh",

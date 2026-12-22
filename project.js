@@ -58,11 +58,25 @@
           <dl>${p.glossary.map(([term, meaning]) => `<div><dt>${term}</dt><dd>${meaning}</dd></div>`).join('')}</dl>
         </section>` : '';
 
+  // Graphs sit two by two; diagrams and any graph left without a partner use the full width.
+  function layoutVisuals(list) {
+    const full = v => ['flow', 'figure', 'scatter'].includes(v.type);
+    let html = '';
+    for (let i = 0; i < list.length; i++) {
+      const next = list[i + 1];
+      if (!full(list[i]) && next && !full(next)) {
+        html += window.ProjectCharts.render(list[i]) + window.ProjectCharts.render(next);
+        i++;
+      } else html += `<div class="visual-wide">${window.ProjectCharts.render(list[i])}</div>`;
+    }
+    return html;
+  }
+
   const visuals = p.visuals && p.visuals.length ? `
       <div class="deep-dive-head">
         <h3>Results in graphs</h3>
       </div>
-      <div class="case-visuals">${p.visuals.map(window.ProjectCharts.render).join('')}</div>` : '';
+      <div class="case-visuals">${layoutVisuals(p.visuals)}</div>` : '';
 
   const pager = `
     <nav class="case-pager" aria-label="More case studies">
@@ -97,6 +111,7 @@
       const mod = window.CaseModules[p.caseModule];
       main.innerHTML = `${backLink('case-back')}${mod.render({ asset: window.SITE.asset, project: p, film })}${pager}`;
       mod.init(main.querySelector('.cx'));
+      animatePage();
       if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
     }).catch(renderStandard);
     return;
@@ -113,7 +128,6 @@
           <div>
             <h1 id="caseTitle">${p.title}</h1>
           </div>
-          <p class="dialog-summary">${p.subtitle}</p>
         </div>
 
         <div class="metric-grid${p.story ? ' metric-grid--boxes' : ''}">
@@ -122,7 +136,7 @@
 
         ${p.story ? `
         <ol class="case-story">${p.story.map((step, i) => `
-          <li><span class="case-story-n" aria-hidden="true">${i + 1}</span><small>${step.label}</small><h3>${step.title}</h3><p>${step.text}</p></li>`).join('')}
+          <li><span class="case-story-n" aria-hidden="true">${i + 1}</span><span class="case-story-label">${step.label}</span><h3>${step.title}</h3><p>${step.text}</p></li>`).join('')}
         </ol>
         ${p.links?.length ? `<div class="project-links">${p.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener">${link.label} <span aria-hidden="true">↗</span></a>`).join('')}</div>` : ''}
         ${p.caseImage ? `<figure class="case-figure">
@@ -173,14 +187,18 @@
 
     ${pager}`;
 
-  // ---- motion (GSAP ScrollTrigger; the page is complete without it) -------------
   window.ProjectCharts.animate(main);
+  animatePage();
+  }
+
+  // ---- motion (GSAP ScrollTrigger; the page is complete without it) -------------
+  function animatePage() {
   const gsap = window.gsap;
   if (!gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(window.ScrollTrigger);
 
-  gsap.from('.case-page', { opacity: 0, y: 40, duration: 0.9, ease: 'power3.out' });
-  gsap.from('.dialog-head > div > *, .dialog-summary', { opacity: 0, y: 22, duration: 0.8, ease: 'power3.out', stagger: 0.07, delay: 0.2 });
+  gsap.from('.case-page, .cx', { opacity: 0, y: 40, duration: 0.9, ease: 'power3.out' });
+  gsap.from('.dialog-head > div > *, .cx-hero > h1', { opacity: 0, y: 22, duration: 0.8, ease: 'power3.out', stagger: 0.07, delay: 0.2 });
 
   // count the metrics up, keeping their own formatting
   main.querySelectorAll('.metric strong').forEach(el => {
@@ -201,7 +219,7 @@
     });
   });
 
-  main.querySelectorAll('.case-overview, .case-sections > section, .case-story > li, .deep-dive-head, .detail-block, .case-recording, .future-block, .case-note, .case-pager a').forEach(el => {
+  [...main.querySelectorAll('.case-overview, .case-sections > section, .case-story > li, .key-terms, .deep-dive-head, .detail-block, .cx-head, .cx-h3, .cx-fig, .cx-panel, .cx-card, .cx-fact, .cx-note, .cx-table-wrap, .wf-step, .pfd-wrap, .case-recording, .future-block, .case-note, .case-pager a')].filter(el => !el.closest('.cx-raw')).forEach(el => {
     gsap.from(el, { opacity: 0, y: 28, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
   }

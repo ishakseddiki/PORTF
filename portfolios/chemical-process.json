@@ -24,8 +24,7 @@
   "ribbon": ["Aspen HYSYS", "Aspen Plus", "DWSIM", "COMSOL Multiphysics", "PIPESIM", "OLGA", "AutoCAD Plant 3D", "PFD & P&ID", "Mass & Energy Balances", "Reactor Modelling", "Gas Treatment", "Bayesian Optimization"],
 
   "work": {
-    "title": "Process engineering case studies.",
-    "text": "Each project opens into a full case study: the process, the flowsheet or reactor model, operating conditions, mass and energy balances, results and validation limits."
+    "title": "Process engineering case studies."
   },
 
   "projects": [
@@ -52,9 +51,7 @@
 
   "capabilities": {
     "nav": "Expertise",
-    "label": "Expertise",
     "title": "From flowsheet to plant layout",
-    "text": "Process simulation, reactor modelling and design deliverables for refining, petrochemical and energy systems.",
     "columns": [
       { "title": "Process Simulation & Design", "items": ["Aspen HYSYS, Aspen Plus & DWSIM", "Mass and energy balances", "Reactor & equipment modelling", "PFD & P&ID development", "AutoCAD Plant 3D layout"] },
       { "title": "Multiphysics & Flow", "items": ["COMSOL Multiphysics", "Reaction kinetics", "Heat & mass transfer", "Fluid & porous-media flow", "PIPESIM & OLGA hydraulics"] },
@@ -64,7 +61,6 @@
 
   "focus": {
     "nav": "Industries",
-    "label": "Industry focus",
     "title": "Where the process work applies.",
     "items": [
       { "title": "Petroleum refining", "text": "Refinery-wide simulation from CDU and VDU to hydrocracking, FCC, reforming, isomerization and alkylation: hydrogen networks, product yields, fuel quality and sulfur reduction." },
@@ -77,7 +73,6 @@
 
   "experience": {
     "title": "Plant experience meets process design.",
-    "text": "Two Sonatrach internships, in a gas treatment plant and a petroleum laboratory, connect the simulation work on this site to real equipment, operating limits and product specifications.",
     "jobs": [
       { "id": "sonatrach-gas", "bullets": ["monitoring", "rvp", "equipment", "pid", "hse"] },
       { "id": "sonatrach-lab", "bullets": ["qc", "properties", "compliance", "safety"] }

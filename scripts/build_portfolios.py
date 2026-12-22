@@ -111,9 +111,9 @@ FOOTER = """  <footer class="site-footer section-shell">
   </footer>"""
 
 
-def marker(number, label, extra=""):
+def marker(number, extra=""):
     cls = f"section-marker {extra}".strip()
-    return f'<div class="{cls}"><span class="section-number">{number:02d}</span><span class="section-label">{h(label)}</span></div>'
+    return f'<div class="{cls}"><span class="section-number">{number:02d}</span></div>'
 
 
 def ribbon(items):
@@ -137,7 +137,6 @@ def capabilities(cap, number):
     for i, col in enumerate(cap["columns"]):
         items = "\n".join(f"            <li>{h(item)}</li>" for item in col["items"])
         columns.append(f"""        <article class="capability-stage reveal"{delay(i)}>
-          <span class="capability-stage-number">{i + 1:02d}</span>
           <h3>{h(col["title"])}</h3>
           <ul>
 {items}
@@ -145,9 +144,8 @@ def capabilities(cap, number):
         </article>""")
     return f"""    <section class="section-shell section-block capability-workflow" id="capabilities" aria-labelledby="cap-title">
       <div class="capability-workflow-head reveal">
-        {marker(number, cap["label"])}
+        {marker(number)}
         <h2 id="cap-title">{h(cap["title"])}</h2>
-        <p>{h(cap["text"])}</p>
       </div>
 
       <div class="capability-track" aria-label="Engineering capabilities">
@@ -165,7 +163,7 @@ def focus(block, number):
         </article>""")
     return f"""    <section class="section-shell section-block focus-section" id="research" aria-labelledby="focus-title">
       <div class="capability-workflow-head reveal">
-        {marker(number, block["label"])}
+        {marker(number)}
         <h2 id="focus-title">{h(block["title"])}</h2>
       </div>
       <div class="focus-grid">
@@ -199,9 +197,8 @@ def experience(block, shared, number):
     return f"""    <section class="section-shell section-block journey-section" id="experience" aria-labelledby="journey-title">
       <div class="journey-grid">
         <div class="journey-intro reveal">
-          {marker(number, "Experience & education")}
+          {marker(number)}
           <h2 id="journey-title">{h(block["title"])}</h2>
-          <p>{h(block["text"])}</p>
         </div>
 
         <div class="journey-timeline" aria-label="Experience and education timeline">
@@ -223,7 +220,7 @@ def credentials(block, shared, number):
         for v in shared["volunteering"])
     return f"""    <section class="section-shell section-block credentials-section" id="credentials" aria-labelledby="credentials-title">
       <div class="capability-workflow-head reveal">
-        {marker(number, "Credentials")}
+        {marker(number)}
         <h2 id="credentials-title">{h(block["title"])}</h2>
       </div>
 
@@ -281,7 +278,7 @@ def contact(block, person, number, cv_links):
     return f"""    <section class="section-shell section-block contact-showcase" id="contact" aria-labelledby="contact-title">
       <div class="contact-showcase-grid reveal">
         <div class="contact-showcase-copy">
-          {marker(number, "Contact", "section-marker-contact")}
+          {marker(number, "section-marker-contact")}
           <h2 id="contact-title">{h(block["title"])}</h2>
         </div>
         <div class="contact-showcase-aside">
@@ -326,7 +323,6 @@ def build_home(profile, shared):
     nav.append(("#contact", "Contact"))
 
     secondary = f'<a class="button button-ghost" href="{cv}" download="{cv_file}">Download CV</a>'
-    portfolio_label = profile["hero"]["title"].removesuffix(" Engineer")
 
     view_cv = f'<a href="{cv}" target="_blank" rel="noopener">{"CV" if public else "View CV"} ↗</a>'
     about_links = [view_cv,
@@ -338,10 +334,9 @@ def build_home(profile, shared):
     sections = [f"""    <section class="section-shell section-block" id="work" aria-labelledby="work-title">
       <div class="section-heading reveal">
         <div>
-          {marker(num["work"], "Selected work")}
+          {marker(num["work"])}
           <h2 id="work-title">{h(profile["work"]["title"])}</h2>
         </div>
-        <p>{h(profile["work"]["text"])}</p>
       </div>
 
       <div class="featured-grid" id="featuredProjects"></div>
@@ -371,7 +366,6 @@ def build_home(profile, shared):
   <main>
     <section class="hero hero-spotlight section-shell" aria-labelledby="hero-title">
       <div class="hero-copy reveal">
-        <p class="hero-eyebrow">Portfolio · {h(portfolio_label)}</p>
         <h1 id="hero-title"><span>ISHAK</span> <em>SEDDIKI</em></h1>
         <p class="hero-title">{h(profile["hero"]["title"])}</p>
         <p class="hero-role">{h(profile["hero"]["lead"])}</p>

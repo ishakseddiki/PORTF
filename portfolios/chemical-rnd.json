@@ -24,8 +24,7 @@
   "ribbon": ["COMSOL Multiphysics", "Aspen HYSYS / Plus", "Reaction Kinetics", "Heat & Mass Transfer", "Porous-media Flow", "Electrochemical Kinetics", "Nernst–Planck Transport", "Catalyst Deactivation", "Bayesian Optimization", "DOE / RSM", "Python / BoTorch", "Sensitivity Analysis"],
 
   "work": {
-    "title": "Research and development case studies.",
-    "text": "Each project opens into a full case study: the research question, the physics and model, the optimization method, the results, the validation limits and the next development steps."
+    "title": "Research and development case studies."
   },
 
   "projects": [
@@ -52,9 +51,7 @@
 
   "capabilities": {
     "nav": "Expertise",
-    "label": "Expertise",
     "title": "From research question to validated model",
-    "text": "Physics-based models, optimization and clear technical delivery for sustainable energy and materials problems.",
     "columns": [
       { "title": "Multiphysics Modelling", "items": ["COMSOL Multiphysics", "Reaction kinetics & catalyst deactivation", "Heat, mass & porous-media transport", "Electrochemical kinetics & Nernst–Planck", "Adsorption–desorption modelling"] },
       { "title": "Optimization & Data", "items": ["Bayesian & multi-objective optimization", "Gaussian Process surrogates (BoTorch)", "Design of experiments & RSM", "Parametric & sensitivity studies", "Machine learning for materials"] },
@@ -64,7 +61,6 @@
 
   "focus": {
     "nav": "Research",
-    "label": "Research activities",
     "title": "Five research directions.",
     "items": [
       { "title": "Hydrogen production", "text": "Catalytic methane decomposition over Ni/Al₂O₃: reaction kinetics, carbon deposition and catalyst deactivation, optimized for hydrogen output against porosity loss." },
@@ -77,7 +73,6 @@
 
   "experience": {
     "title": "Field exposure meets computational R&D.",
-    "text": "Sonatrach internships in a gas treatment plant and a petroleum laboratory ground the research on this site in real operating data, equipment and product specifications, on top of academic training in process engineering and petroleum refining.",
     "jobs": [
       { "id": "sonatrach-gas", "bullets": ["parameters", "rvp", "data", "pid"] },
       { "id": "sonatrach-lab", "bullets": ["qc", "instruments", "reporting"] }

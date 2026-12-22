@@ -23,15 +23,12 @@
   "ribbon": ["Aspen HYSYS / Plus", "COMSOL Multiphysics", "Scientific ML", "Materials Informatics", "CFD & Heat Transfer", "Reaction Engineering", "PIPESIM / OLGA", "Plant 3D", "RDKit", "Streamlit / ONNX"],
 
   "work": {
-    "title": "Engineering case studies.",
-    "text": "Each project opens into a detailed engineering case study covering the problem, methodology, model configuration, technical scope, software stack, key results, validation limits and next development steps."
+    "title": "Engineering case studies."
   },
 
   "capabilities": {
     "nav": "Capabilities",
-    "label": "Capabilities",
     "title": "From complex challenges to real-world impact",
-    "text": "An integrated engineering workflow spanning physics, data and product — turning ideas into scalable solutions.",
     "columns": [
       { "title": "Process & Multiphysics", "items": ["Aspen HYSYS, Aspen Plus & COMSOL", "PIPESIM, OLGA & Plant 3D", "Mass and energy balances", "Equipment modelling & PFD/P&ID", "Energy, carbon & decarbonization"] },
       { "title": "AI, Data & Optimization", "items": ["Python & machine learning", "Data cleaning & feature engineering", "DOE/RSM & active learning", "Optimization & decision support", "Data analysis with Excel"] },
@@ -41,7 +38,6 @@
 
   "experience": {
     "title": "Field exposure meets computational R&D.",
-    "text": "Practical industrial experience in gas treatment and petroleum laboratory operations complements the simulation, modelling and research portfolio, while academic training in process engineering and petroleum refining provides the foundation for the technical work shown throughout this site.",
     "jobs": [
       { "id": "sonatrach-gas", "text": "Oued Noumer, Ghardaïa — process monitoring, RVP optimization support, separation systems, rotating equipment, utilities and industrial operations." },
       { "id": "sonatrach-lab", "title": "Transport Operations Intern · Sonatrach Laboratory of Analyses", "text": "In Amenas, Illizi — petroleum sampling, testing, quality control, operational data, technical reporting and transport/logistics exposure." }

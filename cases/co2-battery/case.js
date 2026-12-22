@@ -13,7 +13,7 @@
 
   const tbl = (head, rows, cls = '') => `<div class="cx-table-wrap"><table class="cx-table ${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const kv = rows => `<dl class="cx-kv">${rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`;
-  const head = (n, kicker, title, lead) => `<header class="cx-head"><span class="cx-num">${n}</span><div><span class="cx-kicker">${kicker}</span><h2>${title}</h2>${lead ? `<p>${lead}</p>` : ''}</div></header>`;
+  const head = (n, title, lead) => `<header class="cx-head"><span class="cx-num">${n}</span><div><h2>${title}</h2>${lead ? `<p>${lead}</p>` : ''}</div></header>`;
   const chart = id => `<figure class="cx-chart" data-chart="${id}"></figure>`;
   const note = (title, body, tone = '') => `<aside class="cx-note ${tone}"><strong>${title}</strong><p>${body}</p></aside>`;
 
@@ -44,8 +44,8 @@
         <circle cx="${x}" cy="158" r="15" fill="#fff" stroke="${C.ink}" stroke-width="1.4"/><text x="${x}" y="163" text-anchor="middle" class="t-s">M</text>
         <line x1="${x}" y1="173" x2="${x}" y2="214" stroke="${C.ink}" stroke-width="1.4"/>
         <text x="${x}" y="292" text-anchor="middle" class="t-b">${label}</text></g>`;
-    const tag = (x, y, s, cls, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="t-tag ${cls}">${s}</text>`;
-    return `<svg class="pfd" viewBox="0 0 1100 610" role="img" aria-labelledby="pfdTitle">
+    const tag = (x, y, s, cls, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="t-tag ${cls}">${s.split('|').map((ln, i) => `<tspan x="${x}"${i ? ' dy="17"' : ''}>${ln}</tspan>`).join('')}</text>`;
+    return `<svg class="pfd" viewBox="0 0 1100 590" role="img" aria-labelledby="pfdTitle">
       <title id="pfdTitle">CO₂ Battery process flow diagram for charging and discharging</title>
       <defs>
         <marker id="arC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.co2}"/></marker>
@@ -71,13 +71,13 @@
         <path class="pfd-line c hot" d="M480 240 H556" marker-end="url(#arT)"/>
         <path class="pfd-line c" d="M644 240 H683" marker-end="url(#arC)"/>
         <path class="pfd-line c" d="M737 240 H826" marker-end="url(#arC)"/>
-        ${tag(185, 230, '2.5 bar · 38 °C', 'c', 'start')}
-        ${tag(285, 230, '5 bar · 91 °C', 'c')}
-        ${tag(395, 230, '15 bar · 187 °C', 'c')}
-        ${tag(518, 230, '85 bar · 373 °C', 't')}
-        ${tag(664, 230, '370 °C', 'c')}
-        ${tag(782, 230, '85 bar · 25 °C', 'c')}
-        ${tag(782, 258, 'liquid', 'c')}
+        ${tag(185, 185, '2.5 bar|38 °C', 'c')}
+        ${tag(285, 185, '5 bar|91 °C', 'c')}
+        ${tag(395, 185, '15 bar|187 °C', 'c')}
+        ${tag(518, 205, '85 bar|373 °C', 't')}
+        ${tag(666, 198, '370 °C', 'c')}
+        ${tag(782, 205, '85 bar|25 °C', 'c')}
+        ${tag(782, 264, 'liquid', 'c')}
       </g>
       <!-- CO2 discharging line -->
       <g class="m-d">
@@ -88,17 +88,17 @@
         <path class="pfd-line c" d="M440 440 H384" marker-end="url(#arC)"/>
         <path class="pfd-line c" d="M336 440 H280" marker-end="url(#arC)"/>
         <path class="pfd-line c" d="M222 440 H172" marker-end="url(#arC)"/>
-        ${tag(804, 430, '85 bar', 'c')}
-        ${tag(726, 430, '110 bar', 'c')}
-        ${tag(656, 430, '60 °C', 'c')}
-        ${tag(527, 430, 'reheated', 't')}
-        ${tag(412, 430, '4 bar · 77 °C', 'c')}
+        ${tag(800, 410, '85 bar', 'c')}
+        ${tag(728, 410, '110 bar', 'c')}
+        ${tag(650, 410, '60 °C', 'c', 'start')}
+        ${tag(530, 413, 'hot|CO₂', 't')}
+        ${tag(412, 405, '4 bar|77 °C', 'c')}
         ${tag(308, 430, '2.5 bar', 'c')}
         ${tag(196, 430, '38 °C', 'c')}
       </g>
       <!-- thermal links -->
-      <g class="m-c"><path class="pfd-line t" d="M600 262 V300" marker-end="url(#arT)"/>${tag(612, 288, 'heat stored', 't', 'start')}</g>
-      <g class="m-d"><path class="pfd-line t" d="M600 380 V418" marker-end="url(#arT)"/>${tag(612, 404, 'heat returned', 't', 'start')}</g>
+      <g class="m-c"><path class="pfd-line t" d="M600 262 V300" marker-end="url(#arT)"/>${tag(548, 292, 'heat|stored', 't', 'end')}</g>
+      <g class="m-d"><path class="pfd-line t" d="M600 380 V418" marker-end="url(#arT)"/>${tag(652, 378, 'heat returned', 't', 'start')}</g>
       <g class="m-c"><path class="pfd-line t" d="M710 214 V178" marker-end="url(#arT)"/>${tag(710, 170, 'heat rejected', 't')}</g>
       <g class="m-d"><path class="pfd-line t" d="M251 466 V500" marker-end="url(#arT)"/>${tag(251, 516, 'heat rejected', 't')}</g>
 
@@ -129,7 +129,7 @@
         <text x="690" y="488" text-anchor="middle" class="t-b">Preheater</text></g>
       <g class="pfd-node m-d" data-node="trb" tabindex="0" role="button" aria-label="${NODES.trb.name}">
         <path d="M500 426 L440 404 V476 L500 454 Z" fill="#fff" stroke="${C.ink}" stroke-width="1.6"/>
-        <text x="470" y="398" text-anchor="middle" class="t-b">Turbine</text></g>
+        <text x="470" y="394" text-anchor="middle" class="t-b">Turbine</text></g>
       <g class="pfd-node m-d" data-node="gen" tabindex="0" role="button" aria-label="${NODES.gen.name}">
         <line x1="470" y1="476" x2="470" y2="530" stroke="${C.ink}" stroke-width="1.4"/>
         <circle cx="470" cy="546" r="18" fill="#fff" stroke="${C.ink}" stroke-width="1.6"/><text x="470" y="551" text-anchor="middle" class="t-b">G</text></g>
@@ -139,15 +139,14 @@
       <g class="pfd-node m-d" data-node="hx" tabindex="0" role="button" aria-label="${NODES.hx.name}">
         <rect x="222" y="420" width="58" height="40" rx="8" fill="#fff" stroke="${C.ink}" stroke-width="1.6"/><path d="M228 440 H274 M234 430 L268 450" stroke="${C.ink}" stroke-width="1.2"/>
         <text x="251" y="398" text-anchor="middle" class="t-b">Final HX</text></g>
-      <text x="40" y="604" class="t-s">Schematic of the modeled operating principle. Animation shows the direction of flow only; it is not connected to a live simulation.</text>
     </svg>`;
   }
 
   function tesSVG() {
     const parts = [];
     for (let y = 168; y < 452; y += 14) for (let x = 112 + ((y / 14) % 2) * 7; x < 408; x += 14) parts.push(`<circle cx="${x}" cy="${y}" r="4.2"/>`);
-    const hs = (n, x, y, key) => `<g class="tes-hs" data-hs="${key}" tabindex="0" role="button" aria-label="${key}"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y + 4.5}" text-anchor="middle">${n}</text></g>`;
-    return `<svg class="tes-art" viewBox="0 0 560 620" role="img" aria-labelledby="tesArtTitle">
+    const hs = (n, x, y, key) => `<g class="tes-hs" data-hs="${key}" tabindex="0" role="button" aria-label="${key}"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${n}</text></g>`;
+    return `<svg class="tes-art" viewBox="0 0 580 620" role="img" aria-labelledby="tesArtTitle">
       <title id="tesArtTitle">Annotated cross-section of the packed-bed thermal energy storage vessel</title>
       <defs>
         <linearGradient id="tesBed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8442A"/><stop offset=".36" stop-color="#E58A2E"/><stop offset=".5" stop-color="#E9C46A"/><stop offset=".6" stop-color="#5B8FD0"/><stop offset="1" stop-color="#244E92"/></linearGradient>
@@ -162,13 +161,13 @@
       <path d="M260 0 V40" stroke="${C.thermal}" stroke-width="3" marker-end="url(#arT2)"/><path d="M260 572 V614" stroke="${C.charge}" stroke-width="3" marker-end="url(#arB2)"/>
       <defs><marker id="arT2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.thermal}"/></marker><marker id="arB2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.charge}"/></marker></defs>
       <line x1="260" y1="60" x2="260" y2="552" stroke="#fff" stroke-dasharray="6 6" opacity=".8"/>
-      <text x="266" y="520" class="tes-t w">axis r = 0</text>
+      <g class="tes-dim"><text x="268" y="126" class="tes-t w">axis r = 0</text>
       <!-- dimensions -->
-      <path d="M260 488 H420" stroke="#142B45" stroke-width="1.2"/><path d="M420 482 V494 M260 482 V494" stroke="#142B45"/>
-      <text x="340" y="482" text-anchor="middle" class="tes-t">r = 6 m</text>
+      <path d="M260 440 H420 M420 433 V447 M260 433 V447" stroke="#fff" stroke-width="1.6"/>
+      <text x="340" y="430" text-anchor="middle" class="tes-t w">r = 6 m</text>
       <path d="M470 150 V460" stroke="#142B45" stroke-width="1.2"/><path d="M464 150 H476 M464 460 H476" stroke="#142B45"/>
       <text x="482" y="310" class="tes-t">H ≈ 10.1 m</text>
-      <text x="482" y="328" class="tes-t s">bed</text>
+      <text x="482" y="333" class="tes-t s">bed height</text></g>
       ${hs(1, 300, 30, 'inlet')}${hs(2, 150, 200, 'bed')}${hs(3, 380, 276, 'front')}${hs(4, 76, 380, 'insulation')}${hs(5, 300, 586, 'outlet')}
     </svg>`;
   }
@@ -182,18 +181,18 @@
   };
 
   function storageSVG() {
-    return `<svg class="store-art" viewBox="0 0 340 430" role="img" aria-labelledby="storeTitle">
+    return `<svg class="store-art" viewBox="-14 0 376 430" role="img" aria-labelledby="storeTitle">
       <title id="storeTitle">Cross-section of the high-pressure liquid CO₂ storage vessel V-201A</title>
       <rect x="90" y="60" width="120" height="320" rx="60" fill="#E6EEF8" stroke="#142B45" stroke-width="2"/>
       <rect x="96" y="66" width="108" height="308" rx="54" fill="#9CC0EA"/>
       <path d="M150 60 V24 M138 24 H162 M150 24 V8" stroke="#142B45" stroke-width="2" fill="none"/>
       <path d="M150 8 H200" stroke="#142B45" stroke-width="2" stroke-dasharray="4 3"/>
-      <text x="206" y="12" class="st-t s">vent</text><text x="170" y="34" class="st-t s">PSV</text>
-      <path d="M30 120 H90" stroke="${C.charge}" stroke-width="3"/><text x="30" y="110" class="st-t s">from cooler</text>
-      <path d="M150 380 V404 H260" stroke="${C.discharge}" stroke-width="3"/><text x="214" y="420" class="st-t s">to pump</text>
+      <text x="206" y="16" class="st-t">vent</text><text x="172" y="44" class="st-t">PSV</text>
+      <path d="M30 120 H90" stroke="${C.charge}" stroke-width="3"/><text x="-12" y="94" class="st-t">from cooler</text>
+      <path d="M150 380 V404 H260" fill="none" stroke="${C.discharge}" stroke-width="3"/><text x="196" y="426" class="st-t">to pump</text>
       <text x="150" y="196" text-anchor="middle" class="st-t b">V-201A</text>
-      <text x="150" y="216" text-anchor="middle" class="st-t">liquid CO₂</text>
-      <g transform="translate(222 110)"><text class="st-t b" y="0">85 bar</text><text class="st-t" y="18">25 °C</text><text class="st-t" y="44">vapor fraction 0</text><text class="st-t" y="62">liquid fraction 1</text><text class="st-t" y="88">882 t CO₂</text><text class="st-t" y="106">per cycle</text></g>
+      <text x="150" y="220" text-anchor="middle" class="st-t">liquid CO₂</text>
+      <g transform="translate(222 110)"><text class="st-t b" y="0">85 bar</text><text class="st-t" y="23">25 °C</text><text class="st-t" y="58">vapor fraction 0</text><text class="st-t" y="81">liquid fraction 1</text><text class="st-t" y="116">882 t CO₂</text><text class="st-t" y="139">per cycle</text></g>
     </svg>`;
   }
 
@@ -211,11 +210,12 @@
     const pos = (h0, h1) => `left:${(h0 / 24) * 100}%;width:${((h1 - h0) / 24) * 100}%`;
     return `<div class="day">
       <div class="day-track">
-        <span class="day-pv" style="${pos(6, 18)}">Daytime PV</span>
-        <span class="day-c" style="${pos(9.75, 14.25)}">Charge 4.5 h</span>
-        <span class="day-d" style="${pos(18, 24)}">Discharge 6 h</span>
+        <span class="day-pv" style="${pos(6, 18)}"></span>
+        <span class="day-c" style="${pos(9.75, 14.25)}">4.5 h</span>
+        <span class="day-d" style="${pos(18, 24)}">6 h</span>
       </div>
       <div class="day-ticks">${[0, 6, 12, 18, 24].map(h => `<span style="left:${(h / 24) * 100}%">${String(h).padStart(2, '0')}:00</span>`).join('')}</div>
+      <ul class="cx-legend"><li><i style="--c:#E9C88A"></i>Daytime PV</li><li><i style="--c:${C.charge}"></i>Charging</li><li><i style="--c:${C.discharge}"></i>Discharging</li></ul>
       <p class="cx-cap">Illustrative placement in the day; the report does not give a dispatch schedule.</p>
     </div>`;
   }
@@ -233,17 +233,16 @@
       ${ctx.film ? `<div class="dialog-media cx-film">${ctx.film}</div>` : ''}
       <section class="cx-hero">
         <h1 id="caseTitle">${D.meta.title}</h1>
-        <p class="cx-sub">${D.meta.subtitle}</p>
         <div class="metric-grid metric-grid--boxes">
           ${D.numbers.map(([value, label]) => `<div class="metric"><strong>${value}</strong><span>${label}</span></div>`).join('')}
         </div>
         <ol class="case-story">${D.story.map((step, i) => `
-          <li><span class="case-story-n" aria-hidden="true">${i + 1}</span><small>${step.label}</small><h3>${step.title}</h3><p>${step.text}</p></li>`).join('')}
+          <li><span class="case-story-n" aria-hidden="true">${i + 1}</span><span class="case-story-label">${step.label}</span><h3>${step.title}</h3><p>${step.text}</p></li>`).join('')}
         </ol>
       </section>
 
       <section class="cx-section" id="cx-overview">
-        ${head('01', 'Executive overview', 'A utility-scale thermo-mechanical store for desert solar power')}
+        ${head('01', 'A utility-scale thermo-mechanical store for desert solar power')}
         <div class="cx-cols">
           <div class="cx-prose">
             <p>This study assesses the integration of a nominal <b>10 MW / 60 MWh closed-loop CO₂ energy storage system</b> with the existing <b>20 MWp photovoltaic plant in Adrar, Algeria</b>. It sizes the store against the plant's measured daily production rather than its nameplate rating, and examines how a CO₂-based cycle would behave in a hot desert climate.</p>
@@ -258,7 +257,7 @@
       </section>
 
       <section class="cx-section" id="cx-basis">
-        ${head('02', 'Engineering challenge and design basis', 'Shifting solar energy into the evening under desert conditions', 'Solar output peaks at midday, while demand continues after sunset. Storing several hours of PV energy at utility scale calls for a technology without geological constraints or the degradation profile of electrochemical cells. In Adrar, it also has to cope with ambient temperatures that make CO₂ cooling and liquefaction harder.')}
+        ${head('02', 'Shifting solar energy into the evening under desert conditions', 'Solar output peaks at midday, while demand continues after sunset. Storing several hours of PV energy at utility scale calls for a technology without geological constraints or the degradation profile of electrochemical cells. In Adrar, it also has to cope with ambient temperatures that make CO₂ cooling and liquefaction harder.')}
         <div class="cx-cols">
           <div>${tbl(['Parameter', 'Value', 'Source'], D.designBasis)}</div>
           <div class="cx-stack">
@@ -270,7 +269,7 @@
       </section>
 
       <section class="cx-section" id="cx-architecture">
-        ${head('03', 'Interactive system architecture', 'The complete CO₂ Battery cycle', 'Choose a mode to see its path. Select any component to see its modeled operating conditions and the report table they come from.')}
+        ${head('03', 'The complete CO₂ Battery cycle', 'Choose a mode to see its path. Select any component to see its modeled operating conditions and the report table they come from.')}
         <div class="pfd-wrap is-charge" data-pfd>
           <div class="pfd-controls" role="tablist" aria-label="Operating mode">
             <button type="button" role="tab" aria-selected="true" data-mode="charge">Charging</button>
@@ -282,20 +281,20 @@
             <div class="pfd-scroll">${pfdSVG()}</div>
             <aside class="pfd-info" aria-live="polite"></aside>
           </div>
-          <ol class="pfd-seq" data-seq></ol>
+          <p class="cx-cap">Schematic of the modeled operating principle. Animation shows the direction of flow only; it is not connected to a live simulation.</p>
         </div>
       </section>
 
       <section class="cx-section" id="cx-workflow">
-        ${head('04', 'Multidisciplinary engineering workflow', 'Four tools, one consistent set of operating conditions', 'Parameters were carried from one model to the next by hand. The models are not coupled automatically, do not run as a co-simulation and do not form a digital twin.')}
+        ${head('04', 'Four tools, one consistent set of operating conditions', 'Parameters were carried from one model to the next by hand. The models are not coupled automatically, do not run as a co-simulation and do not form a digital twin.')}
         <ol class="wf">
-          ${WORKFLOW.map(([t, d, takes, gives], i) => `<li class="wf-step${i === WORKFLOW.length - 1 ? ' wf-final' : ''}"><span class="wf-n">${String(i + 1).padStart(2, '0')}</span><span class="wf-tool">${t}</span><p>${d}</p>${takes ? `<p class="wf-io"><b>Takes</b>${takes}</p>` : ''}${gives ? `<p class="wf-io"><b>Passes on</b>${gives}</p>` : ''}</li>`).join('')}
+          ${WORKFLOW.map(([t, d, takes, gives], i) => `<li class="wf-step${i === WORKFLOW.length - 1 ? ' wf-final' : ''}"><span class="wf-tool">${t}</span><p>${d}</p>${takes ? `<p class="wf-io"><b>Takes</b>${takes}</p>` : ''}${gives ? `<p class="wf-io"><b>Passes on</b>${gives}</p>` : ''}</li>`).join('')}
         </ol>
         <p class="wf-ext"><b>Planned extension:</b> OLGA for transient flow in the CO₂ network during mode changes. The report describes its role, but it gives no quantitative OLGA results, so none are shown here.</p>
       </section>
 
       <section class="cx-section" id="cx-aspen">
-        ${head('05', 'Aspen Plus · thermodynamic process simulation', 'Charging, storage and discharging cycles')}
+        ${head('05', 'Charging, storage and discharging cycles')}
         <h3 class="cx-h3">5.1 Charging cycle</h3>
         <div class="cx-cols">
           ${img('aspen-charging.png', 'Aspen Plus charging flowsheet', 'Original Aspen Plus charging flowsheet: CO₂ feed, COMP1–COMP3, TES1, condenser (CON) and storage tank. Report, Section III.1.A.')}
@@ -304,7 +303,7 @@
           </div>
         </div>
         <div class="cx-grid2">${chart('g1')}${chart('g2')}${chart('g3')}${chart('g4')}</div>
-        <div class="cx-figures">${ch.totals.map(([l, v, s]) => `<div class="cx-fact"><strong>${v}</strong><span>${l}</span><small>${s}</small></div>`).join('')}</div>
+        <div class="cx-figures">${ch.totals.map(([l, v]) => `<div class="cx-fact"><strong>${v}</strong><span>${l}</span></div>`).join('')}</div>
         ${note('Where the compression power goes', 'COMP3, which raises the pressure from 15 to 85 bar, takes about 58.1 % of the total compression power (10.598 of 18.245 MW). Intercooling, alternative pressure ratios and stage arrangement around this stage are the main levers for future process improvement.')}
 
         <h3 class="cx-h3">5.2 High-pressure CO₂ storage</h3>
@@ -319,15 +318,14 @@
 
         <h3 class="cx-h3">5.3 Discharging cycle</h3>
         <div class="cx-cols">
-          ${img('aspen-discharging.png', 'Aspen Plus discharge flowsheet', 'Original Aspen Plus discharge flowsheet: liquid CO₂, pump, preheater (PREHT), TES, turbine (TRB), valve (VAL) and final exchanger (EXCH). Report, Section III.1.B.')}
+          <div class="cx-stack">${img('aspen-discharging.png', 'Aspen Plus discharge flowsheet', 'Original Aspen Plus discharge flowsheet: liquid CO₂, pump, preheater (PREHT), TES, turbine (TRB), valve (VAL) and final exchanger (EXCH). Report, Section III.1.B.')}${chart('g6')}</div>
           ${tbl(['Parameter', 'Value'], D.discharge)}
         </div>
-        <div class="cx-grid2">${chart('g5')}${chart('g6')}</div>
-        ${chart('g7')}
+        <div class="cx-charts">${chart('g5')}${chart('g7')}</div>
       </section>
 
       <section class="cx-section" id="cx-comsol">
-        ${head('06', 'COMSOL Multiphysics · transient thermal energy storage', 'Packed-bed TES behavior during charging and discharging', 'The storage region is modeled as a porous medium with separate solid (basalt) and fluid (CO₂) properties. Heat is stored as sensible heat in the basalt. As hot CO₂ flows through the bed it heats the particles, and a thermal front forms and travels along the bed. Discharge reverses the process: cooler CO₂ takes the heat back.')}
+        ${head('06', 'Packed-bed TES behavior during charging and discharging', 'The storage region is modeled as a porous medium with separate solid (basalt) and fluid (CO₂) properties. Heat is stored as sensible heat in the basalt. As hot CO₂ flows through the bed it heats the particles, and a thermal front forms and travels along the bed. Discharge reverses the process: cooler CO₂ takes the heat back.')}
         <h3 class="cx-h3">6.1 TES geometry</h3>
         <div class="cx-cols cx-cols--tes">
           <div class="tes-wrap">${tesSVG()}<p class="cx-cap">Schematic cross-section after the report's 2D axisymmetric geometry. Colours are conceptual.</p></div>
@@ -381,7 +379,7 @@
       </section>
 
       <section class="cx-section" id="cx-pipesim">
-        ${head('07', 'PIPESIM · hydraulic and flow-assurance analysis', 'Steady-state behavior of the CO₂ transport network', 'Both networks were rebuilt in PIPESIM 2026.2 to check frictional losses, velocities and erosional velocity ratios between the main process units.')}
+        ${head('07', 'Steady-state behavior of the CO₂ transport network', 'Both networks were rebuilt in PIPESIM 2026.2 to check frictional losses, velocities and erosional velocity ratios between the main process units.')}
         <div class="cx-cols">
           <div><h3 class="cx-h3">7.1 Charging network</h3>${tbl(['Flowline', 'Diameter (in)', 'Length (ft)', 'Δp (psi)', 'Velocity (ft/s)', 'EVR'], D.pipesim.charging.map(r => [r.fl, r.d, r.L, fmt(r.dp, 3), fmt(r.v, 2), fmt(r.evr, 3)]), 'num')}<p class="cx-cap">Tables 10 and 11.</p></div>
           <div><h3 class="cx-h3">7.2 Discharging network</h3>${tbl(['Flowline', 'Δp (psi)', 'Velocity (ft/s)', 'EVR'], D.pipesim.discharging.map(r => [r.fl, fmt(r.dp, 3), fmt(r.v, 2), fmt(r.evr, 3)]), 'num')}<p class="cx-cap">Table 13.</p></div>
@@ -392,7 +390,7 @@
           <div class="cx-fact"><strong>0.728</strong><span>Maximum charging EVR (FL5)</span></div>
           <div class="cx-fact"><strong>0.662</strong><span>Maximum discharging EVR (FL2)</span></div>
         </div>
-        <div class="cx-grid2">${chart('g12')}${chart('g13')}${chart('g14')}${chart('g15')}</div>
+        <div class="cx-charts">${chart('g12')}${chart('g13')}${chart('g14')}${chart('g15')}</div>
         <div class="cx-prose cx-prose--wide">
           <p><b>Why the line losses are small.</b> The flowlines are short (33–50 ft), and their diameters were matched to the volumetric flow at each pressure level. Frictional losses therefore stay below 1 psi per line, while the compressors, pump, expander and pressure-reduction valve change the pressure by tens of bar. <b>FL5</b>, the smallest charging line at 8 in, carries about 71 % of the charging loss (0.545 of 0.769 psi). <b>FL2</b>, the hot high-pressure line after heating, carries about 73 % of the discharging loss (0.256 of 0.349 psi). Every erosional velocity ratio stays below 1.</p>
           <p>These are preliminary steady-state checks. They do not establish mechanical integrity, compliance with piping codes or final line sizing, all of which belong to detailed engineering.</p>
@@ -419,97 +417,92 @@
     const total = st.reduce((a, s) => a + s.P, 0);
     const presCats = ['Inlet', 'COMP1', 'COMP2', 'COMP3'];
     const chg = ps.charging.map(r => r.fl);
-    const tipLine = (xu, yu, xd = 1, yd = 2) => (d, s) => `<b>${s.name}</b><span>${fmt(d[0], xd)} ${xu} · ${fmt(d[1], yd)} ${yu}</span>`;
-    const tipCat = (cats, unit, yd) => (d, s) => `<b>${cats[d[0]].replace('\n', ' ')}</b><span>${s.name}: ${fmt(d[1], yd)} ${unit}</span>`;
     return {
-      g1: { num: 'Graph 1', title: 'Multistage compression pressure profile', type: 'line', file: 'co2-battery-pressure-profile',
+      g1: { title: 'Multistage compression pressure profile', type: 'line',
         x: { cats: presCats, label: 'Compression stage outlet' }, y: { label: 'Pressure (bar)', min: 0, max: 90, decimals: 0 },
         series: [{ name: 'Outlet pressure', color: C.charge, step: true, labels: true, data: [[0, 2.5, '2.5'], [1, 5, '5'], [2, 15, '15'], [3, 85, '85']] }],
-        tip: tipCat(presCats, 'bar', 1), source: 'Report Table 2 and Section III.1.A (Aspen Plus).',
+        source: 'Report Table 2 and Section III.1.A (Aspen Plus).',
         table: { head: ['Point', 'Pressure (bar)'], rows: [['Inlet', '2.5'], ['COMP1 outlet', '5'], ['COMP2 outlet', '15'], ['COMP3 outlet', '85']] } },
-      g2: { num: 'Graph 2', title: 'Temperature evolution across compression', type: 'line', file: 'co2-battery-compression-temperature',
+      g2: { title: 'Temperature evolution across compression', type: 'line',
         x: { cats: presCats, label: 'Compression stage outlet' }, y: { label: 'Temperature (°C)', min: 0, max: 400, decimals: 0 },
         series: [{ name: 'Outlet temperature', color: C.thermal, labels: true, data: [[0, 38, '38'], [1, 91.04, '91.04'], [2, 186.83, '186.83'], [3, 372.62, '372.62']] }],
-        tip: tipCat(presCats, '°C', 2), source: 'Report Table 2 and Section III.1.A (Aspen Plus).',
+        source: 'Report Table 2 and Section III.1.A (Aspen Plus).',
         table: { head: ['Point', 'Temperature (°C)'], rows: [['Inlet', '38'], ['COMP1 outlet', '91.04'], ['COMP2 outlet', '186.83'], ['COMP3 outlet', '372.62']] } },
-      g3: { num: 'Graph 3', title: 'Compression power distribution', type: 'bar', file: 'co2-battery-compression-power',
+      g3: { title: 'Compression power distribution', type: 'bar',
         cats: st.map(s => s.name), x: { label: 'Compressor stage' }, y: { label: 'Power (MW)', max: 12, decimals: 0 },
         series: [{ name: 'Power', color: ['#6E9BD8', '#3E77C6', C.charge], values: st.map(s => s.P), fmt: v => fmt(v, 3) }],
-        tip: b => `<b>${b.cat}</b><span>${fmt(b.v, 3)} MW</span>`, source: 'Report Table 2 (Aspen Plus).',
+        source: 'Report Table 2 (Aspen Plus).',
         table: { head: ['Stage', 'Power (MW)'], rows: st.map(s => [s.name, fmt(s.P, 3)]) } },
-      g4: { num: 'Graph 4', title: 'Compressor energy demand breakdown', type: 'donut', file: 'co2-battery-compression-share',
+      g4: { title: 'Compressor energy demand breakdown', type: 'donut',
         items: st.map((s, i) => ({ name: s.name, value: s.P, color: ['#9DBCE6', '#4F84CC', C.charge][i] })), center: ['≈ 18.24 MW', 'total compression'],
-        tip: b => `<b>${b.name}</b><span>${fmt(b.v, 3)} MW · ${fmt(b.share, 1)} %</span>`, source: 'Report Table 2. Shares computed from the unrounded stage powers (total 18.245 MW).',
+        source: 'Report Table 2. Shares computed from the unrounded stage powers (total 18.245 MW).',
         table: { head: ['Stage', 'Power (MW)', 'Share (%)'], rows: st.map(s => [s.name, fmt(s.P, 3), fmt(100 * s.P / total, 2)]) } },
-      g5: { num: 'Graph 5', title: 'Charging and discharging pressure architecture', type: 'line', file: 'co2-battery-pressure-architecture',
-        x: { cats: ['Dome\ninlet', 'COMP1', 'COMP2', 'COMP3', 'TES', 'Cooler', 'Storage', 'Pump', 'Turbine', 'Valve'], label: 'Equipment outlet (charging → discharging)' },
+      g5: { title: 'Charging and discharging pressure architecture', type: 'line',
+        x: { cats: ['Dome\ninlet', 'COMP1', 'COMP2', 'COMP3', 'TES', 'Cooler', 'Storage', 'Pump', 'Turbine', 'Valve'], label: 'Equipment outlet (charging → discharging)', short: 'Equipment outlet' },
         y: { label: 'Pressure (bar)', min: 0, max: 120, decimals: 0 },
         series: [
           { name: 'Charging', color: C.charge, step: true, data: [[0, 2.5], [1, 5], [2, 15], [3, 85], [4, 85], [5, 85]] },
           { name: 'Discharging', color: C.discharge, step: true, data: [[6, 85], [7, 110], [8, 4], [9, 2.5]] }],
-        tip: tipCat(['Dome inlet', 'COMP1', 'COMP2', 'COMP3', 'TES', 'Cooler', 'Storage', 'Pump', 'Turbine', 'Valve'], 'bar', 1),
-        source: 'Report Tables 2, 3 and 4 (Aspen Plus). Only reported outlet pressures are plotted; the preheater and TES outlet pressures on the discharge side are not reported.',
+        ratio: 0.42, source: 'Report Tables 2, 3 and 4 (Aspen Plus). Only reported outlet pressures are plotted; the preheater and TES outlet pressures on the discharge side are not reported.',
         table: { head: ['Mode', 'Equipment', 'Outlet pressure (bar)'], rows: [['Charging', 'Dome / COMP1 inlet', '2.5'], ['Charging', 'COMP1', '5'], ['Charging', 'COMP2', '15'], ['Charging', 'COMP3', '85'], ['Charging', 'TES', '85'], ['Charging', 'Cooler', '85'], ['Discharging', 'Storage', '85'], ['Discharging', 'Pump', '110'], ['Discharging', 'Turbine', '4'], ['Discharging', 'Valve', '2.5']] } },
-      g6: { num: 'Graph 6', title: 'Charging energy vs gross recovered energy', type: 'bar', file: 'co2-battery-energy-comparison',
-        cats: ['Compression\nenergy', 'Gross turbine\nenergy', 'Nominal design\ndelivery'], x: { label: '' }, y: { label: 'Energy (MWh)', max: 100, decimals: 0 },
+      g6: { title: 'Charging energy vs gross recovered energy', type: 'bar',
+        cats: ['Charging\nenergy', 'Gross\nturbine\nenergy', 'Nominal\ndesign\ndelivery'], x: { label: '' }, y: { label: 'Energy (MWh)', max: 100, decimals: 0 },
         series: [{ name: 'Energy', color: [C.charge, C.discharge, '#8597AB'], values: [82.1, 71.65, 60], fmt: v => String(v) }],
-        tip: b => `<b>${b.cat}</b><span>${fmt(b.v, 2)} MWh</span>`,
         source: 'Report Section III.1 and Table 1. The 71.65 / 82.1 = 87.3 % ratio is gross turbine-to-compressor energy, not round-trip efficiency.',
         table: { head: ['Quantity', 'MWh', 'Nature'], rows: [['Compression energy', '82.1', 'Modeled (18.24 MW × 4.5 h)'], ['Gross turbine energy', '71.65', 'Modeled (11.9415 MW × 6 h)'], ['Nominal design delivery', '60', 'Design target (10 MW × 6 h)']] } },
-      g7: { num: 'Graph 7', title: 'Charging and discharging power profile', sub: 'Illustrative operating schedule built from the steady-state power values. It is not a measured or simulated time series.', type: 'line', file: 'co2-battery-power-schedule', ratio: 0.36,
-        x: { label: 'Elapsed operating time (h) — charging, then discharging (standby not shown)', min: 0, max: 10.5, ticks: [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5], decimals: 1 }, y: { label: 'Power (MW)', min: -20, max: 15, decimals: 0 },
+      g7: { title: 'Charging and discharging power profile', sub: 'Illustrative operating schedule built from the steady-state power values. It is not a measured or simulated time series.', type: 'line', ratio: 0.36,
+        x: { label: 'Elapsed operating time (h) — charging, then discharging (standby not shown)', short: 'Operating time (h)', min: 0, max: 10.5, ticks: [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5], decimals: 1 }, y: { label: 'Power (MW)', min: -20, max: 15, decimals: 0 },
         bands: [{ x0: 0, x1: 4.5, label: 'Charging · electricity consumed', short: 'Charging', color: C.charge }, { x0: 4.5, x1: 10.5, label: 'Discharging · gross output', short: 'Discharging', color: C.discharge }],
         series: [
           { name: 'Compression power (consumed)', color: C.charge, step: true, area: true, markers: true, data: [[0, -18.24], [4.5, -18.24]] },
           { name: 'Gross turbine power (produced)', color: C.discharge, step: true, area: true, data: [[4.5, 11.94], [10.5, 11.94]] }],
-        tip: (d, s) => `<b>${s.name}</b><span>${fmt(Math.abs(d[1]), 2)} MW at t = ${fmt(d[0], 1)} h</span>`,
         source: 'Report Section III.1 (Aspen Plus steady-state values: 18.24 MW for 4.5 h, 11.94 MW for 6 h).',
         table: { head: ['Period', 'Duration (h)', 'Power (MW)', 'Energy (MWh)'], rows: [['Charging', '4.5', '18.24 (consumed)', '82.1'], ['Discharging', '6', '11.94 (gross)', '71.65']] } },
-      g8: { num: 'Graph 8', title: 'TES charging temperature evolution (Table 7)', type: 'line', file: 'co2-battery-tes-charging-temperature',
+      g8: { title: 'TES charging temperature evolution (Table 7)', type: 'line',
         x: { label: 'Charging time (h)', min: 0, max: 4.5, ticks: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5], decimals: 1 }, y: { label: 'TES temperature (°C)', min: 0, max: 400, decimals: 0 },
         series: [{ name: 'Table 7 TES temperature', color: C.thermal, data: tes.charging.map(r => [r[0], r[1]]) }],
-        tip: tipLine('h', '°C'), source: 'Report Table 7 (COMSOL). Markers are reported values; lines only join them.',
+        source: 'Report Table 7 (COMSOL). Markers are reported values; lines only join them.',
         table: { head: ['Time (h)', 'TES temperature (°C)'], rows: tes.charging.map(r => [fmt(r[0], 1), fmt(r[1], 2)]) } },
-      g9: { num: 'Graph 9', title: 'Thermal energy accumulation (Table 7)', type: 'line', file: 'co2-battery-tes-energy',
+      g9: { title: 'Thermal energy accumulation (Table 7)', type: 'line',
         x: { label: 'Charging time (h)', min: 0, max: 4.5, ticks: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5], decimals: 1 }, y: { label: 'Stored thermal energy (MWhₜₕ)', min: 0, max: 140, decimals: 0 },
         series: [{ name: 'Reported stored thermal energy', color: '#B4502A', area: true, data: tes.charging.map(r => [r[0], r[2]]) }],
-        tip: tipLine('h', 'MWhₜₕ'), source: 'Report Table 7 (COMSOL). The 123.90 MWhₜₕ end value awaits energy-balance reconciliation (see Section 10).',
+        source: 'Report Table 7 (COMSOL). The 123.90 MWhₜₕ end value awaits energy-balance reconciliation.',
         table: { head: ['Time (h)', 'Stored thermal energy (MWhₜₕ)'], rows: tes.charging.map(r => [fmt(r[0], 1), fmt(r[2], 2)]) } },
-      g10: { num: 'Graph 10', title: 'Comparison of reported TES temperature series', type: 'line', file: 'co2-battery-tes-series-comparison', ratio: 0.42,
+      g10: { title: 'Comparison of reported TES temperature series', type: 'line', ratio: 0.42,
         x: { label: 'Charging time (h)', min: 0, max: 4.5, ticks: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5], decimals: 1 }, y: { label: 'Reported temperature (°C)', min: 0, max: 400, decimals: 0 },
         refY: [{ v: 372, label: 'CO₂ inlet ≈ 372 °C', color: '#8597AB' }],
         series: [
           { name: 'Table 7 series', color: C.thermal, data: tes.charging.map(r => [r[0], r[1]]) },
           { name: 'Section III.2.D narrative series (no values reported between 2.0 and 4.5 h)', color: C.charge, dash: '7 5', hollow: true, data: tes.narrative }],
-        tip: tipLine('h', '°C'), source: 'Report Table 7 and Section III.2.D text. The two series are not interchangeable, and their definitions need reconciliation.',
+        source: 'Report Table 7 and Section III.2.D text. The two series are not interchangeable, and their definitions need reconciliation.',
         table: { head: ['Time (h)', 'Table 7 (°C)', 'Narrative (°C)'], rows: tes.charging.map(r => { const n = tes.narrative.find(x => x[0] === r[0]); return [fmt(r[0], 1), fmt(r[1], 2), n ? fmt(n[1], 2) : '—']; }) } },
-      g11: { num: 'Graph 11', title: 'Transient TES discharge temperature', type: 'line', file: 'co2-battery-tes-discharge',
+      g11: { title: 'Transient TES discharge temperature', type: 'line',
         x: { label: 'Discharge time (h)', min: 0, max: 6, ticks: [0, 1, 2, 3, 4, 5, 6], decimals: 0 }, y: { label: 'TES temperature (°C)', min: 240, max: 320, decimals: 0 },
         bands: [{ x0: 0, x1: 4, label: 'Nearly stable ≈ 305 °C', short: '≈ 305 °C', color: C.discharge }],
         notes: [{ x: 0, y: 305.22, text: '305.22 °C', dx: 10, dy: 22 }, { x: 6, y: 266.59, text: '266.59 °C', anchor: 'end', dx: -12, dy: 4 }],
         series: [{ name: 'Table 9 TES temperature', color: C.thermal, data: tes.discharge }],
-        tip: tipLine('h', '°C'), source: 'Report Table 9 (COMSOL). Markers are reported values; lines only join them.',
+        source: 'Report Table 9 (COMSOL). Markers are reported values; lines only join them.',
         table: { head: ['Discharge time (h)', 'TES temperature (°C)'], rows: tes.discharge.map(r => [fmt(r[0], 1), fmt(r[1], 2)]) } },
-      g12: { num: 'Graph 12', title: 'Pressure drop across flowlines', type: 'bar', file: 'co2-battery-pressure-drop',
+      g12: { title: 'Pressure drop across flowlines', type: 'bar',
         cats: chg, x: { label: 'Flowline' }, y: { label: 'Pressure drop (psi)', max: 0.6, decimals: 1 },
         series: [{ name: 'Charging', color: C.charge, values: ps.charging.map(r => r.dp), fmt: v => fmt(v, 3) }, { name: 'Discharging', color: C.discharge, values: ps.discharging.map(r => r.dp), fmt: v => fmt(v, 3) }],
-        tip: b => `<b>${b.cat} · ${b.name}</b><span>${fmt(b.v, 3)} psi</span>`, source: 'Report Tables 11 and 13 (PIPESIM 2026.2).',
+        source: 'Report Tables 11 and 13 (PIPESIM 2026.2).',
         table: { head: ['Flowline', 'Charging Δp (psi)', 'Discharging Δp (psi)'], rows: chg.map((f, i) => [f, fmt(ps.charging[i].dp, 3), fmt(ps.discharging[i].dp, 3)]) } },
-      g13: { num: 'Graph 13', title: 'Flow velocity distribution', type: 'bar', file: 'co2-battery-velocity',
+      g13: { title: 'Flow velocity distribution', type: 'bar',
         cats: chg, x: { label: 'Flowline' }, y: { label: 'Mean velocity (ft/s)', max: 70, decimals: 0 },
         series: [{ name: 'Charging', color: C.charge, values: ps.charging.map(r => r.v), fmt: v => fmt(v, 1) }, { name: 'Discharging', color: C.discharge, values: ps.discharging.map(r => r.v), fmt: v => fmt(v, 1) }],
-        tip: b => `<b>${b.cat} · ${b.name}</b><span>${fmt(b.v, 2)} ft/s (${fmt(b.v * 0.3048, 2)} m/s)</span>`, source: 'Report Tables 11 and 13 (PIPESIM 2026.2).',
+        source: 'Report Tables 11 and 13 (PIPESIM 2026.2).',
         table: { head: ['Flowline', 'Charging (ft/s)', 'Discharging (ft/s)'], rows: chg.map((f, i) => [f, fmt(ps.charging[i].v, 2), fmt(ps.discharging[i].v, 2)]) } },
-      g14: { num: 'Graph 14', title: 'Erosional velocity ratio assessment', type: 'bar', file: 'co2-battery-evr',
+      g14: { title: 'Erosional velocity ratio assessment', type: 'bar',
         cats: chg, x: { label: 'Flowline' }, y: { label: 'Erosional velocity ratio (–)', max: 1.2, decimals: 1 },
         refY: [{ v: 1, label: 'Reference threshold EVR = 1' }],
         series: [{ name: 'Charging', color: C.charge, values: ps.charging.map(r => r.evr), fmt: v => fmt(v, 2) }, { name: 'Discharging', color: C.discharge, values: ps.discharging.map(r => r.evr), fmt: v => fmt(v, 2) }],
-        tip: b => `<b>${b.cat} · ${b.name}</b><span>EVR ${fmt(b.v, 3)}</span>`, source: 'Report Tables 11 and 13 (PIPESIM 2026.2).',
+        source: 'Report Tables 11 and 13 (PIPESIM 2026.2).',
         table: { head: ['Flowline', 'Charging EVR', 'Discharging EVR'], rows: chg.map((f, i) => [f, fmt(ps.charging[i].evr, 3), fmt(ps.discharging[i].evr, 3)]) } },
-      g15: { num: 'Graph 15', title: 'Charging pipeline diameter profile', type: 'bar', file: 'co2-battery-diameters',
+      g15: { title: 'Charging pipeline diameter profile', type: 'bar',
         cats: chg, x: { label: 'Charging flowline (in flow order)' }, y: { label: 'Inside diameter (in)', max: 50, decimals: 0 },
         series: [{ name: 'Inside diameter', color: ['#9DBCE6', '#7FA6DD', '#5F8FD2', '#4078C6', '#2D66B9', C.charge], values: ps.charging.map(r => r.d), fmt: v => `${v} in` }],
-        tip: b => { const r = ps.charging[b.i]; return `<b>${b.cat}</b><span>${r.d} in · ${r.L} ft long</span>`; }, source: 'Report Table 10 (PIPESIM charging model).',
+        source: 'Report Table 10 (PIPESIM charging model).',
         table: { head: ['Flowline', 'Inside diameter (in)', 'Length (ft)', 'Roughness (in)'], rows: ps.charging.map((r, i) => [r.fl, r.d, r.L, i < 4 ? '0.0018' : '0.001']) } }
     };
   }
@@ -524,22 +517,15 @@
     // process flow diagram
     const pfd = root.querySelector('[data-pfd]');
     const info = pfd.querySelector('.pfd-info');
-    const seq = pfd.querySelector('[data-seq]');
-    const SEQ = {
-      charge: ['PV electricity', 'CO₂ dome', 'COMP1', 'COMP2', 'COMP3', 'Thermal energy recovery (TES)', 'Final cooling', 'HP liquid CO₂ storage'],
-      discharge: ['Liquid CO₂ storage', 'Pump', 'Preheater', 'Heat recovery from TES', 'Expansion turbine', 'Electricity generation', 'Pressure reduction', 'Final cooling', 'LP CO₂ return'],
-      both: ['Charging by day: compress, store heat, liquefy', 'Discharging later: pump, reheat, expand, return']
-    };
     const showNode = key => {
       const n = NODES[key];
-      info.innerHTML = `<span class="cx-kicker">${n.mode}</span><h3>${n.name}</h3>${kv(n.rows)}<p class="cx-src">Source: report ${n.src}</p>`;
+      info.innerHTML = `<h3>${n.name}</h3>${kv([['Used in', n.mode], ...n.rows, ['Source', `Report, ${n.src}`]])}`;
       pfd.querySelectorAll('.pfd-node').forEach(g => g.classList.toggle('is-active', g.dataset.node === key));
     };
     const setMode = mode => {
       pfd.classList.remove('is-charge', 'is-discharge', 'is-both');
       pfd.classList.add(`is-${mode}`);
       pfd.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === mode)));
-      seq.innerHTML = SEQ[mode].map(s => `<li>${s}</li>`).join('');
       showNode(mode === 'discharge' ? 'trb' : 'c3');
     };
     pfd.querySelector('.pfd-controls').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
@@ -581,26 +567,6 @@
       lb.showModal();
     });
     lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.cx-lb-close')) lb.close(); });
-
-    // KPI counters (subtle; skipped with reduced motion)
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        io.unobserve(en.target);
-        const el = en.target, target = Number(el.dataset.count), dec = Number(el.dataset.dec);
-        const t0 = performance.now();
-        const step = t => {
-          const k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3);
-          el.textContent = fmt(target * e, dec);
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }), { threshold: 0.4 });
-      root.querySelectorAll('[data-count]').forEach(el => io.observe(el));
-    } else {
-      root.classList.add('is-static');
-    }
   }
 
   window.CaseModules = window.CaseModules || {};

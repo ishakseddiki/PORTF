@@ -1982,15 +1982,6 @@ main,
   padding-top: 120px;
   padding-bottom: 66px;
 }
-.hero-spotlight .hero-eyebrow {
-  margin: 0 0 26px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-}
 .hero.hero-spotlight h1 {
   margin: 0;
   font-size: clamp(72px, 7.5vw, 108px) !important;
@@ -2040,7 +2031,6 @@ main,
 }
 @media (max-width: 680px) {
   .hero.hero-spotlight { padding-top: 54px; padding-bottom: 42px; gap: 36px; }
-  .hero-spotlight .hero-eyebrow { margin-bottom: 22px; font-size: 10px; letter-spacing: .12em; }
   .hero.hero-spotlight h1 { font-size: clamp(52px, 15vw, 90px) !important; }
   .hero-spotlight .hero-title { margin-top: 20px; font-size: 21px; }
   .hero-spotlight .hero-role { font-size: 16px; }
@@ -2049,10 +2039,25 @@ main,
   .hero-spotlight .portrait-wrap { border-radius: 24px; }
 }
 
-/* Optional card details (projects with a "card" field). */
-.card-details p { margin: 8px 0 0; max-width: 640px; color: #dbe4ec; font-size: 12.5px; line-height: 1.5; -webkit-line-clamp: 2; }
-.card-details .card-tech, .card-details .card-metrics { -webkit-line-clamp: 1; color: #fff; font-weight: 650; font-size: 12px; }
-.card-details .card-metrics { color: #9fd3e6; }
-.card-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 7px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 750; }
-.project-grid .card-details p { display: none; }
-.project-grid .card-cta { margin-top: 10px; }
+/* Readable text everywhere: nothing smaller than 15px, no uppercase mini-labels. */
+.brand-mark { font-size: 14px; }
+.nav a, .header-cta { font-size: 15px; }
+.button, .hero-spotlight .button { font-size: 16px; }
+.tech-ribbon--band .marquee { font-size: 16px; letter-spacing: 0; text-transform: none; }
+.tech-ribbon--band .marquee i { font-size: 15px; }
+.nav-toggle-label { font-size: 15px; }
+.capability-stage li { font-size: 17px; }
+.capability-track .capability-stage h3 { margin-top: 0; }
+.journey-item .journey-date { font-size: 16px; letter-spacing: 0; text-transform: none; }
+.journey-item p, .journey-points li { font-size: 16px; }
+.focus-item p { font-size: 16px; }
+.credential-track li strong { font-size: 17px; }
+.credential-track li em { font-size: 15px; }
+.credential-track li span { font-size: 16px; }
+.about-showcase-copy p { font-size: 17px; }
+.showcase-links a, .contact-meta-row a { font-size: 16px; }
+.contact-showcase-aside p { font-size: 17px; }
+.contact-showcase-email { font-size: clamp(20px, 2.3vw, 32px); white-space: nowrap; }
+.site-footer { font-size: 15px; }
+@media (max-width: 1100px) and (min-width: 981px) { .nav a { padding-inline: 8px; } }
+@media (max-width: 680px) { .button, .hero-spotlight .button { font-size: 15px; } }
