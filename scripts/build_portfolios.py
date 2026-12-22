@@ -277,6 +277,7 @@ def contact(block, person, number, cv_links):
     rows = [f'<a href="tel:{person["phone"]}">{h(person["phoneDisplay"])}</a>',
             f'<a href="{person["linkedin"]}" target="_blank" rel="noopener">LinkedIn ↗</a>'] + cv_links
     row_html = "\n            ".join(rows)
+    text = f'<p>{h(block["text"])}</p>\n          ' if block.get("text") else ""  # optional sentence
     return f"""    <section class="section-shell section-block contact-showcase" id="contact" aria-labelledby="contact-title">
       <div class="contact-showcase-grid reveal">
         <div class="contact-showcase-copy">
@@ -284,8 +285,7 @@ def contact(block, person, number, cv_links):
           <h2 id="contact-title">{h(block["title"])}</h2>
         </div>
         <div class="contact-showcase-aside">
-          <p>{h(block["text"])}</p>
-          <a class="contact-showcase-email" href="mailto:{person["email"]}">{h(person["email"])} ↗</a>
+          {text}<a class="contact-showcase-email" href="mailto:{person["email"]}">{h(person["email"])} ↗</a>
           <div class="contact-meta-row">
             {row_html}
           </div>
