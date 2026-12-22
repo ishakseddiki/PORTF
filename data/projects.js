@@ -1662,8 +1662,8 @@ window.PROJECTS = [
     ],
     "future": "Plant-level energy balance, TES dataset reconciliation, net round-trip efficiency, cooling design for desert conditions, OLGA transient flow and experimental validation.",
     "note": "Simulation-based assessment. The 70 % round-trip efficiency is a design assumption, and no net round-trip efficiency has been calculated.",
-    "trailer": "assets/video/showcase/co2-battery.mp4",
-    "trailerPoster": "assets/img/showcase/co2-battery.jpg"
+    "trailer": "assets/video/showcase/co2-battery-v2.mp4",
+    "trailerPoster": "assets/img/showcase/co2-battery-v2.jpg"
   },
   {
     "id": "solarinc",

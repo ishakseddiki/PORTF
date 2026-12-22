@@ -95,7 +95,7 @@
     main.innerHTML = `${backLink('case-back')}<p class="case-loading">Loading case study…</p>`;
     load('data.js').then(() => load('charts.js')).then(() => load('case.js')).then(() => {
       const mod = window.CaseModules[p.caseModule];
-      main.innerHTML = `${backLink('case-back')}${mod.render({ asset: window.SITE.asset, project: p })}${pager}`;
+      main.innerHTML = `${backLink('case-back')}${mod.render({ asset: window.SITE.asset, project: p, film })}${pager}`;
       mod.init(main.querySelector('.cx'));
       if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
     }).catch(renderStandard);

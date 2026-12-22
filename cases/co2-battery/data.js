@@ -10,7 +10,7 @@
  */
 window.CO2_CASE = {
   meta: {
-    title: 'Integrated Multiphysics Modeling and Performance Assessment of a 60 MWh CO₂ Battery for Solar Energy Storage',
+    title: 'Technical Study and Performance Assessment of a CO₂ Battery',
     subtitle: 'Thermodynamic process simulation, transient thermal energy storage, hydraulic analysis and industrial process design.',
     reportTitle: 'Technical Study and Performance Assessment of a CO₂ Battery',
     authors: ['Ishak Seddiki', 'Sid Souhil'],

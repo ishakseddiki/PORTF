@@ -230,6 +230,7 @@
 
     return `
     <article class="cx" id="cxTop">
+      ${ctx.film ? `<div class="dialog-media cx-film">${ctx.film}</div>` : ''}
       <section class="cx-hero">
         <h1 id="caseTitle">${D.meta.title}</h1>
         <p class="cx-sub">${D.meta.subtitle}</p>
