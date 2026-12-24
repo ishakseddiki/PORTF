@@ -6,6 +6,8 @@ Writes, from one set of templates:
   index.html, project.html          the main (public) portfolio
   p/<slug>/index.html, project.html each specialised (unlisted) portfolio, with its
   p/<slug>/portfolio.config.js      project list, its CV and its link-preview picture
+  co2-battery/index.html            the CO₂ Battery project alone, for sharing: no menu, no CV,
+                                    no link to any portfolio
   sitemap.xml                       main portfolio pages only
   404.html                          shown by GitHub Pages for any unknown address
   private/PORTFOLIO-LINKS.md        the unlisted links (git-ignored, never deployed)
@@ -458,6 +460,55 @@ def build_config(profile, known_ids):
             f"window.PORTFOLIO_CONFIG = {body};\n")
 
 
+# One project on its own page, for sharing (LinkedIn): nothing on it links to a portfolio.
+STANDALONE = {
+    "folder": "co2-battery",
+    "project": "co2-battery",
+    "title": "Technical Study and Performance Assessment of a CO₂ Battery",
+    "description": "A CO₂ Battery for the 20 MWp solar plant in Adrar, Algeria: charging and discharging cycles, "
+                   "basalt heat store, CO₂ lines and P&ID.",
+    "picture": "assets/img/showcase/co2-battery-v2.jpg",
+}
+
+
+def build_standalone(page):
+    url = f"{BASE_URL}{page['folder']}/"
+    config = json.dumps({"root": "../", "standalone": page["project"], "projects": [{"id": page["project"]}]})
+    return f"""{head({"public": False}, root="../", title=page["title"], description=page["description"], og_title=page["title"],
+            og_description=page["description"], page_url=url, og_image=url + "preview.jpg",
+            styles=["styles.css", "project.css"])}
+<body>
+  <a class="skip-link" href="#project">Skip to case study</a>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <main id="project" class="section-shell case-main" tabindex="-1"></main>
+
+{FOOTER}
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script>window.PORTFOLIO_CONFIG = {config};</script>
+  <script src="../data/projects.js" defer></script>
+  <script src="../portfolio.js" defer></script>
+  <script src="../charts.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="../project.js" defer></script>
+</body>
+</html>
+"""
+
+
+def build_standalone_preview(page, out_path):
+    """The project film's opening picture, cut to the 1200×630 link-preview size."""
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        print("  Pillow is not installed: link-preview picture skipped")
+        return
+    img = Image.open(ROOT / page["picture"]).convert("RGB")
+    ImageOps.fit(img, (1200, 630), Image.LANCZOS).save(out_path, "JPEG", quality=88, optimize=True)
+
+
 NOT_FOUND = """<!doctype html>
 <html lang="en">
 <head>
@@ -608,6 +659,12 @@ def main():
         build_preview(profile, preview)
         where = "/" if profile.get("public") else f"/p/{profile['slug']}/"
         print(f"  built {profile['meta']['headline']:<36} {where}")
+
+    alone = ROOT / STANDALONE["folder"]
+    alone.mkdir(exist_ok=True)
+    (alone / "index.html").write_text(build_standalone(STANDALONE), encoding="utf-8")
+    build_standalone_preview(STANDALONE, alone / "preview.jpg")
+    print(f"  built {'CO₂ Battery project alone':<36} /{STANDALONE['folder']}/")
 
     (ROOT / "sitemap.xml").write_text(build_sitemap([p["id"] for p in projects]), encoding="utf-8")
     (ROOT / "404.html").write_text(NOT_FOUND, encoding="utf-8")

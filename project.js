@@ -8,7 +8,9 @@
 
   const projects = window.SITE.projects;
   const main = document.querySelector('#project');
-  const id = new URLSearchParams(location.search).get('id');
+  // A stand-alone page (co2-battery/) shows one project only, with no way into the portfolio.
+  const solo = (window.SITE.config && window.SITE.config.standalone) || '';
+  const id = solo || new URLSearchParams(location.search).get('id');
   const index = projects.findIndex(p => p.id === id);
 
   if (index < 0) {
@@ -23,8 +25,10 @@
   const p = projects[index];
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
-  document.title = `${p.title} — Ishak Seddiki`;
-  document.querySelector('meta[name="description"]').setAttribute('content', p.subtitle);
+  if (!solo) {
+    document.title = `${p.title} — Ishak Seddiki`;
+    document.querySelector('meta[name="description"]').setAttribute('content', p.subtitle);
+  }
 
   // "Back to projects" returns to the home page gallery as it was left (folder, row positions and
   // page position, saved by app.js when the project was opened); without a saved view it goes to #work.
@@ -32,7 +36,7 @@
   let hasSavedView = false;
   try { hasSavedView = !!sessionStorage.getItem(RETURN_KEY); } catch { hasSavedView = false; }
   const backHref = hasSavedView ? 'index.html' : 'index.html#work';
-  const backLink = cls => `<a class="${cls}" href="${backHref}" data-back-to-projects><span aria-hidden="true">←</span> Back to projects</a>`;
+  const backLink = cls => solo ? '' : `<a class="${cls}" href="${backHref}" data-back-to-projects><span aria-hidden="true">←</span> Back to projects</a>`;
 
   const list = items => (items && items.length ? `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>` : '');
   const detailBlock = (title, items) => (items && items.length
@@ -78,7 +82,7 @@
       </div>
       <div class="case-visuals">${layoutVisuals(p.visuals)}</div>` : '';
 
-  const pager = `
+  const pager = solo ? '' : `
     <nav class="case-pager" aria-label="More case studies">
       <a href="project.html?id=${prev.id}"><span class="kicker">Previous</span><strong>${prev.title}</strong></a>
       <a href="project.html?id=${next.id}"><span class="kicker">Next</span><strong>${next.title}</strong></a>
