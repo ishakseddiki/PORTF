@@ -1667,7 +1667,7 @@ window.PROJECTS = [
         "CO₂ per cycle"
       ]
     ],
-    "overview": "Collaborative technical study (with Sid Souhil, University of Boumerdes) of a nominal 10 MW / 60 MWh closed-loop CO₂ Battery coupled with the existing 20 MWp PV plant in Adrar, Algeria. Aspen Plus models the charging and discharging cycles, COMSOL the transient packed-bed TES, PIPESIM the CO₂ network hydraulics, and AutoCAD Plant 3D the preliminary P&ID.",
+    "overview": "Collaborative technical study (with Souhil Sid, project mentor and technical guide, University of Boumerdes) of a nominal 10 MW / 60 MWh closed-loop CO₂ Battery coupled with the existing 20 MWp PV plant in Adrar, Algeria. Aspen Plus models the charging and discharging cycles, COMSOL the transient packed-bed TES, PIPESIM the CO₂ network hydraulics, and AutoCAD Plant 3D the preliminary P&ID.",
     "challenge": "Shift daytime PV energy into the evening at utility scale under hot desert conditions (35 °C base case, 45 °C design case), where CO₂ cooling and liquefaction become harder.",
     "build": "Three-stage compression to 85 bar with compression-heat storage in a basalt packed bed, liquid CO₂ storage at 25 °C, then pumping to 110 bar, reheating and turbine expansion, followed by steady-state hydraulic checks and a P&ID.",
     "outcome": "Compression demand of 18.24 MW (82.1 MWh over 4.5 h) and a gross turbine output of 11.94 MW (71.65 MWh over 6 h) for 882 t of CO₂ per cycle. Line losses are 0.053 bar (charging) and 0.024 bar (discharging). The 87.3 % turbine-to-compressor energy ratio is not a round-trip efficiency.",

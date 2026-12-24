@@ -233,6 +233,11 @@
       ${ctx.film ? `<div class="dialog-media cx-film">${ctx.film}</div>` : ''}
       <section class="cx-hero">
         <h1 id="caseTitle">${D.meta.title}</h1>
+        <dl class="cx-credits">
+          <div><dt>Project Author</dt><dd>${D.meta.author}</dd></div>
+          <div><dt>Project Mentor &amp; Technical Guide</dt><dd>${D.meta.mentor}</dd></div>
+          <div><dt>Project Domain</dt><dd>${D.meta.domain}</dd></div>
+        </dl>
         <div class="metric-grid metric-grid--boxes">
           ${D.numbers.map(([value, label]) => `<div class="metric"><strong>${value}</strong><span>${label}</span></div>`).join('')}
         </div>
@@ -248,6 +253,7 @@
             <p>This study assesses the integration of a nominal <b>10 MW / 60 MWh closed-loop CO₂ energy storage system</b> with the existing <b>20 MWp photovoltaic plant in Adrar, Algeria</b>. It sizes the store against the plant's measured daily production rather than its nameplate rating, and examines how a CO₂-based cycle would behave in a hot desert climate.</p>
             <p>The system stores surplus PV electricity by compressing CO₂ in three stages, recovering the heat of compression in a basalt packed-bed thermal store and holding the cooled CO₂ as a liquid at 85 bar. During discharge, the liquid is pumped to 110 bar, reheated with the stored heat and expanded through a turbine to generate electricity, before returning to the low-pressure dome.</p>
             <p>The work brings together four simulation and design environments. <b>Aspen Plus</b> resolves the steady-state thermodynamic cycle, <b>COMSOL Multiphysics</b> the transient behavior of the packed bed, <b>PIPESIM</b> the hydraulics of the CO₂ network, and <b>AutoCAD Plant 3D</b> the preliminary piping and instrumentation diagram. The result is a coherent technical baseline. It quantifies compression demand, gross turbine output, thermal-store response and line losses, and it states openly which questions are still unresolved.</p>
+            <p>Technical guidance and mentorship from <b>${D.meta.mentor}</b> supported the work throughout its development.</p>
           </div>
           <aside class="cx-card">
             <h3>Study at a glance</h3>
@@ -395,6 +401,10 @@
           <p><b>Why the line losses are small.</b> The flowlines are short (33–50 ft), and their diameters were matched to the volumetric flow at each pressure level. Frictional losses therefore stay below 1 psi per line, while the compressors, pump, expander and pressure-reduction valve change the pressure by tens of bar. <b>FL5</b>, the smallest charging line at 8 in, carries about 71 % of the charging loss (0.545 of 0.769 psi). <b>FL2</b>, the hot high-pressure line after heating, carries about 73 % of the discharging loss (0.256 of 0.349 psi). Every erosional velocity ratio stays below 1.</p>
           <p>These are preliminary steady-state checks. They do not establish mechanical integrity, compliance with piping codes or final line sizing, all of which belong to detailed engineering.</p>
         </div>
+      </section>
+
+      <section class="cx-section" id="cx-mentorship">
+        ${head('08', 'Technical Mentorship &amp; Guidance', `This project was conducted under the technical guidance and mentorship of <b>${D.meta.mentor}</b>, whose multidisciplinary engineering expertise and research-oriented approach provided valuable support throughout the development of this study.`)}
       </section>
     </article>
     <dialog class="cx-lightbox"><button type="button" class="cx-lb-close" aria-label="Close">×</button><img alt=""><p></p></dialog>`;
